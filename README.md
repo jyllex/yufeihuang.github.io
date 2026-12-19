@@ -31,12 +31,11 @@ Common jobs:
 In page bodies, `{{asset:key}}` gives the address of an image or PDF from `site.json`,
 `{{img:key|alt text}}` a complete image tag.
 
-## Images and PDFs still on Squarespace
+## Images and PDFs
 
-`build.py` prints a warning for every file listed in `site.json` that is not in this repository yet;
-those still load from the old Squarespace site. **All of them must be copied here before the
-domain is pointed at GitHub Pages and before the Squarespace site is cancelled.**
-`python3 _build/build.py --strict` fails while any are missing.
+Every image and PDF the site uses is in this repository (`assets/img/`, `s/`); nothing loads from Squarespace any more.
+`python3 _build/build.py --strict` fails if a file listed in `site.json` is missing. Source material for the site
+(photos, scores) is kept by the owner in `~/Documents/personal site` on their Mac.
 
 ## Domain
 
