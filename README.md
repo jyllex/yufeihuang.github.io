@@ -40,12 +40,12 @@ domain is pointed at GitHub Pages and before the Squarespace site is cancelled.*
 
 ## Domain
 
-- Until the switch the site is previewed at `https://jyllex.github.io/yufeihuang.github.io/`, and `base` in `site.json`
-  holds that repository prefix. **At the switch set `base` to an empty string and rebuild.**
-- Canonical address: `https://www.yufeihuang.art` (the bare domain redirects to it).
-- At the switch: add a `CNAME` file containing `www.yufeihuang.art`; in the domain's DNS,
-  `www` → CNAME `<github-username>.github.io`, and the bare domain → GitHub Pages' A records.
+- The site is served at `https://www.yufeihuang.art` (the `CNAME` file sets this; the bare domain redirects to it).
+- DNS for the domain is managed at Squarespace Domains: `www` is a CNAME to `jyllex.github.io`, and the bare
+  domain has GitHub Pages' four A records (185.199.108–111.153).
 - The domain's **MX records belong to Google Workspace (info@yufeihuang.art) and must not be changed.**
+- `base` in `site.json` is empty for the real domain. To preview at `jyllex.github.io/yufeihuang.github.io/`
+  instead, remove `CNAME` and set `base` to `/yufeihuang.github.io`.
 
 ## Fonts
 
