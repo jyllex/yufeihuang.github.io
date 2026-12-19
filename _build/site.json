@@ -1,0 +1,64 @@
+{
+  "title": "Yufei Huang",
+  "url": "https://www.yufeihuang.art",
+  "base": "/yufeihuang.github.io",
+  "description": "Yufei Huang — composer. Works, scores, events and diary.",
+  "email": "info@yufeihuang.art",
+  "nav": [
+    {"label": "Home", "href": "/"},
+    {"label": "Works", "href": "/works/"},
+    {"label": "Diary", "href": "/blog/"}
+  ],
+  "social": [
+    {"label": "Instagram", "href": "https://www.instagram.com/yufei.huang_composer/"},
+    {"label": "YouTube", "href": "https://www.youtube.com/@yufeihuang.composer"}
+  ],
+  "events": [
+    {
+      "title": "サントリーホール サマーフェスティバル 2026",
+      "date": "2026年8月25日(火)",
+      "venue": "@ Suntory Hall",
+      "tag": "World Premiere",
+      "piece": "Visceral Mechanics, for Violin, Viola & Cello",
+      "info": "https://www.suntory.co.jp/suntoryhall/schedule/detail/20260825_S_3.html",
+      "image": "event-suntory-2026",
+      "image_alt": "Flyer for the Suntory Hall composition workshop"
+    },
+    {
+      "title": "桐朋作曲科 前期試演会 (校内演奏会）",
+      "date": "2026年5月31日(日)",
+      "venue": "@桐朋学園宗次ホール",
+      "tag": "Featuring Program",
+      "piece": "The Fourfold Prision, for Flute & Piano",
+      "info": "",
+      "image": "event-toho-2026",
+      "image_alt": "Flyer for the Toho composition department concert"
+    },
+    {
+      "title": "昭和音楽大学 第3回作曲コンクール",
+      "date": "2025/11/06（木）",
+      "venue": "＠昭和音楽大学 ユリホール（南校舎5階）",
+      "tag": "World Premiere",
+      "piece": "The Fourfold Prison, for Flute & Piano (2025)",
+      "info": "https://www.tosei-showa-music.ac.jp/calendar/20251106_003089.html",
+      "image": "event-showa-2025",
+      "image_alt": "Flyer for the Showa University of Music composition competition"
+    }
+  ],
+  "assets": {
+    "hero":               {"file": "assets/img/hero.jpg",               "w": 5712, "h": 3214, "remote": "https://images.squarespace-cdn.com/content/v1/67e17edb38a23f22db33f052/8b15b69b-7579-49d3-ae17-81af394335a2/IMG_9262-min.png?format=2500w"},
+    "event-suntory-2026": {"file": "assets/img/event-suntory-2026.jpg", "w": 1200, "h": 1734, "remote": "https://images.squarespace-cdn.com/content/v1/67e17edb38a23f22db33f052/2a1de1e1-5b7c-4013-bfca-5d86f830db25/%E2%97%8E%E4%BD%9C%E6%9B%B2WS%E6%A6%82%E8%A6%81%E3%83%98%E3%82%9A%E3%83%BC%E3%82%B7%E3%82%99.png?format=1000w"},
+    "event-toho-2026":    {"file": "assets/img/event-toho-2026.jpg",    "w": 906,  "h": 1280, "remote": "https://images.squarespace-cdn.com/content/v1/67e17edb38a23f22db33f052/5190e35c-9e8f-4dc0-8009-dea263bfc66c/5017cdde45417fed6dd07eb058307e.JPG?format=1000w"},
+    "event-showa-2025":   {"file": "assets/img/event-showa-2025.jpg",   "w": 2481, "h": 3508, "remote": "https://images.squarespace-cdn.com/content/v1/67e17edb38a23f22db33f052/d9c53558-c74c-40b0-830c-fd068a3ab9eb/adc77b6556c47f1fc76ca8aef858c30e4e328f31.png?format=1000w"},
+    "score-banner":       {"file": "assets/img/score-banner.jpg",       "w": 2500, "h": 893,  "remote": "https://images.squarespace-cdn.com/content/v1/67e17edb38a23f22db33f052/7a1e9534-881b-4d5e-88bd-c7b0437beb55/IMG_0335.jpg?format=2500w"},
+    "higurashi-cover":    {"file": "assets/img/higurashi-cover.jpg",    "w": 3840, "h": 3840, "remote": "https://images.squarespace-cdn.com/content/v1/67e17edb38a23f22db33f052/6b5749cc-cc73-4502-b55a-487558de3959/de6fed86-0891-42ec-9553-59efb22cef25.jpg?format=1000w"},
+    "lullabies-cover":    {"file": "assets/img/lullabies-cover.jpg",    "w": 1400, "h": 1400, "remote": "https://images.squarespace-cdn.com/content/v1/67e17edb38a23f22db33f052/080ca316-7a9f-435f-af7b-3d961c0f0afa/album+cover.jpg?format=1000w"},
+    "diary-visceral":     {"file": "assets/img/diary-visceral-mechanics.jpg", "w": 3072, "h": 4096, "remote": "https://images.squarespace-cdn.com/content/v1/67e17edb38a23f22db33f052/1787760487382-J9AQNUTFUAE9L2C5JSL9/IMG_6103.jpeg?format=1000w"},
+    "pdf-yh1":     {"file": "s/240826_8-Variations-in-C-minor_YH1-Full-score-Full-score.pdf", "remote": "https://www.yufeihuang.art/s/240826_8-Variations-in-C-minor_YH1-Full-score-Full-score.pdf"},
+    "pdf-yh5":     {"file": "s/05_full-score.pdf", "remote": "https://www.yufeihuang.art/s/05_full-score.pdf"},
+    "pdf-yh6":     {"file": "s/00_yh6_publish.pdf", "remote": "https://www.yufeihuang.art/s/00_yh6_publish.pdf"},
+    "pdf-bartok":  {"file": "s/arr_bartok_out-of-doors-Full-score-Full-score.pdf", "remote": "https://www.yufeihuang.art/s/arr_bartok_out-of-doors-Full-score-Full-score.pdf"},
+    "pdf-debussy": {"file": "s/arr_debussy_prelude-II-Full-score-Full-score.pdf", "remote": "https://www.yufeihuang.art/s/arr_debussy_prelude-II-Full-score-Full-score.pdf"},
+    "pdf-ravel":   {"file": "s/arr_ravel_menuet-sur-le-nom-dHaydn-for-orchestra-Full-score-Full-score.pdf", "remote": "https://www.yufeihuang.art/s/arr_ravel_menuet-sur-le-nom-dHaydn-for-orchestra-Full-score-Full-score.pdf"}
+  }
+}

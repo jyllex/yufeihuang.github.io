@@ -1,0 +1,144 @@
+/* yufeihuang.art — one stylesheet for the whole site. */
+
+/* ---------- fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/barlow-semi-condensed-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/barlow-semi-condensed-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Work Sans"; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url("../fonts/work-sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Work Sans"; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url("../fonts/work-sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Work Sans"; font-weight: 100 900; font-style: italic; font-display: swap;
+  src: url("../fonts/work-sans-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Work Sans"; font-weight: 100 900; font-style: italic; font-display: swap;
+  src: url("../fonts/work-sans-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- tokens ---------- */
+:root {
+  --bg: #f5f5f5;
+  --ink: #000;
+  --muted: #5a5a5a;
+  --line: #d9d9d9;
+  --display: "Barlow Semi Condensed", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang SC", "Noto Sans JP", "Noto Sans SC", sans-serif;
+  --text: "Work Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang SC", "Noto Sans JP", "Noto Sans SC", sans-serif;
+  --text-ja: "Work Sans", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+  --text-zh: "Work Sans", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --wide: 72rem;
+  --prose: 44rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--text); font-size: 0.9375rem; line-height: 1.5; letter-spacing: -0.02em;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+main { flex: 1; }
+img { max-width: 100%; height: auto; display: block; background: #e4e4e4; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { opacity: 0.6; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+p { margin: 0 0 1em; }
+strong, b { font-weight: 600; }
+:lang(ja) { font-family: var(--text-ja); letter-spacing: 0; line-height: 1.75; }
+:lang(zh) { font-family: var(--text-zh); letter-spacing: 0; line-height: 1.75; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: 0.11em; line-height: 1.12; margin: 0; text-transform: capitalize; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.3rem); }
+h2 { font-size: 1.65rem; }
+h3 { font-size: 1.15rem; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+/* ---------- header / footer ---------- */
+.site-header {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
+  padding: 1.1rem var(--pad) 1.2rem; font-size: 0.82rem;
+}
+.site-header .social { display: flex; gap: 1.1rem; }
+.site-header .social a, .site-nav a { text-decoration: none; }
+.brand { text-align: center; }
+.brand .site-title { font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.11em; text-decoration: none; display: inline-block; }
+.site-nav { display: flex; justify-content: center; gap: 1.4rem; margin-top: 0.55rem; }
+.site-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.site-footer { background: #000; color: #fff; margin-top: clamp(3rem, 8vw, 6rem); padding: 2.4rem var(--pad); text-align: center; font-size: 0.875rem; }
+.site-footer p { margin: 0 0 0.9rem; }
+.site-footer .social { display: flex; justify-content: center; gap: 1.4rem; }
+
+/* ---------- shared blocks ---------- */
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 var(--pad); }
+.prose { max-width: var(--prose); margin: 0 auto; padding: 0 var(--pad); }
+.section { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.center { text-align: center; }
+.kicker { font-size: 0.82rem; margin: 0 0 1.4rem; }
+.sub { text-transform: capitalize; font-family: var(--display); letter-spacing: 0.11em; font-size: clamp(1.05rem, 2.4vw, 1.5rem); margin: 1.1rem 0 0; line-height: 1.2; }
+.sub.small { text-transform: none; font-family: var(--text); letter-spacing: 0; font-size: 0.8rem; color: var(--muted); }
+.page-head { text-align: center; padding: clamp(2.5rem, 7vw, 5rem) var(--pad) clamp(2rem, 5vw, 3.5rem); }
+.banner img { width: 100%; height: clamp(7rem, 16vw, 12rem); object-fit: cover; }
+.cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.75rem, 4vw, 3.5rem); }
+.meta { margin-bottom: 1.6rem; }
+.score-link { display: inline-block; margin-top: 1.6rem; font-weight: 600; }
+.plain-list { list-style: none; margin: 0; padding: 0; }
+.plain-list li { margin: 0 0 0.8em; }
+
+/* ---------- home ---------- */
+.hero img { width: 100%; aspect-ratio: 16 / 9; max-height: 80vh; object-fit: cover; object-position: center 45%; }
+.about h2 { text-align: center; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.about .cols-3 { max-width: 62rem; margin: 0 auto; }
+.events-label { font-size: 0.82rem; margin: 0 0 1.5rem; }
+.events { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3.5vw, 3rem); }
+.event img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; margin-bottom: 1.1rem; }
+.event h3 { font-size: 1.25rem; letter-spacing: 0.06em; line-height: 1.3; margin-bottom: 0.8rem; }
+.event p { margin: 0 0 0.3em; }
+.event .info { display: inline-block; margin-top: 0.7rem; }
+
+/* ---------- works ---------- */
+.works h2 { text-align: center; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.works .group-title { font-weight: 600; margin: 0 0 1em; }
+
+/* ---------- EP pages ---------- */
+.ep { display: grid; grid-template-columns: minmax(12rem, 17rem) 1fr; gap: clamp(1.75rem, 5vw, 4rem); align-items: start; }
+.ep .cover img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.videos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+.video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- diary ---------- */
+.posts { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+.post-card { display: grid; grid-template-columns: minmax(9rem, 15rem) 1fr; gap: clamp(1.25rem, 4vw, 3rem); align-items: start; }
+.post-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.post-card time, .post time { font-size: 0.82rem; display: block; margin-bottom: 0.7rem; }
+.post-card h2 { margin-bottom: 1rem; }
+.post-card h2 a { text-decoration: none; }
+.post { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.post h1 { font-size: clamp(1.8rem, 4.6vw, 2.9rem); margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.post h2 { font-size: 1.45rem; margin: 2.4rem 0 1.2rem; }
+.back { display: inline-block; margin-top: 2.5rem; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 52rem) {
+  .cols-3, .events { grid-template-columns: 1fr; }
+  .cols-2 { grid-template-columns: 1fr; }
+  .event img { max-width: 20rem; }
+  .videos { grid-template-columns: 1fr; }
+}
+@media (max-width: 36rem) {
+  .site-header { grid-template-columns: 1fr; justify-items: center; gap: 0.6rem; }
+  .site-header .social { order: 2; }
+  .site-header .spacer { display: none; }
+  .ep, .post-card { grid-template-columns: 1fr; }
+  .ep .cover, .post-card .thumb { max-width: 18rem; }
+}
+@media print { .site-header .social, .site-footer .social, .skip { display: none; } }
