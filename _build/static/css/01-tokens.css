@@ -19,6 +19,10 @@
   --plate-pad: 0px;
   --on-ink: #F5F1E8;
   --texture-opacity: 1;
+  --foot-bg: #252420;
+  --foot-ink: #DCD5C7;
+  --foot-ink-2: #A39D91;
+  --foot-strong: #F5F1E8;
 
   --cjk: "YH Song", "Songti SC", "STSong", "Noto Serif CJK SC";
 
@@ -75,6 +79,10 @@
     --plate-pad: clamp(10px, 1.6vw, 22px);
     --on-ink: #1C1D1B;
     --texture-opacity: 0;
+    --foot-bg: #131412;
+    --foot-ink: #B4ADA0;
+    --foot-ink-2: #8F897E;
+    --foot-strong: #ECE6D9;
   }
 }
 :root[data-theme="dark"] {
@@ -92,4 +100,8 @@
   --plate-pad: clamp(10px, 1.6vw, 22px);
   --on-ink: #1C1D1B;
   --texture-opacity: 0;
+  --foot-bg: #131412;
+  --foot-ink: #B4ADA0;
+  --foot-ink-2: #8F897E;
+  --foot-strong: #ECE6D9;
 }

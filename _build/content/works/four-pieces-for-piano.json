@@ -49,15 +49,40 @@
   },
   "recordings": [
     {
-      "id": "r-yh2-buksha",
+      "id": "r-yh2-1-buksha",
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": null,
-      "credit": {
-        "en": "Recorded by Maryna Buksha, piano."
+      "audio": "media/audio/four-pieces-for-piano/1-night-blooming-flowers.mp3",
+      "durationSeconds": 177,
+      "label": {
+        "en": "I. “Night-blooming Flowers”"
       },
-      "visibility": "public"
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "241116_夜に燃ゆる花/夜に燃る花_played by maryna.wav — encoded to MP3 (VBR ~190 kbps), level unchanged."
+    },
+    {
+      "id": "r-yh2-3-buksha",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/four-pieces-for-piano/3-tempest.mp3",
+      "durationSeconds": 173,
+      "label": {
+        "en": "III. “Tempest”"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "240925_嵐の舞踏会/嵐の舞踏会 played by maryna.wav — encoded to MP3 (VBR ~190 kbps), level unchanged."
     }
   ],
   "videos": [
@@ -72,5 +97,14 @@
   ],
   "source": "Old site /yh2/. Total duration is the sum of the four movement timings given there.",
   "review": "approved",
-  "updated": "2026-12-20"
+  "updated": "2026-12-20",
+  "genre": "classical",
+  "cover": {
+    "file": "media/img/despair-by-charm-cover.jpg",
+    "alt": {
+      "en": "Cover of Despair by Charm",
+      "ja": "「Despair by Charm」のジャケット",
+      "zh": "《Despair by Charm》封面"
+    }
+  }
 }

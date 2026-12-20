@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1C1D1B" media="(prefers-color-scheme: dark)">
 <meta name="format-detection" content="telephone=no">
-<link rel="stylesheet" href="../../assets/css/site.css?v=a8ca27fca9">
+<link rel="stylesheet" href="../../assets/css/site.css?v=1a3c8d5722">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/calendar" title="Yufei Huang — concerts" href="../../concerts.ics">
 <script>
@@ -62,270 +62,211 @@
     </div>
   </div>
 </header><main id="main" tabindex="-1">
+
 <div class="wrap page-head">
   <h1 class="page-title">作品</h1>
-  <p class="lede">我写过的作品，按时间由近到远排列。有乐谱或录音的作品附有链接。</p>
+  <p class="lede">古典音乐作品、流行音乐和吉他编曲。有乐谱或录音的作品附有链接。</p>
+  <nav class="genre-nav" aria-label="类别">
+    <ul>
+      <li><a href="#classical">古典音乐</a></li>
+      <li><a href="#popular">流行音乐</a></li>
+      <li><a href="#guitar">吉他编曲</a></li>
+    </ul>
+  </nav>
 </div>
 
-<div class="wrap catalogue" data-component="catalogue">
-  <form class="cat-controls" role="search" onsubmit="return false">
-    <div class="cat-row">
-      <label class="field field-search"><span class="field-label">搜索</span>
-        <input type="search" name="q" placeholder="标题或乐器" autocomplete="off" spellcheck="false"></label>
-      <label class="field"><span class="field-label">排序</span>
-        <select name="sort">
-          <option value="newest">由新到旧</option>
-          <option value="oldest">由旧到新</option>
-          <option value="title">按标题</option>
-          <option value="duration">按时长</option>
-          <option value="size">按编制人数</option>
-        </select></label>
-    </div>
-    <fieldset class="cat-cats">
-      <legend class="vh">类别</legend>
-      <label class="chip"><input type="radio" name="cat" value="" checked><span>全部</span></label>
-      <label class="chip"><input type="radio" name="cat" value="solo"><span>独奏</span></label>
-      <label class="chip"><input type="radio" name="cat" value="duo"><span>二重奏</span></label>
-      <label class="chip"><input type="radio" name="cat" value="chamber"><span>室内乐</span></label>
-      <label class="chip"><input type="radio" name="cat" value="orchestra"><span>管弦乐</span></label>
-      <label class="chip"><input type="radio" name="cat" value="popular"><span>流行音乐</span></label>
-      <label class="chip"><input type="radio" name="cat" value="arrangements"><span>编曲</span></label>
-    </fieldset>
-    <details class="cat-more">
-      <summary>更多筛选</summary>
-      <div class="cat-more-body">
-        <label class="check"><input type="checkbox" name="rec" value="1"> 有录音</label>
-        <label class="check"><input type="checkbox" name="score" value="1"> 有乐谱</label>
-        <label class="check"><input type="checkbox" name="int" value="1"> 有互动版</label>
-        <label class="field"><span class="field-label">演奏人数</span>
-          <select name="players"><option value="">不限</option><option value="1">≤ 1</option><option value="2">≤ 2</option><option value="3">≤ 3</option><option value="4">≤ 4</option><option value="6">≤ 6</option><option value="10">≤ 10</option></select></label>
-        <label class="field"><span class="field-label">时长不超过</span>
-          <select name="maxdur"><option value="">不限</option><option value="300">5分钟</option><option value="600">10分钟</option><option value="900">15分钟</option><option value="1200">20分钟</option></select></label>
-        <label class="field"><span class="field-label">年份</span>
-          <select name="year"><option value="">全部</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option></select></label>
-      </div>
-    </details>
-    <details class="cat-ensemble">
-      <summary>按编制查找</summary>
-      <div class="cat-more-body">
-        <label class="field field-wide"><span class="field-label">请输入现有的乐器，用逗号分隔。例如：单簧管, 小提琴, 大提琴, 钢琴</span>
-          <input type="text" name="ens" autocomplete="off" spellcheck="false"></label>
-        <div class="ens-result" aria-live="polite"></div>
-      </div>
-    </details>
-    <div class="cat-status"><span class="cat-count" aria-live="polite">16部作品</span><button type="reset" class="link-button cat-reset">重置</button></div>
-  </form>
-
-  <p class="legend"><svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label=""><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> 录音<span class="legend-gap"></span><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label=""><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg> 乐谱<span class="legend-gap"></span><svg class="glyph glyph-int" viewBox="0 0 12 12" role="img" aria-label=""><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/></svg> 互动版</p>
-
-  <table class="cat-table">
-    <thead><tr>
-      <th scope="col" class="c-year">年份</th>
-      <th scope="col" class="c-title">标题</th>
-      <th scope="col" class="c-for">编制</th>
-      <th scope="col" class="c-dur">时长</th>
-      <th scope="col" class="c-av"><span class="vh">资料</span></th>
-    </tr></thead>
-    <tbody class="cat-group" data-year="2026">
-      <tr class="cat-year"><th scope="rowgroup" colspan="5">2026</th></tr>
-      <tr class="cat-row-w" data-id="w-yh7" data-year="2026" data-title="nocturnal misalignment // 03:47 am" data-cats="chamber"
-          data-players="3" data-dur="" data-rec="0"
-          data-score="0" data-int="0" data-ens='{"bassoon": 1, "cello": 1, "double-bass": 1}'
-          data-search="nocturnal misalignment // 03:47 am  yh.7  2026 bassoon ファゴット 大管 bsn bn bassoon cello チェロ 大提琴 vc vc. cello double bass コントラバス 低音提琴 db cb kb">
-        <td class="c-year">2026</td>
+<section class="block block-works" id="classical" aria-labelledby="h-classical">
+  <div class="wrap">
+    <header class="block-head">
+      <h2 id="h-classical" class="block-title">古典音乐</h2>
+      <p class="legend"><svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label=""><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg> 录音<span class="legend-gap"></span><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label=""><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg> 乐谱</p>
+    </header>
+    <table class="cat-table show-year">
+      <thead><tr>
+        <th scope="col" class="c-year">年份</th>
+        <th scope="col" class="c-title">标题</th>
+        <th scope="col" class="c-for">编制</th>
+        <th scope="col" class="c-dur">时长</th>
+        <th scope="col" class="c-av"><span class="vh">资料</span></th>
+      </tr></thead>
+      <tbody>
+      <tr class="cat-row-w">
+        <td class="c-year num">2026</td>
         <td class="c-title"><a href="nocturnal-misalignment/"><span class="wt">Nocturnal Misalignment // 03:47 AM</span></a>
 <span class="c-cat">YH.7</span></td>
         <td class="c-for">大管、大提琴、低音提琴</td>
-        <td class="c-dur"></td>
+        <td class="c-dur">约6′00″</td>
         <td class="c-av"></td>
       </tr>
-      <tr class="cat-row-w" data-id="w-ringdown" data-year="2026" data-title="ringdown" data-cats="duo"
-          data-players="2" data-dur="" data-rec="0"
-          data-score="0" data-int="0" data-ens='{"bassoon": 1, "piano": 1}'
-          data-search="ringdown    2026 bassoon ファゴット 大管 bsn bn bassoon piano ピアノ 钢琴 pf pno piano">
-        <td class="c-year">2026</td>
-        <td class="c-title"><a href="ringdown/"><span class="wt">RINGDOWN</span></a>
-</td>
-        <td class="c-for">大管、钢琴</td>
-        <td class="c-dur"></td>
-        <td class="c-av"></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-shin-no-mihashira" data-year="2026" data-title="shin-no-mihashira" data-cats="orchestra"
-          data-players="99" data-dur="370" data-rec="0"
-          data-score="0" data-int="0" data-ens='{"orchestra": 1}'
-          data-search="shin-no-mihashira 心御柱   2026 orchestra オーケストラ 管弦乐队 orchestra orch オーケストラ">
-        <td class="c-year">2026</td>
-        <td class="c-title"><a href="shin-no-mihashira/"><span class="wt">Shin-No-Mihashira</span> <span class="wt-alt" lang="ja">心御柱</span></a>
-</td>
-        <td class="c-for">管弦乐队</td>
-        <td class="c-dur">约6′10″</td>
-        <td class="c-av"></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-anatomy-of-otherwise" data-year="2026" data-title="the anatomy of otherwise" data-cats="chamber"
-          data-players="6" data-dur="" data-rec="0"
-          data-score="0" data-int="0" data-ens='{"flute": 1, "oboe": 1, "clarinet": 1, "bassoon": 1, "horn": 1, "piano": 1}'
-          data-search="the anatomy of otherwise    2026 flute フルート 长笛 fl fl. flute oboe オーボエ 双簧管 ob ob. oboe clarinet クラリネット 单簧管 cl cl. clarinet bassoon ファゴット 大管 bsn bn bassoon horn ホルン 圆号 hn hn. horn piano ピアノ 钢琴 pf pno piano">
-        <td class="c-year">2026</td>
-        <td class="c-title"><a href="the-anatomy-of-otherwise/"><span class="wt">The Anatomy of Otherwise</span></a>
-</td>
-        <td class="c-for">长笛、双簧管、单簧管、大管、圆号、钢琴</td>
-        <td class="c-dur"></td>
-        <td class="c-av"></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-yh6" data-year="2026" data-title="visceral mechanics" data-cats="chamber"
-          data-players="3" data-dur="525" data-rec="0"
-          data-score="1" data-int="0" data-ens='{"violin": 1, "viola": 1, "cello": 1}'
-          data-search="visceral mechanics  yh.6  2026 violin ヴァイオリン 小提琴 vn vln vl viola ヴィオラ 中提琴 va vla viola cello チェロ 大提琴 vc vc. cello">
-        <td class="c-year">2026</td>
+      <tr class="cat-row-w">
+        <td class="c-year num">2026</td>
         <td class="c-title"><a href="visceral-mechanics/"><span class="wt">Visceral Mechanics</span></a>
 <span class="c-cat">YH.6</span></td>
         <td class="c-for">小提琴、中提琴、大提琴</td>
         <td class="c-dur">约8′45″</td>
         <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
       </tr>
-    </tbody>
-    <tbody class="cat-group" data-year="2025">
-      <tr class="cat-year"><th scope="rowgroup" colspan="5">2025</th></tr>
-      <tr class="cat-row-w" data-id="w-yh4" data-year="2025" data-title="fantasia for orchestra" data-cats="orchestra"
-          data-players="99" data-dur="" data-rec="0"
-          data-score="0" data-int="0" data-ens='{"orchestra": 1}'
-          data-search="fantasia for orchestra  yh.4  2025 orchestra オーケストラ 管弦乐队 orchestra orch オーケストラ">
-        <td class="c-year">2025</td>
-        <td class="c-title"><a href="fantasia-for-orchestra-labyrinth/"><span class="wt">Fantasia for Orchestra</span></a> <span class="wt-sub"><span lang="en">“Labyrinth”</span></span>
-<span class="c-cat">YH.4</span></td>
-        <td class="c-for">管弦乐队</td>
-        <td class="c-dur"></td>
-        <td class="c-av"></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-lullabies" data-year="2025" data-title="lullabies for nini" data-cats="popular solo"
-          data-players="1" data-dur="" data-rec="1"
-          data-score="0" data-int="0" data-ens='{"piano": 1}'
-          data-search="lullabies for nini    2025 piano ピアノ 钢琴 pf pno piano">
-        <td class="c-year">2025</td>
-        <td class="c-title"><a href="lullabies-for-nini/"><span class="wt">Lullabies for Nini</span></a>
-</td>
-        <td class="c-for">钢琴</td>
-        <td class="c-dur"></td>
-        <td class="c-av"><svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label="录音"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-yh3" data-year="2025" data-title="string quartet no. 1" data-cats="chamber"
-          data-players="4" data-dur="720" data-rec="0"
-          data-score="0" data-int="0" data-ens='{"violin": 2, "viola": 1, "cello": 1}'
-          data-search="string quartet no. 1  yh.3  2025 violin ヴァイオリン 小提琴 vn vln vl viola ヴィオラ 中提琴 va vla viola cello チェロ 大提琴 vc vc. cello">
-        <td class="c-year">2025</td>
-        <td class="c-title"><a href="string-quartet-no-1/"><span class="wt">String Quartet No. 1</span></a> <span class="wt-sub"><span lang="en">“Mirth in Misery”</span></span>
-<span class="c-cat">YH.3</span></td>
-        <td class="c-for">弦乐四重奏</td>
-        <td class="c-dur">约12′00″</td>
-        <td class="c-av"></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-yh5" data-year="2025" data-title="the fourfold prison" data-cats="duo"
-          data-players="2" data-dur="420" data-rec="0"
-          data-score="1" data-int="0" data-ens='{"flute": 1, "piano": 1}'
-          data-search="the fourfold prison  yh.5  2025 flute フルート 长笛 fl fl. flute piano ピアノ 钢琴 pf pno piano">
-        <td class="c-year">2025</td>
+      <tr class="cat-row-w">
+        <td class="c-year num">2025</td>
         <td class="c-title"><a href="the-fourfold-prison/"><span class="wt">The Fourfold Prison</span></a>
 <span class="c-cat">YH.5</span></td>
         <td class="c-for">长笛、钢琴</td>
         <td class="c-dur">约7′00″</td>
         <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
       </tr>
-    </tbody>
-    <tbody class="cat-group" data-year="2024">
-      <tr class="cat-year"><th scope="rowgroup" colspan="5">2024</th></tr>
-      <tr class="cat-row-w" data-id="w-yh1" data-year="2024" data-title="8 variations in c minor" data-cats="solo"
-          data-players="1" data-dur="420" data-rec="0"
-          data-score="1" data-int="0" data-ens='{"piano": 1}'
-          data-search="8 variations in c minor  yh.1  2024 piano ピアノ 钢琴 pf pno piano">
-        <td class="c-year">2024</td>
-        <td class="c-title"><a href="8-variations-in-c-minor/"><span class="wt">8 Variations in C minor</span></a>
-<span class="c-cat">YH.1</span></td>
-        <td class="c-for">钢琴</td>
-        <td class="c-dur">约7′00″</td>
-        <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
+      <tr class="cat-row-w">
+        <td class="c-year num">2025</td>
+        <td class="c-title"><a href="fantasia-for-orchestra-labyrinth/"><span class="wt">Fantasia for Orchestra</span></a> <span class="wt-sub"><span lang="en">“Labyrinth”</span></span>
+<span class="c-cat">YH.4</span></td>
+        <td class="c-for">管弦乐队</td>
+        <td class="c-dur">约14′00″</td>
+        <td class="c-av"></td>
       </tr>
-      <tr class="cat-row-w" data-id="w-yh2" data-year="2024" data-title="four pieces for piano" data-cats="solo"
-          data-players="1" data-dur="675" data-rec="1"
-          data-score="0" data-int="0" data-ens='{"piano": 1}'
-          data-search="four pieces for piano  yh.2  2024 piano ピアノ 钢琴 pf pno piano">
-        <td class="c-year">2024</td>
+      <tr class="cat-row-w">
+        <td class="c-year num">2025</td>
+        <td class="c-title"><a href="string-quartet-no-1/"><span class="wt">String Quartet No. 1</span></a> <span class="wt-sub"><span lang="en">“Mirth in Misery”</span></span>
+<span class="c-cat">YH.3</span></td>
+        <td class="c-for">弦乐四重奏</td>
+        <td class="c-dur">约12′00″</td>
+        <td class="c-av"></td>
+      </tr>
+      <tr class="cat-row-w">
+        <td class="c-year num">2024</td>
         <td class="c-title"><a href="four-pieces-for-piano/"><span class="wt">Four Pieces for Piano</span></a> <span class="wt-sub"><span lang="en">“Despair by Charm”</span></span>
 <span class="c-cat">YH.2</span></td>
         <td class="c-for">钢琴</td>
         <td class="c-dur">约11′15″</td>
         <td class="c-av"><svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label="录音"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg></td>
       </tr>
-    </tbody>
-    <tbody class="cat-group" data-year="2023">
-      <tr class="cat-year"><th scope="rowgroup" colspan="5">2023</th></tr>
-      <tr class="cat-row-w" data-id="w-higurashi" data-year="2023" data-title="higurashi" data-cats="popular solo"
-          data-players="1" data-dur="" data-rec="1"
-          data-score="0" data-int="0" data-ens='{"guitar": 1}'
-          data-search="higurashi ひぐらし   2023 guitar ギター 吉他 gtr guitar classical guitar">
-        <td class="c-year">2023</td>
-        <td class="c-title"><a href="higurashi/"><span class="wt">Higurashi</span> <span class="wt-alt" lang="ja">ひぐらし</span></a>
-</td>
-        <td class="c-for">吉他</td>
-        <td class="c-dur"></td>
-        <td class="c-av"><svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label="录音"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg></td>
+      <tr class="cat-row-w">
+        <td class="c-year num">2024</td>
+        <td class="c-title"><a href="8-variations-in-c-minor/"><span class="wt">8 Variations in C minor</span></a>
+<span class="c-cat">YH.1</span></td>
+        <td class="c-for">钢琴</td>
+        <td class="c-dur">约7′00″</td>
+        <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
       </tr>
-    </tbody>
-    <tbody class="cat-group" data-year="">
-      <tr class="cat-year"><th scope="rowgroup" colspan="5">—</th></tr>
-      <tr class="cat-row-w" data-id="w-arr-ravel" data-year="0" data-title="menuet sur le nom d’haydn" data-cats="arrangements"
-          data-players="99" data-dur="" data-rec="0"
-          data-score="1" data-int="0" data-ens='{"orchestra": 1}'
-          data-search="menuet sur le nom d’haydn   maurice ravel  orchestra オーケストラ 管弦乐队 orchestra orch オーケストラ">
-        <td class="c-year"></td>
-        <td class="c-title"><a href="ravel-menuet-arrangement/"><span class="wt">Menuet sur le nom d’Haydn</span></a>
+      </tbody>
+      <tbody class="cat-sub">
+        <tr class="cat-year"><th scope="rowgroup" colspan="5">管弦乐编配</th></tr>
+        <tr class="cat-row-w">
+          <td class="c-year num"></td>
+          <td class="c-title"><a href="ravel-menuet-arrangement/"><span class="wt">Menuet sur le nom d’Haydn</span></a>
 <span class="c-arr">Maurice Ravel</span></td>
-        <td class="c-for">管弦乐队</td>
-        <td class="c-dur"></td>
-        <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-arr-bartok" data-year="0" data-title="out of doors, i. with drums and pipes" data-cats="arrangements"
-          data-players="99" data-dur="" data-rec="0"
-          data-score="1" data-int="0" data-ens='{"orchestra": 1}'
-          data-search="out of doors, i. with drums and pipes   béla bartók  orchestra オーケストラ 管弦乐队 orchestra orch オーケストラ">
-        <td class="c-year"></td>
-        <td class="c-title"><a href="bartok-out-of-doors-arrangement/"><span class="wt">Out of Doors, I. With Drums and Pipes</span></a>
+          <td class="c-for">管弦乐队</td>
+          <td class="c-dur"></td>
+          <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
+        </tr>
+        <tr class="cat-row-w">
+          <td class="c-year num"></td>
+          <td class="c-title"><a href="bartok-out-of-doors-arrangement/"><span class="wt">Out of Doors, I. With Drums and Pipes</span></a>
 <span class="c-arr">Béla Bartók</span></td>
-        <td class="c-for">管弦乐队</td>
-        <td class="c-dur"></td>
-        <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-arr-debussy" data-year="0" data-title="prelude, ii. voiles" data-cats="arrangements"
-          data-players="99" data-dur="" data-rec="0"
-          data-score="1" data-int="0" data-ens='{"orchestra": 1}'
-          data-search="prelude, ii. voiles   claude debussy  orchestra オーケストラ 管弦乐队 orchestra orch オーケストラ">
-        <td class="c-year"></td>
-        <td class="c-title"><a href="debussy-voiles-arrangement/"><span class="wt">Prelude, II. Voiles</span></a>
+          <td class="c-for">管弦乐队</td>
+          <td class="c-dur"></td>
+          <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
+        </tr>
+        <tr class="cat-row-w">
+          <td class="c-year num"></td>
+          <td class="c-title"><a href="debussy-voiles-arrangement/"><span class="wt">Prelude, II. Voiles</span></a>
 <span class="c-arr">Claude Debussy</span></td>
-        <td class="c-for">管弦乐队</td>
-        <td class="c-dur"></td>
-        <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
-      </tr>
-      <tr class="cat-row-w" data-id="w-uzumaki" data-year="0" data-title="uzumaki" data-cats="chamber"
-          data-players="4" data-dur="240" data-rec="0"
-          data-score="0" data-int="1" data-ens='{"violin": 2, "viola": 1, "cello": 1}'
-          data-search="uzumaki 渦巻    violin ヴァイオリン 小提琴 vn vln vl viola ヴィオラ 中提琴 va vla viola cello チェロ 大提琴 vc vc. cello">
-        <td class="c-year"></td>
-        <td class="c-title"><a href="uzumaki/"><span class="wt">Uzumaki</span> <span class="wt-alt" lang="ja">渦巻</span></a>
-</td>
-        <td class="c-for">弦乐四重奏</td>
-        <td class="c-dur">约4′00″</td>
-        <td class="c-av"><svg class="glyph glyph-int" viewBox="0 0 12 12" role="img" aria-label="互动版"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/></svg></td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="cat-empty" hidden>没有符合条件的作品。</p>
+          <td class="c-for">管弦乐队</td>
+          <td class="c-dur"></td>
+          <td class="c-av"><svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="乐谱"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg></td>
+        </tr>
+      </tbody>
+    </table>
+<p class="cat-note-line quiet">这些是我练习配器时做的，欢迎下载，用于学习、演出或其他用途。</p>  </div>
+</section>
 
-  <aside class="cat-note" data-cat-note="arrangements">
-    <h2 class="small-head">编曲</h2>
-    <p><span lang="en">I made these arrangements while practising orchestration. You’re welcome to download them and use them for study, performance, or anything else.</span></p>
-<p><a href="https://www.mymusicsheet.com/yufeiyyy" rel="noopener"><span lang="en">Pop and soundtrack arrangements for acoustic guitar</span></a> <span class="quiet">(MyMusicSheet)</span></p>  </aside>
-</div>
-<script type="application/json" id="instrument-aliases">{"fl": "flute", "fl.": "flute", "flute": "flute", "flutes": "flute", "flauto": "flute", "flöte": "flute", "フルート": "flute", "长笛": "flute", "picc": "piccolo", "picc.": "piccolo", "piccolo": "piccolo", "ピッコロ": "piccolo", "短笛": "piccolo", "afl": "alto-flute", "alto flute": "alto-flute", "アルトフルート": "alto-flute", "中音长笛": "alto-flute", "alto-flute": "alto-flute", "アルト・フルート": "alto-flute", "ob": "oboe", "ob.": "oboe", "oboe": "oboe", "オーボエ": "oboe", "双簧管": "oboe", "eh": "english-horn", "ca": "english-horn", "cor anglais": "english-horn", "english horn": "english-horn", "イングリッシュホルン": "english-horn", "コーラングレ": "english-horn", "英国管": "english-horn", "english-horn": "english-horn", "cl": "clarinet", "cl.": "clarinet", "clarinet": "clarinet", "clarinet in b-flat": "clarinet", "b-flat clarinet": "clarinet", "bb clarinet": "clarinet", "clarinette": "clarinet", "クラリネット": "clarinet", "单簧管": "clarinet", "bcl": "bass-clarinet", "b. cl.": "bass-clarinet", "bass clarinet": "bass-clarinet", "バスクラリネット": "bass-clarinet", "低音单簧管": "bass-clarinet", "bass-clarinet": "bass-clarinet", "バス・クラリネット": "bass-clarinet", "bsn": "bassoon", "bn": "bassoon", "bassoon": "bassoon", "fagott": "bassoon", "fagotto": "bassoon", "ファゴット": "bassoon", "バスーン": "bassoon", "大管": "bassoon", "巴松": "bassoon", "cbsn": "contrabassoon", "contrabassoon": "contrabassoon", "コントラファゴット": "contrabassoon", "低音大管": "contrabassoon", "sax": "saxophone", "saxophone": "saxophone", "サックス": "saxophone", "サクソフォン": "saxophone", "萨克斯": "saxophone", "萨克斯管": "saxophone", "hn": "horn", "hn.": "horn", "horn": "horn", "french horn": "horn", "horn in f": "horn", "ホルン": "horn", "圆号": "horn", "tpt": "trumpet", "trumpet": "trumpet", "トランペット": "trumpet", "小号": "trumpet", "tbn": "trombone", "trombone": "trombone", "トロンボーン": "trombone", "长号": "trombone", "tba": "tuba", "tuba": "tuba", "チューバ": "tuba", "テューバ": "tuba", "大号": "tuba", "perc": "percussion", "percussion": "percussion", "打楽器": "percussion", "パーカッション": "percussion", "打击乐": "percussion", "pf": "piano", "pno": "piano", "piano": "piano", "klavier": "piano", "ピアノ": "piano", "钢琴": "piano", "gtr": "guitar", "guitar": "guitar", "classical guitar": "guitar", "ギター": "guitar", "吉他": "guitar", "voice": "voice", "soprano": "voice", "mezzo": "voice", "alto": "voice", "tenor": "voice", "baritone": "voice", "bass voice": "voice", "声": "voice", "人声": "voice", "vn": "violin", "vln": "violin", "vl": "violin", "violin": "violin", "violins": "violin", "violine": "violin", "ヴァイオリン": "violin", "バイオリン": "violin", "小提琴": "violin", "va": "viola", "vla": "viola", "viola": "viola", "bratsche": "viola", "ヴィオラ": "viola", "ビオラ": "viola", "中提琴": "viola", "vc": "cello", "vc.": "cello", "cello": "cello", "violoncello": "cello", "チェロ": "cello", "大提琴": "cello", "db": "double-bass", "cb": "double-bass", "kb": "double-bass", "double bass": "double-bass", "contrabass": "double-bass", "bass": "double-bass", "kontrabass": "double-bass", "コントラバス": "double-bass", "低音提琴": "double-bass", "double-bass": "double-bass", "electronics": "electronics", "live electronics": "electronics", "max/msp": "electronics", "エレクトロニクス": "electronics", "电子": "electronics", "orchestra": "orchestra", "orch": "orchestra", "オーケストラ": "orchestra", "管弦楽": "orchestra", "管弦乐": "orchestra", "管弦乐队": "orchestra"}</script>
+<section class="block block-tint" id="popular" aria-labelledby="h-popular">
+  <div class="wrap">
+    <header class="block-head">
+      <h2 id="h-popular" class="block-title">流行音乐</h2>
+    </header>
+    <ol class="wcards">
+<li class="wcard">
+  <a class="wcard-cover" href="lullabies-for-nini/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../assets/img/lullabies-cover-360.886e8a10.webp 360w, ../../assets/img/lullabies-cover-720.886e8a10.webp 720w" sizes="(min-width: 1100px) 300px, (min-width: 640px) 40vw, 86vw"><img src="../../assets/img/lullabies-cover-720.886e8a10.jpg" srcset="../../assets/img/lullabies-cover-360.886e8a10.jpg 360w, ../../assets/img/lullabies-cover-720.886e8a10.jpg 720w" sizes="(min-width: 1100px) 300px, (min-width: 640px) 40vw, 86vw" alt="" width="992" height="992" loading="lazy" decoding="async" style="aspect-ratio:992 / 992"></picture></a>
+  <div class="wcard-text">
+    <h3 class="wcard-title"><a href="lullabies-for-nini/"><span class="wt">Lullabies for Nini</span></a></h3>
+    <p class="wcard-meta">钢琴独奏EP<span class="wcard-year num">2025</span></p><p class="wcard-av"><svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label="录音"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg></p>  </div>
+</li><li class="wcard">
+  <a class="wcard-cover" href="higurashi/" tabindex="-1" aria-hidden="true"><picture><source type="image/webp" srcset="../../assets/img/higurashi-cover-360.f68d7f7e.webp 360w, ../../assets/img/higurashi-cover-720.f68d7f7e.webp 720w" sizes="(min-width: 1100px) 300px, (min-width: 640px) 40vw, 86vw"><img src="../../assets/img/higurashi-cover-720.f68d7f7e.jpg" srcset="../../assets/img/higurashi-cover-360.f68d7f7e.jpg 360w, ../../assets/img/higurashi-cover-720.f68d7f7e.jpg 720w" sizes="(min-width: 1100px) 300px, (min-width: 640px) 40vw, 86vw" alt="" width="992" height="992" loading="lazy" decoding="async" style="aspect-ratio:992 / 992"></picture></a>
+  <div class="wcard-text">
+    <h3 class="wcard-title"><a href="higurashi/"><span class="wt">Higurashi</span> <span class="wt-alt" lang="ja">ひぐらし</span></a></h3>
+    <p class="wcard-meta">吉他独奏EP<span class="wcard-year num">2023</span></p><p class="wcard-av"><svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label="录音"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg></p>  </div>
+</li>    </ol>
+  </div>
+</section>
+
+<section class="block" id="guitar" aria-labelledby="h-guitar">
+  <div class="wrap">
+    <header class="block-head">
+      <h2 id="h-guitar" class="block-title">吉他编曲</h2>
+<p class="block-aside"><a href="https://www.mymusicsheet.com/yufeiyyy" rel="noopener">全部吉他编曲（MyMusicSheet）</a></p>    </header>
+<p class="block-note">我为原声吉他改编的歌曲和游戏音乐，乐谱发布在 MyMusicSheet。</p>    <ol class="grows">
+<li class="grow">
+  <span class="grow-title"><a href="https://www.mymusicsheet.com/yufeiyyy/65434" rel="noopener">蒲公英的约定</a> <span class="grow-en">A Dandelion’s Promise</span></span>
+  <span class="grow-by">周杰伦</span>
+  <span class="grow-for">吉他独奏</span>
+  <span class="grow-link"><a href="https://www.mymusicsheet.com/yufeiyyy/65434" rel="noopener" aria-label="MyMusicSheet 上的乐谱: A Dandelion’s Promise">乐谱</a></span>
+</li><li class="grow">
+  <span class="grow-title"><a href="https://www.mymusicsheet.com/yufeiyyy/139385" rel="noopener">寒星遥遥</a> <span class="grow-en">Lustrous Stars</span></span>
+  <span class="grow-by">原神（HOYO-MiX）</span>
+  <span class="grow-for">吉他独奏</span>
+  <span class="grow-link"><a href="https://www.mymusicsheet.com/yufeiyyy/139385" rel="noopener" aria-label="MyMusicSheet 上的乐谱: Lustrous Stars">乐谱</a></span>
+</li><li class="grow">
+  <span class="grow-title"><a href="https://www.mymusicsheet.com/yufeiyyy/139390" rel="noopener">漫徊繁荫之原</a> <span class="grow-en">Across the Meadows</span></span>
+  <span class="grow-by">原神（HOYO-MiX）</span>
+  <span class="grow-for">吉他独奏</span>
+  <span class="grow-link"><a href="https://www.mymusicsheet.com/yufeiyyy/139390" rel="noopener" aria-label="MyMusicSheet 上的乐谱: Across the Meadows">乐谱</a></span>
+</li><li class="grow">
+  <span class="grow-title"><a href="https://www.mymusicsheet.com/yufeiyyy/358553" rel="noopener">新月的摇篮曲（其一）：伴月同眠</a> <span class="grow-en">Lullaby of the New Moon (I): Somnias a Luna</span></span>
+  <span class="grow-by">原神（HOYO-MiX）</span>
+  <span class="grow-for">吉他独奏</span>
+  <span class="grow-link"><a href="https://www.mymusicsheet.com/yufeiyyy/358553" rel="noopener" aria-label="MyMusicSheet 上的乐谱: Lullaby of the New Moon (I): Somnias a Luna">乐谱</a></span>
+</li><li class="grow">
+  <span class="grow-title"><a href="https://www.mymusicsheet.com/yufeiyyy/65898" rel="noopener">阿馏之歌</a> <span class="grow-en">Ruu’s Song</span></span>
+  <span class="grow-by">原神（HOYO-MiX）</span>
+  <span class="grow-for">吉他独奏</span>
+  <span class="grow-link"><a href="https://www.mymusicsheet.com/yufeiyyy/65898" rel="noopener" aria-label="MyMusicSheet 上的乐谱: Ruu’s Song">乐谱</a></span>
+</li><li class="grow">
+  <span class="grow-title"><a href="https://www.mymusicsheet.com/yufeiyyy/65451" rel="noopener">我是如此相信</a> <span class="grow-en">I Truly Believe</span></span>
+  <span class="grow-by">周杰伦</span>
+  <span class="grow-for">吉他独奏</span>
+  <span class="grow-link"><a href="https://www.mymusicsheet.com/yufeiyyy/65451" rel="noopener" aria-label="MyMusicSheet 上的乐谱: I Truly Believe">乐谱</a></span>
+</li><li class="grow">
+  <span class="grow-title"><a href="https://www.mymusicsheet.com/yufeiyyy/319246" rel="noopener"><span lang="ja">想いを巡らす100の事象</span></a></span>
+  <span class="grow-by"><span lang="en">EGOIST</span></span>
+  <span class="grow-for">吉他独奏</span>
+  <span class="grow-link"><a href="https://www.mymusicsheet.com/yufeiyyy/319246" rel="noopener" aria-label="MyMusicSheet 上的乐谱: 想いを巡らす100の事象">乐谱</a></span>
+</li><li class="grow">
+  <span class="grow-title"><span lang="ja">ドライフラワー</span> <span class="grow-en">Dried Flower</span></span>
+  <span class="grow-by">優里</span>
+  <span class="grow-for">吉他三重奏</span>
+  <span class="grow-link"></span>
+</li><li class="grow">
+  <span class="grow-title"><span lang="ja">ガリレオは恋をする</span></span>
+  <span class="grow-by">優里</span>
+  <span class="grow-for">吉他二重奏</span>
+  <span class="grow-link"></span>
+</li><li class="grow">
+  <span class="grow-title"><span lang="ja">花</span> <span class="grow-en">Hana</span></span>
+  <span class="grow-by">藤井风</span>
+  <span class="grow-for">吉他二重奏</span>
+  <span class="grow-link"></span>
+</li><li class="grow">
+  <span class="grow-title"><span lang="en">Ghost of a Smile</span></span>
+  <span class="grow-by"><span lang="en">EGOIST</span></span>
+  <span class="grow-for">吉他二重奏</span>
+  <span class="grow-link"></span>
+</li><li class="grow">
+  <span class="grow-title">分裂</span>
+  <span class="grow-by">周杰伦</span>
+  <span class="grow-for">吉他二重奏</span>
+  <span class="grow-link"></span>
+</li>    </ol>
+  </div>
+</section>
 </main>
 <footer class="colophon">
   <div class="wrap colophon-grid">
@@ -373,6 +314,6 @@
   </div>
   <p class="pl-status" data-pl="status" role="status"></p>
 </section><div id="announcer" class="vh" aria-live="polite"></div>
-<script type="module" src="../../assets/js/site.js?v=a8ca27fca9"></script>
+<script type="module" src="../../assets/js/site.js?v=1a3c8d5722"></script>
 </body>
 </html>

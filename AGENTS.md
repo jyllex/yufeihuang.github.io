@@ -46,6 +46,11 @@ A carefully typeset printed music publication that happens to contain interactiv
 - Durations always with true primes: `6′10″`, `ca. 4′00″` (ja `約4′00″`, zh `约4′00″`).
 - Layout: 1320 px wrap, a 3/9 "margin label" grid for sections, fine 1 px rules,
   generous white space, contents-page lists with dot leaders. Square corners.
+- Home, Works and Concerts are stacks of full-width **blocks** (owner's request, Dec 2026, after
+  the first yufeihuang.art): `.block` on paper, `.block-tint` on paper-2, the footer as a dark
+  block. Home: name + portrait split, concert posters, works in three columns, About lines.
+  Works are grouped Classical music / Popular music / Guitar arrangements (`genre` on each
+  work; guitar arrangements in `content/guitar.json`).
 - Avoid: rounded card grids, pill buttons, shadows, glassmorphism, gradients, emoji,
   decorative icons, gears, vinyl, cassette players, 3D rooms, fake paper damage, stock
   photos, AI illustrations, generic audio visualisers, particles, scroll hijacking,
@@ -83,7 +88,8 @@ A carefully typeset printed music publication that happens to contain interactiv
 - Demo data lives only in `_build/content/demo/` and is only used by `--preview`.
 - Calendar: UID = concert id, SEQUENCE bumps automatically on change
   (`_build/state/calendar.json`, commit it). Unknown times → all-day; unknown end → none.
-- Never alter supplied recordings (no normalising, compressing, trimming).
+- Never alter supplied recordings (no normalising, dynamic compression, trimming). Web copies
+  are plain MP3 encodes of the masters at the same level; note the master in `master`.
 
 ## 6. Interactive composition pages
 

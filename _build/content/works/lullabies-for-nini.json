@@ -13,7 +13,10 @@
     "zh": "钢琴独奏EP"
   },
   "year": 2025,
-  "duration": null,
+  "duration": {
+    "seconds": 662,
+    "approx": false
+  },
   "players": [
     {
       "instrument": "piano"
@@ -35,22 +38,28 @@
   },
   "movements": [
     {
-      "title": "The Hourglass"
+      "title": "The Hourglass",
+      "titleJa": "砂時計"
     },
     {
-      "title": "Amber"
+      "title": "Amber",
+      "titleJa": "夕映え"
     },
     {
-      "title": "Twilight Lullaby"
+      "title": "Twilight Lullaby",
+      "titleJa": "夕凪"
     },
     {
-      "title": "Candlelight"
+      "title": "Candlelight",
+      "titleJa": "キャンデラブラ"
     },
     {
-      "title": "Moonlight Lullaby"
+      "title": "Moonlight Lullaby",
+      "titleJa": "月の畔"
     },
     {
-      "title": "Starlight Lullaby"
+      "title": "Starlight Lullaby",
+      "titleJa": "夢へ"
     }
   ],
   "links": [
@@ -73,7 +82,118 @@
       "kind": "listen"
     }
   ],
-  "source": "Old site /lullabiesfornini/.",
+  "source": "Old site /lullabiesfornini/. Track list and recordings from the owner's EP folder (audio/*_played by maryna.wav). Duration = sum of the six tracks.",
   "review": "approved",
-  "updated": "2026-12-20"
+  "updated": "2026-12-20",
+  "genre": "popular",
+  "recordings": [
+    {
+      "id": "r-nini-1",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/lullabies-for-nini/01-the-hourglass.mp3",
+      "durationSeconds": 96,
+      "label": {
+        "en": "1. The Hourglass"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+    },
+    {
+      "id": "r-nini-2",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/lullabies-for-nini/02-amber.mp3",
+      "durationSeconds": 115,
+      "label": {
+        "en": "2. Amber"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+    },
+    {
+      "id": "r-nini-3",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/lullabies-for-nini/03-twilight-lullaby.mp3",
+      "durationSeconds": 153,
+      "label": {
+        "en": "3. Twilight Lullaby"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+    },
+    {
+      "id": "r-nini-4",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/lullabies-for-nini/04-candlelight.mp3",
+      "durationSeconds": 54,
+      "label": {
+        "en": "4. Candlelight"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+    },
+    {
+      "id": "r-nini-5",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/lullabies-for-nini/05-moonlight-lullaby.mp3",
+      "durationSeconds": 139,
+      "label": {
+        "en": "5. Moonlight Lullaby"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+    },
+    {
+      "id": "r-nini-6",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/lullabies-for-nini/06-starlight-lullaby.mp3",
+      "durationSeconds": 105,
+      "label": {
+        "en": "6. Starlight Lullaby"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+    }
+  ]
 }

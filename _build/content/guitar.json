@@ -1,0 +1,184 @@
+{
+  "_about": "A selection of guitar arrangements from the owner's ‘00 完成’ (finished) folder: the ones also published on MyMusicSheet, plus the duo and trio arrangements. Titles and composers are read from the Guitar Pro files; ‘for’ is from the file names. Shown on the Works page under Guitar arrangements, in this order.",
+  "arrangements": [
+    {
+      "id": "g-dandelion",
+      "title": {
+        "original": "蒲公英的约定",
+        "en": "A Dandelion’s Promise",
+        "originalLang": "zh"
+      },
+      "by": {
+        "en": "Jay Chou",
+        "ja": "ジェイ・チョウ",
+        "zh": "周杰伦"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/65434",
+      "file": "jay chou_蒲公英的约定.gp"
+    },
+    {
+      "id": "g-lustrous-stars",
+      "title": {
+        "original": "寒星遥遥",
+        "en": "Lustrous Stars",
+        "originalLang": "zh"
+      },
+      "by": {
+        "en": "Genshin Impact (HOYO-MiX)",
+        "ja": "原神（HOYO-MiX）",
+        "zh": "原神（HOYO-MiX）"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/139385",
+      "file": "genshin impact_fontaine_寒星遥遥 Lustrous Stars.gp"
+    },
+    {
+      "id": "g-across-the-meadows",
+      "title": {
+        "original": "漫徊繁荫之原",
+        "en": "Across the Meadows",
+        "originalLang": "zh"
+      },
+      "by": {
+        "en": "Genshin Impact (HOYO-MiX)",
+        "ja": "原神（HOYO-MiX）",
+        "zh": "原神（HOYO-MiX）"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/139390",
+      "file": "genshin impact_fontaine_漫徊繁荫之原 Across the Meadows.gp"
+    },
+    {
+      "id": "g-new-moon",
+      "title": {
+        "original": "新月的摇篮曲（其一）：伴月同眠",
+        "en": "Lullaby of the New Moon (I): Somnias a Luna",
+        "originalLang": "zh"
+      },
+      "by": {
+        "en": "Genshin Impact (HOYO-MiX)",
+        "ja": "原神（HOYO-MiX）",
+        "zh": "原神（HOYO-MiX）"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/358553",
+      "file": "genshin impact_nodkrai_新月的摇篮曲.gp"
+    },
+    {
+      "id": "g-ruu",
+      "title": {
+        "original": "阿馏之歌",
+        "en": "Ruu’s Song",
+        "originalLang": "zh"
+      },
+      "by": {
+        "en": "Genshin Impact (HOYO-MiX)",
+        "ja": "原神（HOYO-MiX）",
+        "zh": "原神（HOYO-MiX）"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/65898",
+      "file": "genshin impact_inazuma_阿馏之歌.gp"
+    },
+    {
+      "id": "g-i-truly-believe",
+      "title": {
+        "original": "我是如此相信",
+        "en": "I Truly Believe",
+        "originalLang": "zh"
+      },
+      "by": {
+        "en": "Jay Chou",
+        "ja": "ジェイ・チョウ",
+        "zh": "周杰伦"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/65451",
+      "file": "jay chou_我是如此相信.gp"
+    },
+    {
+      "id": "g-100-jisho",
+      "title": {
+        "original": "想いを巡らす100の事象",
+        "originalLang": "ja"
+      },
+      "by": {
+        "en": "EGOIST"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/319246",
+      "file": "egoist_想いを巡らす100の事象.gp"
+    },
+    {
+      "id": "g-dried-flower",
+      "title": {
+        "original": "ドライフラワー",
+        "en": "Dried Flower",
+        "originalLang": "ja"
+      },
+      "by": {
+        "en": "Yuuri",
+        "ja": "優里",
+        "zh": "優里"
+      },
+      "players": 3,
+      "file": "優里_ドライフラワー_trio guitar.gp"
+    },
+    {
+      "id": "g-galileo",
+      "title": {
+        "original": "ガリレオは恋をする",
+        "originalLang": "ja"
+      },
+      "by": {
+        "en": "Yuuri",
+        "ja": "優里",
+        "zh": "優里"
+      },
+      "players": 2,
+      "file": "優里_ガリレオは恋をする_duo guitar.gp"
+    },
+    {
+      "id": "g-hana",
+      "title": {
+        "original": "花",
+        "en": "Hana",
+        "originalLang": "ja"
+      },
+      "by": {
+        "en": "Fujii Kaze",
+        "ja": "藤井風",
+        "zh": "藤井风"
+      },
+      "players": 2,
+      "file": "藤井風_花_duo guitar.gp"
+    },
+    {
+      "id": "g-ghost-of-a-smile",
+      "title": {
+        "original": "Ghost of a Smile",
+        "originalLang": "en"
+      },
+      "by": {
+        "en": "EGOIST"
+      },
+      "players": 2,
+      "file": "egoist_ghost of a smile_duo guitar.gp"
+    },
+    {
+      "id": "g-fenlie",
+      "title": {
+        "original": "分裂",
+        "originalLang": "zh"
+      },
+      "by": {
+        "en": "Jay Chou",
+        "ja": "ジェイ・チョウ",
+        "zh": "周杰伦"
+      },
+      "players": 2,
+      "file": "jay chou_分裂_duo guitar.gp"
+    }
+  ]
+}

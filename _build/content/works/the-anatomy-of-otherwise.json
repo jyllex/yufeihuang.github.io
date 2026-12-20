@@ -30,8 +30,10 @@
     "chamber"
   ],
   "level": "B",
-  "visibility": "public",
+  "visibility": "private",
   "source": "Brief §33: flute, oboe, clarinet, bassoon, horn and piano, 2026.",
   "review": "approved",
-  "updated": "2026-12-20"
+  "updated": "2026-12-20",
+  "hiddenBecause": "Not among the works folders the owner supplied on 20 Dec 2026 ('refer to the files in those folders'). Set visibility to public to show it again.",
+  "genre": "classical"
 }

@@ -1,55 +1,23 @@
 {
   "_about": "About page. Every block has 'review': only 'approved' blocks appear in production builds. Nothing here is published until the owner approves it.",
   "portrait": {
-    "file": "media/img/hero.jpg",
+    "file": "media/img/portrait-wall.jpg",
     "alt": {
-      "en": "Yufei Huang seated at a piano",
-      "ja": "ピアノの前に座る黄昱斐",
-      "zh": "坐在钢琴前的黄昱斐"
+      "en": "Yufei Huang seated against a concrete wall",
+      "ja": "コンクリートの壁の前に座る黄昱斐",
+      "zh": "靠着混凝土墙坐着的黄昱斐"
     },
     "credit": null,
     "review": "approved"
   },
   "intro": {
-    "review": "draft",
+    "review": "approved",
+    "source": "The About text of the old yufeihuang.art home page, in the owner's own three versions.",
     "text": {
-      "en": "Hi, I’m Yufei.\n\nI’m from China and currently studying composition in Tokyo. I previously studied psychology and music at Cornell University.\n\nMost of the music I write is for acoustic instruments. I also occasionally work on arrangements, electronic music and music for animation.\n\nOutside of music, I like film photography, old mechanical things and video games.",
-      "ja": "こんにちは、黄昱斐（コウ・イクヒ）です。\n\n中国出身で、いまは東京で作曲を勉強しています。以前はコーネル大学で心理学と音楽を学びました。\n\n書いている曲の多くはアコースティック楽器のためのものです。ときどき編曲や電子音楽、アニメーションの音楽にも取り組んでいます。\n\n音楽以外では、フィルム写真、古い機械もの、ゲームが好きです。",
-      "zh": "你好，我是黄昱斐。\n\n我来自中国，现在在东京学习作曲。之前在康奈尔大学学习心理学和音乐。\n\n我写的音乐大多是为原声乐器而作，偶尔也做编曲、电子音乐和动画配乐。\n\n音乐之外，我喜欢胶片摄影、老式机械物件和电子游戏。"
+      "en": "I compose simply because it’s the only thing that keeps me interested. Most of my works come from curiosity — about sound, about structure, and about why people are moved by certain things.\n\nI’m currently studying composition at Toho Gakuen School of Music in Japan. Studying composition is often painful — a constant loop of self-doubt and confusion while searching for a sound that feels like my own. I don’t aim to make music that sounds “great” or “profound.” I write what feels logical and persuading — whether it’s a large orchestral piece or a thirty-second tune.\n\nSometimes I pretend to be serious and write so-called “art music.” Other times I write something simple, intuitive, or even popular. For me, those boundaries don’t really matter.\n\nThis site is just where I leave my works — finished or not — in case someone out there finds something in them.",
+      "ja": "作曲をしているのは、ただそれが唯一、長く興味を持ち続けられることだからです。私の作品の多くは、好奇心から生まれます――音への、構造への、そして人がなぜ何かに心を動かされるのかということへの。\n\n現在、私は日本の桐朋学園大学で作曲を学んでいます。作曲を学ぶということは、常に自己疑念と隣り合わせの苦しい過程です。自分の「声」を模索しながら、迷い続ける毎日でもあります。この騒がしい時代にあって、私は音楽を「偉大」や「深遠」にしようとは思いません。ただ、自分にとって筋が通り、論理的に納得できるものを書きたい――それが長大な管弦楽曲であっても、三十秒の旋律であっても。\n\nときには「芸術音楽」と呼ばれるものを書くこともあれば、極めて単純で直感的、大衆的な旋律を書くこともあります。私にとって、その境界にはあまり意味がありません。\n\nこのサイトは、ただ私の作品を置く場所にすぎません。未完成であっても、ここに残しておきたい。いつか、誰かがそれを聴き、理解してくれるかもしれない――そんな場所です。",
+      "zh": "我作曲，只是因为这是唯一让我持续感兴趣的事。大多数作品都来自好奇——对声音、对结构，也对人为什么会被某种东西打动。\n\n我现在就读于日本桐朋学園大学。学作曲其实是一个痛苦的过程，每天都在自我怀疑，也在迷茫地寻找属于自己的声音。在这个嘈杂的时代，我并不想把音乐写得“伟大”或“深刻”；我只是写出自己觉得合理、逻辑自洽的东西——无论是长篇的管弦乐，还是三十秒的旋律。\n\n有时我会装模作样地写一些所谓的“艺术音乐”，也有时写非常简单、直觉、大众化的旋律。对我来说，这些界线并不重要。\n\n这个网站只是我放置作品的地方——无论它们是否完整，都留在这里，也许会被某个人听到、理解。"
     }
-  },
-  "education": {
-    "review": "draft",
-    "items": [
-      {
-        "years": "2023",
-        "text": {
-          "en": "Cornell University, B.A. — psychology major, music minor",
-          "ja": "コーネル大学 学士課程修了（心理学専攻、音楽副専攻）",
-          "zh": "康奈尔大学 文学学士（心理学主修，音乐辅修）"
-        }
-      },
-      {
-        "years": null,
-        "text": {
-          "en": "Composition studies, Showa University of Music",
-          "ja": "昭和音楽大学にて作曲を学ぶ",
-          "zh": "于昭和音乐大学学习作曲"
-        }
-      },
-      {
-        "years": null,
-        "text": {
-          "en": "Graduate composition studies, Toho Gakuen School of Music (current)",
-          "ja": "桐朋学園大学大学院 作曲専攻（在学中）",
-          "zh": "桐朋学园大学 研究生 作曲专业（在读）"
-        }
-      }
-    ]
-  },
-  "teachers": {
-    "review": "draft",
-    "items": []
   },
   "awards": {
     "review": "draft",
@@ -75,52 +43,5 @@
         "concert": "c-2026-12-02-jscm"
       }
     ]
-  },
-  "collaborations": {
-    "review": "draft",
-    "items": []
-  },
-  "materials": {
-    "biographies": [
-      {
-        "id": "bio-short",
-        "label": {
-          "en": "Short biography",
-          "ja": "略歴（短）",
-          "zh": "简介（短）"
-        },
-        "text": null,
-        "review": "draft"
-      },
-      {
-        "id": "bio-full",
-        "label": {
-          "en": "Full biography",
-          "ja": "略歴（長）",
-          "zh": "简介（长）"
-        },
-        "text": null,
-        "review": "draft"
-      }
-    ],
-    "photos": [
-      {
-        "file": "media/img/hero.jpg",
-        "label": {
-          "en": "Portrait (landscape)"
-        },
-        "credit": null,
-        "review": "approved"
-      }
-    ],
-    "pronunciation": {
-      "en": "Yufei Huang. In Chinese 黄昱斐 (Huáng Yùfěi); in Japanese read コウ・イクヒ.",
-      "ja": "黄昱斐（コウ・イクヒ）。中国語では Huáng Yùfěi、英語表記は Yufei Huang。",
-      "zh": "黄昱斐（Huáng Yùfěi），英文 Yufei Huang，日文读音 コウ・イクヒ。",
-      "_draft": [
-        "ja",
-        "zh"
-      ]
-    }
   }
 }

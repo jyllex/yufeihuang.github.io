@@ -51,5 +51,14 @@
   ],
   "source": "Text and details from the old yufeihuang.art page /yh1/. The score's cover reads “Variation in C minor — Lament”.",
   "review": "approved",
-  "updated": "2026-12-20"
+  "updated": "2026-12-20",
+  "genre": "classical",
+  "cover": {
+    "file": "media/img/variations-c-minor-cover.jpg",
+    "alt": {
+      "en": "Cover of Variation in C minor",
+      "ja": "「Variation in C minor」のジャケット",
+      "zh": "《Variation in C minor》封面"
+    }
+  }
 }

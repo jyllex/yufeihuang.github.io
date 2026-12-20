@@ -166,10 +166,18 @@
 /* ---------------------------------------------------------------- colophon */
 .colophon {
   margin-top: var(--band);
-  border-top: 1px solid var(--ink);
-  padding-block: 2.25rem 3rem;
+  background: var(--foot-bg);
+  color: var(--foot-ink);
+  padding-block: 2.75rem 3.25rem;
   font-size: var(--t-small);
 }
+.colophon a { color: inherit; }
+.colophon a:hover, .colophon [aria-current="true"] { color: var(--foot-strong); }
+.colophon .colophon-small, .colophon .colophon-privacy { color: var(--foot-ink-2); }
+.colophon .lang-switch a { color: var(--foot-ink-2); }
+.colophon .lang-switch a[aria-current], .colophon .lang-switch a:hover { color: var(--foot-strong); text-decoration-color: var(--foot-strong); }
+.colophon .theme-toggle { color: var(--foot-ink); }
+.colophon .theme-toggle:hover { color: var(--foot-strong); }
 .colophon-grid {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);

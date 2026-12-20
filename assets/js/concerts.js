@@ -1,5 +1,5 @@
 /* Concerts page: list / calendar / poster views, and the composition filter.
- * The list and posters are plain HTML; the calendar is drawn from the JSON in the page. */
+ * The list (poster cards) is plain HTML; the calendar is drawn from the JSON in the page. */
 export function mount(el, { siteData }) {
   const tabs = [...el.querySelectorAll(".view-switch [role=tab]")];
   const data = JSON.parse(document.getElementById("concert-data").textContent);
@@ -100,19 +100,19 @@ export function mount(el, { siteData }) {
   if (filter) {
     filter.addEventListener("change", () => {
       const w = filter.value;
-      el.querySelectorAll("#view-list .concert-row").forEach((row) => {
+      el.querySelectorAll("#view-list .ccard").forEach((row) => {
         row.hidden = !!w && !(row.dataset.works || "").split(" ").includes(w);
       });
-      el.querySelectorAll("#view-list .concert-rows").forEach((ol) => {
+      el.querySelectorAll("#view-list .ccards").forEach((ol) => {
         const any = [...ol.children].some((li) => !li.hidden);
         ol.hidden = !any;
         const head = ol.previousElementSibling;
-        if (head && head.classList.contains("year-head")) head.hidden = !any;
+        if (head && head.classList.contains("list-head")) head.hidden = !any;
       });
     });
   }
 
   const h = location.hash.slice(1);
-  select(["list", "calendar", "posters"].includes(h) ? h : "list");
+  select(h === "calendar" ? "calendar" : "list");
   return { destroy() {} };
 }

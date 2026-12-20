@@ -2,6 +2,24 @@
 
 The live site on `main` is unchanged until the owner approves merging.
 
+## Changes of 20 December 2026 (owner's notes on the preview)
+
+- Home: new line "might be a composer, mostly procrastinating …" (JA/ZH translated), the piano
+  portrait instead of the notation detail, and a block layout like the first yufeihuang.art:
+  name + portrait, concert posters, works in three columns, a few lines about me, news, dark footer.
+- About: the old site's About text in all three languages; Education, Teachers and "For
+  organisers" removed (the printable works and performance lists are no longer built).
+- Concerts: the list is now poster cards (official flyer, or a typographic stand-in).
+- Works: three groups — Classical music (YH.1–7, then the orchestrations), Popular music
+  (cover cards), Guitar arrangements (`content/guitar.json`, 12 picked from `00 完成`). Search,
+  filters and the ensemble finder are off the page for now (`static/js/catalogue.js` kept).
+- Real material from the works folders: Lullabies for Nini (six tracks, Maryna Buksha) and
+  Four Pieces I and III as playable recordings (MP3 encodes of the WAV masters, level
+  unchanged); covers for YH.1 and YH.2; YH.7 duration and programme note, YH.4 duration from
+  the scores.
+- Works without files in the folders (Uzumaki, RINGDOWN, Shin-No-Mihashira, The Anatomy of
+  Otherwise) are private: not built.
+
 ## Working
 
 - **Build**: Python + Jinja2 static generator; content as JSON; `--check` validation (ids,

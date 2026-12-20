@@ -38,7 +38,7 @@
 <a class="skip" href="#main">{{ p.t('nav.skip') }}</a>
 <div id="page" data-kind="{{ p.kind }}" data-route="{{ p.route }}">
 <script type="application/json" id="yh-data">{{ p.json(b.js_data(p.lang)) }}</script>
-{% if b.preview %}<p class="preview-bar" role="note">{{ p.t('misc.preview') }}</p>
+{% if b.preview %}<p class="preview-bar" role="note">{{ p.t('misc.preview') if S.demo else p.t('misc.previewNoDemo') }}</p>
 {% endif %}
 {% if p.kind != 'live' and p.kind != 'redirect' %}{% include "partials/masthead.html" %}{% endif %}
 <main id="main" tabindex="-1">

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import concert_feature, concert_row, flags with context %}
+{% from "partials/macros.html" import concert_card, flags with context %}
 {% block main %}
 {% set up = S.upcoming() %}
 {% set past = S.past() %}
@@ -11,9 +11,8 @@
 
 <div class="wrap concerts" data-component="concerts">
   <div class="view-switch" role="tablist" aria-label="{{ p.t('concerts.view') }}">
-    <a role="tab" href="#list" data-view="list" aria-selected="true" id="tab-list" aria-controls="view-list">{{ p.t('concerts.list') }}</a>
+    <a role="tab" href="#list" data-view="list" aria-selected="true" id="tab-list" aria-controls="view-list">{{ p.t('concerts.posters') }}</a>
     <a role="tab" href="#calendar" data-view="calendar" aria-selected="false" id="tab-calendar" aria-controls="view-calendar">{{ p.t('concerts.calendar') }}</a>
-    <a role="tab" href="#posters" data-view="posters" aria-selected="false" id="tab-posters" aria-controls="view-posters">{{ p.t('concerts.posters') }}</a>
   </div>
 
   {% set works_with = [] %}{% for c in S.listed_concerts() %}{% for perf in c.performances %}{% if perf.work in S.work_by_id and perf.work not in works_with %}{% set _ = works_with.append(perf.work) %}{% endif %}{% endfor %}{% endfor %}
@@ -25,24 +24,18 @@
     {% endif %}
     <h2 class="list-head">{{ p.t('concerts.upcoming') }}</h2>
     {% if up %}
-      {% for year, items in up|groupby('_t.start_date.year') %}
-      <h3 class="year-head">{{ year }}</h3>
-      <ol class="concert-rows">
-        {% for c in items %}{{ concert_row(p, c) }}{% endfor %}
-      </ol>
-      {% endfor %}
+    <ol class="ccards">
+      {% for c in up %}{{ concert_card(p, c) }}{% endfor %}
+    </ol>
     {% else %}
       <p class="quiet">{{ p.t('concerts.none') }} {{ p.t('concerts.noneHint') }}</p>
     {% endif %}
 
     {% if past %}
     <h2 class="list-head">{{ p.t('concerts.past') }}</h2>
-    {% for year, items in past|groupby('_t.start_date.year')|reverse %}
-    <h3 class="year-head">{{ year }}</h3>
-    <ol class="concert-rows is-history">
-      {% for c in items %}{{ concert_row(p, c) }}{% endfor %}
+    <ol class="ccards is-history">
+      {% for c in past %}{{ concert_card(p, c) }}{% endfor %}
     </ol>
-    {% endfor %}
     {% endif %}
   </section>
 
@@ -51,27 +44,6 @@
     <noscript><p class="quiet">{{ p.t('concerts.list') }}</p></noscript>
   </section>
 
-  <section id="view-posters" class="view" role="tabpanel" aria-labelledby="tab-posters" hidden>
-    <ul class="posters">
-      {% for c in (up + past) %}
-      <li class="poster{{ ' is-type' if not c.flyer }}">
-        <a href="{{ p.concert_url(c) }}" class="poster-link">
-          {% if c.flyer %}
-          {{ p.picture(c.flyer.file, p.text(c.flyer.description) if c.flyer.description else p.name_plain(c.title), sizes='(min-width: 1100px) 300px, (min-width: 600px) 30vw, 45vw', widths=(320, 640)) }}
-          {% else %}
-          <span class="poster-type" aria-hidden="true">
-            <span class="pt-date">{{ p.date_long(c._t.start_date, False) }}</span>
-            <span class="pt-title">{{ p.name_of(c.title) }}</span>
-            <span class="pt-works">{% for perf in c.performances %}{% if perf.work in S.work_by_id %}{{ S.work_by_id[perf.work].title.original }}{{ p.t('misc.listSep') if not loop.last }}{% endif %}{% endfor %}</span>
-            <span class="pt-name">Yufei Huang</span>
-          </span>
-          {% endif %}
-          <span class="poster-caption"><span class="pc-date">{{ p.date_short(c._t.start_date) }}</span> <span class="pc-title">{{ p.name_of(c.title) }}</span>{{ flags(p, c) }}</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-  </section>
 </div>
 <script type="application/json" id="concert-data">{{ p.json(b.calendar_events(p)) }}</script>
 {% endblock %}

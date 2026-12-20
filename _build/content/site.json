@@ -29,20 +29,20 @@
   ],
   "home": {
     "intro": {
-      "en": "I’m a composition student currently living in Tokyo. Here are some of the things I’ve been working on.",
-      "ja": "東京で作曲を勉強している学生です。最近取り組んでいるものを、ここにまとめています。",
-      "zh": "我是一名在东京学习作曲的学生。这里是我最近在做的一些东西。",
-      "_draft": [
-        "ja",
-        "zh"
-      ]
+      "en": "might be a composer, mostly procrastinating …",
+      "ja": "作曲家かもしれない。だいたい先延ばし中……",
+      "zh": "也许算个作曲家，大部分时间在拖延……"
     },
     "visual": {
-      "kind": "fragment",
-      "work": "w-yh6"
+      "kind": "photo",
+      "file": "media/img/portrait-piano.jpg",
+      "alt": {
+        "en": "Yufei Huang at a piano, chin resting on one hand",
+        "ja": "ピアノの前で頬杖をつく黄昱斐",
+        "zh": "坐在钢琴前托着下巴的黄昱斐"
+      }
     },
     "featuredConcert": null,
-    "featuredWorks": "by-work-field",
     "newsCount": 4
   },
   "description": {
@@ -155,18 +155,45 @@
   ],
   "elsewhere": [
     {
-      "category": "arrangements",
+      "category": "guitar",
       "label": {
-        "en": "Pop and soundtrack arrangements for acoustic guitar",
-        "ja": "アコースティック・ギター編曲（ポップス・サウンドトラック）",
-        "zh": "原声吉他编曲（流行与原声音乐）",
-        "_draft": [
-          "ja",
-          "zh"
-        ]
+        "en": "All guitar arrangements on MyMusicSheet",
+        "ja": "ギター編曲の一覧（MyMusicSheet）",
+        "zh": "全部吉他编曲（MyMusicSheet）"
       },
       "href": "https://www.mymusicsheet.com/yufeiyyy",
       "site": "MyMusicSheet"
+    }
+  ],
+  "genres": [
+    {
+      "id": "classical",
+      "label": {
+        "en": "Classical music",
+        "ja": "クラシック",
+        "zh": "古典音乐"
+      }
+    },
+    {
+      "id": "popular",
+      "label": {
+        "en": "Popular music",
+        "ja": "ポピュラー",
+        "zh": "流行音乐"
+      }
+    },
+    {
+      "id": "guitar",
+      "label": {
+        "en": "Guitar arrangements",
+        "ja": "ギター編曲",
+        "zh": "吉他编曲"
+      },
+      "note": {
+        "en": "Songs and game music I arranged for acoustic guitar. The scores are on MyMusicSheet.",
+        "ja": "アコースティック・ギターのために編曲した歌やゲーム音楽です。楽譜は MyMusicSheet で公開しています。",
+        "zh": "我为原声吉他改编的歌曲和游戏音乐，乐谱发布在 MyMusicSheet。"
+      }
     }
   ]
 }

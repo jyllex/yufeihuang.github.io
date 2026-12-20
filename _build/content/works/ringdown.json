@@ -18,9 +18,11 @@
     "duo"
   ],
   "level": "B",
-  "visibility": "public",
+  "visibility": "private",
   "source": "Brief §33: bassoon and piano, 2026. NB earlier chats describe RINGDOWN as a piece for prepared piano and six players; check.",
   "moduleIdea": "Excite a string and watch the vibration decay (brief §12.2). Not started.",
   "review": "approved",
-  "updated": "2026-12-20"
+  "updated": "2026-12-20",
+  "hiddenBecause": "Not among the works folders the owner supplied on 20 Dec 2026 ('refer to the files in those folders'). Set visibility to public to show it again.",
+  "genre": "classical"
 }

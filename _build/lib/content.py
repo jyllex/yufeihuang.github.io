@@ -49,6 +49,7 @@ class LocalJSONSource:
             "concerts": [self._read(p) | {"_file": p.name} for p in sorted((r / "concerts").glob("*.json"))],
             "texts": [self._read(p) | {"_file": p.name} for p in sorted((r / "texts").glob("*.json"))],
             "recordings": [], "sync": {},
+            "guitar": self._read(r / "guitar.json")["arrangements"] if (r / "guitar.json").exists() else [],
         }
         for t in data["texts"]:
             t["_body"] = (r / "texts" / t["body"]).read_text(encoding="utf-8")
@@ -91,6 +92,7 @@ class Store:
         self.texts = [t for t in raw["texts"] if self._ok_review(t)]
         self.text_by_slug = {t["slug"]: t for t in self.texts}
         self.news = [n for n in raw["news"] if self._ok_review(n)]
+        self.guitar = [g for g in raw["guitar"] if self._ok_review(g)]
         self._attach_demo_recordings(raw["recordings"])
         self._derive()
 
@@ -168,6 +170,8 @@ class Store:
         work_ids = {w["id"] for w in raw["works"]}
         for w in raw["works"]:
             where = f"works/{w['_file']}"
+            if w.get("genre") not in ("classical", "orchestration", "popular"):
+                self._err(where, "genre must be classical, orchestration or popular")
             if w.get("level", "B") not in LEVELS:
                 self._err(where, "level must be A, B or C")
             for p in w.get("players", []):
@@ -302,6 +306,14 @@ class Store:
 
     def listed_works(self):
         return [w for w in self.works if w["_listed"]]
+
+    def works_in_genre(self, genre):
+        """Listed works of one genre (site.json 'genres'; arrangements for orchestra are 'orchestration'), newest first."""
+        ws = [w for w in self.listed_works() if w.get("genre") == genre]
+        def num(w):
+            m = re.search(r"(\d+)", w.get("catalogue") or "")
+            return -int(m.group(1)) if m else 0
+        return sorted(ws, key=lambda w: (-(w.get("year") or 0), num(w), w["title"]["original"].lower()))
 
     def featured_works(self):
         ws = [w for w in self.listed_works() if w.get("featured")]

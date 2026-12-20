@@ -130,3 +130,55 @@
   <span class="e-dur">{{ p.dur(w) or '' }}</span>
 </li>
 {%- endmacro %}
+
+{# ------------------------------------------------------------ poster cards (concert lists, home) #}
+{% macro concert_card(p, c, heading='h3') -%}
+{%- set t = c._t -%}
+<li class="ccard{{ ' is-cancelled' if c.status == 'cancelled' else '' }}{{ ' is-past' if c._past else '' }}" data-end="{{ t.last.isoformat() }}" data-works="{{ c.performances|map(attribute='work')|join(' ') }}">
+  <a class="ccard-poster{{ ' is-type' if not c.flyer else '' }}" href="{{ p.concert_url(c) }}" tabindex="-1" aria-hidden="true">
+    {%- if c.flyer -%}
+    {{ p.picture(c.flyer.file, '', sizes='(min-width: 1100px) 330px, (min-width: 640px) 30vw, 86vw', widths=(360, 720, 1080)) }}
+    {%- else -%}
+    <span class="poster-type">
+      <span class="pt-date">{{ p.date_long(t.start_date, False) }}</span>
+      <span class="pt-title">{{ p.name_of(c.title) }}</span>
+      <span class="pt-works">{% for perf in c.performances %}{% if perf.work in S.work_by_id %}{{ S.work_by_id[perf.work].title.original }}{{ p.t('misc.listSep') if not loop.last }}{% endif %}{% endfor %}</span>
+      <span class="pt-name">Yufei Huang</span>
+    </span>
+    {%- endif -%}
+  </a>
+  <div class="ccard-text">
+    <time class="ccard-date" datetime="{{ (t.start or t.start_date).isoformat() }}">{% if t.multi_day %}{{ p.date_range(t.start_date, t.end_date) }}{% else %}{{ p.date_long(t.start_date) }}{% endif %}</time>
+    <{{ heading }} class="ccard-title"><a href="{{ p.concert_url(c) }}">{{ p.name_of(c.title) }}</a>{{ flags(p, c) }}</{{ heading }}>
+    <p class="ccard-place">{{ concert_place(p, c) }}</p>
+    <ul class="ccard-works">
+      {%- for perf in c.performances %}{% set w = S.work_by_id.get(perf.work) %}{% if w %}
+      <li>{% if perf.premiere %}<span class="ccard-premiere">{{ p.t('event.premiere.' ~ perf.premiere) }}</span>{% endif %}<a href="{{ p.work_url(w) }}">{{ p.work_title(w, False) }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+    {%- set st = status_label(p, c) %}{% if st|trim %}<p class="ccard-status">{{ st }}</p>{% endif %}
+  </div>
+</li>
+{%- endmacro %}
+
+{# ------------------------------------------------------------ works page blocks #}
+{% macro work_card(p, w) -%}
+<li class="wcard">
+  <a class="wcard-cover" href="{{ p.work_url(w) }}" tabindex="-1" aria-hidden="true">{% if w.cover %}{{ p.picture(w.cover.file, '', sizes='(min-width: 1100px) 300px, (min-width: 640px) 40vw, 86vw', widths=(360, 720)) }}{% endif %}</a>
+  <div class="wcard-text">
+    <h3 class="wcard-title"><a href="{{ p.work_url(w) }}">{{ p.work_title(w) }}</a>{{ flags(p, w) }}</h3>
+    <p class="wcard-meta">{% if w.form %}{{ p.L(w.form) }}{% else %}{{ p.instrumentation(w) }}{% endif %}{% if w.year %}<span class="wcard-year num">{{ w.year }}</span>{% endif %}</p>
+    {%- if w._has_recording %}<p class="wcard-av">{{ glyph('recording', p.t('legend.recording')) }}</p>{% endif %}
+  </div>
+</li>
+{%- endmacro %}
+
+{% macro guitar_row(p, g) -%}
+<li class="grow">
+  <span class="grow-title">{% if g.href %}<a href="{{ g.href }}" rel="noopener">{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}</a>{% else %}{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}{% endif %}
+    {%- if g.title.en and g.title.en != g.title.original %} <span class="grow-en">{{ g.title.en }}</span>{% endif %}</span>
+  <span class="grow-by">{{ p.L(g.by) }}</span>
+  <span class="grow-for">{{ p.t('guitar.for.' ~ g.players) }}</span>
+  <span class="grow-link">{% if g.href %}<a href="{{ g.href }}" rel="noopener" aria-label="{{ p.t('guitar.scoreAt') }}: {{ g.title.en or g.title.original }}">{{ p.t('guitar.score') }}</a>{% endif %}</span>
+</li>
+{%- endmacro %}

@@ -7,8 +7,8 @@
  *  - the catalogue filters, concert views, score viewer and composition modules, each
  *    loaded only on the pages that use them.
  */
-import { player, initPlayerUI, trackFromElement } from "./player.js?v=a8ca27fca9";
-import { initRouter } from "./router.js?v=a8ca27fca9";
+import { player, initPlayerUI, trackFromElement } from "./player.js?v=1a3c8d5722";
+import { initRouter } from "./router.js?v=1a3c8d5722";
 
 const BASE = new URL("../../", import.meta.url);      // the site root, wherever it is served
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -230,7 +230,7 @@ function dropEndedEvents(root) {
   // The site is rebuilt from time to time; until then, events that have ended are taken out
   // of "upcoming" lists here so a stale page never advertises a past concert.
   const now = Date.now();
-  root.querySelectorAll(".band-concerts [data-end], #view-list .concert-rows:not(.is-history) [data-end], .live-concerts [data-end]").forEach((el) => {
+  root.querySelectorAll("#view-list .ccards:not(.is-history) [data-end], .live-concerts [data-end]").forEach((el) => {
     if (Date.parse(el.dataset.end) < now) el.closest("li, article").hidden = true;
   });
 }
@@ -246,10 +246,10 @@ function addNativeShare(root) {
 }
 
 const lazy = {
-  catalogue: () => import("./catalogue.js?v=a8ca27fca9"),
-  concerts: () => import("./concerts.js?v=a8ca27fca9"),
-  "score-viewer": () => import("./score-viewer.js?v=a8ca27fca9"),
-  module: () => import("./modules.js?v=a8ca27fca9"),
+  catalogue: () => import("./catalogue.js?v=1a3c8d5722"),
+  concerts: () => import("./concerts.js?v=1a3c8d5722"),
+  "score-viewer": () => import("./score-viewer.js?v=1a3c8d5722"),
+  module: () => import("./modules.js?v=1a3c8d5722"),
 };
 async function mountComponents(root) {
   initModes(root);

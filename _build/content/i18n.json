@@ -1,1455 +1,1530 @@
 {
- "_about": "Interface text in English, Japanese and Simplified Chinese. Keep keys in sync across languages; the build warns about gaps.",
- "strings": {
-  "nav.home": {
-   "en": "Home",
-   "ja": "ホーム",
-   "zh": "首页"
-  },
-  "nav.works": {
-   "en": "Works",
-   "ja": "作品",
-   "zh": "作品"
-  },
-  "nav.concerts": {
-   "en": "Concerts",
-   "ja": "演奏会",
-   "zh": "音乐会"
-  },
-  "nav.about": {
-   "en": "About",
-   "ja": "プロフィール",
-   "zh": "简介"
-  },
-  "nav.contact": {
-   "en": "Contact",
-   "ja": "お問い合わせ",
-   "zh": "联系"
-  },
-  "nav.menu": {
-   "en": "Menu",
-   "ja": "メニュー",
-   "zh": "菜单"
-  },
-  "nav.close": {
-   "en": "Close",
-   "ja": "閉じる",
-   "zh": "关闭"
-  },
-  "nav.skip": {
-   "en": "Skip to content",
-   "ja": "本文へ移動",
-   "zh": "跳到正文"
-  },
-  "nav.main": {
-   "en": "Main",
-   "ja": "メイン",
-   "zh": "主导航"
-  },
-  "lang.label": {
-   "en": "Language",
-   "ja": "言語",
-   "zh": "语言"
-  },
-  "theme.label": {
-   "en": "Appearance",
-   "ja": "表示",
-   "zh": "外观"
-  },
-  "theme.auto": {
-   "en": "Auto",
-   "ja": "自動",
-   "zh": "自动"
-  },
-  "theme.light": {
-   "en": "Light",
-   "ja": "ライト",
-   "zh": "浅色"
-  },
-  "theme.dark": {
-   "en": "Dark",
-   "ja": "ダーク",
-   "zh": "深色"
-  },
-  "home.upcoming": {
-   "en": "Upcoming concerts",
-   "ja": "今後の演奏会",
-   "zh": "即将举行的音乐会"
-  },
-  "home.recent": {
-   "en": "Recent performance",
-   "ja": "最近の演奏",
-   "zh": "最近的演出"
-  },
-  "home.allConcerts": {
-   "en": "All concerts",
-   "ja": "演奏会一覧",
-   "zh": "全部音乐会"
-  },
-  "home.selected": {
-   "en": "Selected works",
-   "ja": "主な作品",
-   "zh": "作品选"
-  },
-  "home.catalogue": {
-   "en": "Complete catalogue",
-   "ja": "作品一覧",
-   "zh": "全部作品"
-  },
-  "home.news": {
-   "en": "News",
-   "ja": "お知らせ",
-   "zh": "动态"
-  },
-  "home.from": {
-   "en": "From the score of",
-   "ja": "楽譜より：",
-   "zh": "乐谱片段："
-  },
-  "works.title": {
-   "en": "Works",
-   "ja": "作品",
-   "zh": "作品"
-  },
-  "works.intro": {
-   "en": "A list of what I’ve written, newest first. Scores and recordings are linked where they’re available.",
-   "ja": "これまでに書いた作品の一覧です（新しい順）。楽譜や録音があるものはリンクしています。",
-   "zh": "我写过的作品，按时间由近到远排列。有乐谱或录音的作品附有链接。"
-  },
-  "works.search": {
-   "en": "Search",
-   "ja": "検索",
-   "zh": "搜索"
-  },
-  "works.searchPlaceholder": {
-   "en": "Title or instrument",
-   "ja": "タイトルまたは楽器",
-   "zh": "标题或乐器"
-  },
-  "works.category": {
-   "en": "Category",
-   "ja": "カテゴリー",
-   "zh": "类别"
-  },
-  "works.all": {
-   "en": "All",
-   "ja": "すべて",
-   "zh": "全部"
-  },
-  "works.sort": {
-   "en": "Sort",
-   "ja": "並べ替え",
-   "zh": "排序"
-  },
-  "sort.newest": {
-   "en": "Newest first",
-   "ja": "新しい順",
-   "zh": "由新到旧"
-  },
-  "sort.oldest": {
-   "en": "Oldest first",
-   "ja": "古い順",
-   "zh": "由旧到新"
-  },
-  "sort.title": {
-   "en": "Title",
-   "ja": "タイトル順",
-   "zh": "按标题"
-  },
-  "sort.duration": {
-   "en": "Duration",
-   "ja": "演奏時間順",
-   "zh": "按时长"
-  },
-  "sort.size": {
-   "en": "Number of players",
-   "ja": "編成の大きさ順",
-   "zh": "按编制人数"
-  },
-  "works.more": {
-   "en": "More filters",
-   "ja": "詳細な絞り込み",
-   "zh": "更多筛选"
-  },
-  "works.hasRecording": {
-   "en": "Has a recording",
-   "ja": "録音あり",
-   "zh": "有录音"
-  },
-  "works.hasScore": {
-   "en": "Has a score online",
-   "ja": "楽譜あり",
-   "zh": "有乐谱"
-  },
-  "works.interactive": {
-   "en": "Has an interactive edition",
-   "ja": "インタラクティブ版あり",
-   "zh": "有互动版"
-  },
-  "works.players": {
-   "en": "Players",
-   "ja": "奏者数",
-   "zh": "演奏人数"
-  },
-  "works.anyNumber": {
-   "en": "Any number",
-   "ja": "指定なし",
-   "zh": "不限"
-  },
-  "works.maxDuration": {
-   "en": "Up to",
-   "ja": "演奏時間の上限",
-   "zh": "时长不超过"
-  },
-  "works.anyDuration": {
-   "en": "Any length",
-   "ja": "指定なし",
-   "zh": "不限"
-  },
-  "works.minutes": {
-   "en": "{n} minutes",
-   "ja": "{n}分",
-   "zh": "{n}分钟"
-  },
-  "works.reset": {
-   "en": "Reset",
-   "ja": "リセット",
-   "zh": "重置"
-  },
-  "works.count": {
-   "en": "{n} works",
-   "ja": "{n}作品",
-   "zh": "{n}部作品"
-  },
-  "works.countOne": {
-   "en": "1 work",
-   "ja": "1作品",
-   "zh": "1部作品"
-  },
-  "works.noResults": {
-   "en": "No works match these filters.",
-   "ja": "条件に合う作品はありません。",
-   "zh": "没有符合条件的作品。"
-  },
-  "works.ensemble": {
-   "en": "Works for your ensemble",
-   "ja": "編成から探す",
-   "zh": "按编制查找"
-  },
-  "works.ensembleHint": {
-   "en": "List the instruments you have, separated by commas. For example: clarinet, violin, cello, piano",
-   "ja": "手元の楽器をカンマ区切りで入力してください。例：クラリネット, ヴァイオリン, チェロ, ピアノ",
-   "zh": "请输入现有的乐器，用逗号分隔。例如：单簧管, 小提琴, 大提琴, 钢琴"
-  },
-  "works.ensembleFind": {
-   "en": "Find works",
-   "ja": "探す",
-   "zh": "查找"
-  },
-  "works.ensembleExact": {
-   "en": "Written for exactly this ensemble",
-   "ja": "この編成のための作品",
-   "zh": "正好为此编制而作"
-  },
-  "works.ensembleSubset": {
-   "en": "Playable by some of these players",
-   "ja": "この中の一部で演奏できる作品",
-   "zh": "可由其中部分乐手演奏"
-  },
-  "works.ensembleNone": {
-   "en": "Nothing in the catalogue fits these instruments yet.",
-   "ja": "この編成に合う作品はまだありません。",
-   "zh": "目前还没有适合这些乐器的作品。"
-  },
-  "works.ensembleUnknown": {
-   "en": "Not recognised: {list}",
-   "ja": "認識できなかった楽器：{list}",
-   "zh": "未能识别：{list}"
-  },
-  "works.elsewhere": {
-   "en": "Elsewhere",
-   "ja": "そのほか",
-   "zh": "其他"
-  },
-  "col.year": {
-   "en": "Year",
-   "ja": "年",
-   "zh": "年份"
-  },
-  "col.title": {
-   "en": "Title",
-   "ja": "タイトル",
-   "zh": "标题"
-  },
-  "col.instrumentation": {
-   "en": "Instrumentation",
-   "ja": "編成",
-   "zh": "编制"
-  },
-  "col.duration": {
-   "en": "Duration",
-   "ja": "演奏時間",
-   "zh": "时长"
-  },
-  "col.available": {
-   "en": "Available",
-   "ja": "資料",
-   "zh": "资料"
-  },
-  "legend.recording": {
-   "en": "recording",
-   "ja": "録音",
-   "zh": "录音"
-  },
-  "legend.score": {
-   "en": "score",
-   "ja": "楽譜",
-   "zh": "乐谱"
-  },
-  "legend.interactive": {
-   "en": "interactive edition",
-   "ja": "インタラクティブ版",
-   "zh": "互动版"
-  },
-  "work.composed": {
-   "en": "Composed",
-   "ja": "作曲年",
-   "zh": "创作年份"
-  },
-  "work.revised": {
-   "en": "Revised",
-   "ja": "改訂",
-   "zh": "修订"
-  },
-  "work.duration": {
-   "en": "Duration",
-   "ja": "演奏時間",
-   "zh": "时长"
-  },
-  "work.instrumentation": {
-   "en": "Instrumentation",
-   "ja": "編成",
-   "zh": "编制"
-  },
-  "work.movements": {
-   "en": "Movements",
-   "ja": "楽章",
-   "zh": "乐章"
-  },
-  "work.tracks": {
-   "en": "Tracks",
-   "ja": "収録曲",
-   "zh": "曲目"
-  },
-  "work.premiere": {
-   "en": "First performance",
-   "ja": "初演",
-   "zh": "首演"
-  },
-  "work.catalogue": {
-   "en": "Catalogue",
-   "ja": "作品番号",
-   "zh": "作品编号"
-  },
-  "work.dedication": {
-   "en": "Dedication",
-   "ja": "献呈",
-   "zh": "献给"
-  },
-  "work.commission": {
-   "en": "Commission",
-   "ja": "委嘱",
-   "zh": "委约"
-  },
-  "work.arrangedFrom": {
-   "en": "Original by",
-   "ja": "原曲",
-   "zh": "原作"
-  },
-  "work.explore": {
-   "en": "Explore",
-   "ja": "体験する",
-   "zh": "探索"
-  },
-  "work.listen": {
-   "en": "Listen",
-   "ja": "聴く",
-   "zh": "聆听"
-  },
-  "work.score": {
-   "en": "Score",
-   "ja": "楽譜",
-   "zh": "乐谱"
-  },
-  "work.notes": {
-   "en": "Programme note",
-   "ja": "プログラム・ノート",
-   "zh": "乐曲解说"
-  },
-  "work.performances": {
-   "en": "Performances",
-   "ja": "演奏",
-   "zh": "演出"
-  },
-  "work.nextPerformance": {
-   "en": "Next performance",
-   "ja": "次の演奏",
-   "zh": "下一场演出"
-  },
-  "work.history": {
-   "en": "Performance history",
-   "ja": "演奏歴",
-   "zh": "演出记录"
-  },
-  "work.related": {
-   "en": "Related works",
-   "ja": "関連作品",
-   "zh": "相关作品"
-  },
-  "work.back": {
-   "en": "All works",
-   "ja": "作品一覧へ",
-   "zh": "返回作品列表"
-  },
-  "work.materials": {
-   "en": "Scores and parts",
-   "ja": "楽譜・パート譜",
-   "zh": "乐谱与分谱"
-  },
-  "work.request": {
-   "en": "Ask about the score and parts",
-   "ja": "楽譜・パート譜について問い合わせる",
-   "zh": "咨询乐谱与分谱"
-  },
-  "work.requestSubject": {
-   "en": "Score and parts: {title}",
-   "ja": "楽譜・パート譜について：{title}",
-   "zh": "乐谱与分谱咨询：{title}"
-  },
-  "work.videos": {
-   "en": "Videos",
-   "ja": "映像",
-   "zh": "视频"
-  },
-  "work.writing": {
-   "en": "Writing",
-   "ja": "文章",
-   "zh": "文字"
-  },
-  "work.links": {
-   "en": "Links",
-   "ja": "リンク",
-   "zh": "链接"
-  },
-  "work.noteIn": {
-   "en": "This note is also available in",
-   "ja": "このノートは次の言語でも読めます：",
-   "zh": "本说明也有以下语言版本："
-  },
-  "work.noteFallback": {
-   "en": "Not yet translated; shown in {language}.",
-   "ja": "まだ翻訳がないため、{language}で表示しています。",
-   "zh": "暂无译文，以下为{language}原文。"
-  },
-  "work.noRecordingYet": {
-   "en": "No recording online yet.",
-   "ja": "録音はまだ公開していません。",
-   "zh": "暂无公开录音。"
-  },
-  "work.howItWorks": {
-   "en": "How it works",
-   "ja": "しくみ",
-   "zh": "说明"
-  },
-  "work.prototype": {
-   "en": "Interaction prototype",
-   "ja": "インタラクションの試作",
-   "zh": "互动原型"
-  },
-  "work.recordingCredit": {
-   "en": "Recording",
-   "ja": "録音",
-   "zh": "录音"
-  },
-  "work.videoNote": {
-   "en": "Videos play on this page only; the player at the bottom stops when you leave the page.",
-   "ja": "映像はこのページ内でのみ再生されます。",
-   "zh": "视频仅在本页播放。"
-  },
-  "work.loadVideo": {
-   "en": "Play video from YouTube",
-   "ja": "YouTubeで再生",
-   "zh": "播放 YouTube 视频"
-  },
-  "work.videoConsent": {
-   "en": "Loads YouTube, which may set its own cookies.",
-   "ja": "YouTubeを読み込みます（YouTube側でCookieが使われる場合があります）。",
-   "zh": "将加载 YouTube（YouTube 可能会设置 Cookie）。"
-  },
-  "rec.play": {
-   "en": "Play",
-   "ja": "再生",
-   "zh": "播放"
-  },
-  "rec.pause": {
-   "en": "Pause",
-   "ja": "一時停止",
-   "zh": "暂停"
-  },
-  "rec.playing": {
-   "en": "Playing",
-   "ja": "再生中",
-   "zh": "正在播放"
-  },
-  "player.region": {
-   "en": "Audio player",
-   "ja": "オーディオプレーヤー",
-   "zh": "音频播放器"
-  },
-  "player.close": {
-   "en": "Stop and close the player",
-   "ja": "停止してプレーヤーを閉じる",
-   "zh": "停止并关闭播放器"
-  },
-  "player.seek": {
-   "en": "Playback position",
-   "ja": "再生位置",
-   "zh": "播放位置"
-  },
-  "player.volume": {
-   "en": "Volume",
-   "ja": "音量",
-   "zh": "音量"
-  },
-  "player.prev": {
-   "en": "Previous recording",
-   "ja": "前の録音",
-   "zh": "上一个录音"
-  },
-  "player.next": {
-   "en": "Next recording",
-   "ja": "次の録音",
-   "zh": "下一个录音"
-  },
-  "player.loading": {
-   "en": "Loading…",
-   "ja": "読み込み中…",
-   "zh": "加载中…"
-  },
-  "player.error": {
-   "en": "This recording couldn’t be loaded.",
-   "ja": "録音を読み込めませんでした。",
-   "zh": "无法加载此录音。"
-  },
-  "player.resume": {
-   "en": "Resume",
-   "ja": "続きから再生",
-   "zh": "继续播放"
-  },
-  "score.open": {
-   "en": "Open the score",
-   "ja": "楽譜を開く",
-   "zh": "打开乐谱"
-  },
-  "score.download": {
-   "en": "Download PDF",
-   "ja": "PDFをダウンロード",
-   "zh": "下载 PDF"
-  },
-  "score.prev": {
-   "en": "Previous page",
-   "ja": "前のページ",
-   "zh": "上一页"
-  },
-  "score.next": {
-   "en": "Next page",
-   "ja": "次のページ",
-   "zh": "下一页"
-  },
-  "score.page": {
-   "en": "Page",
-   "ja": "ページ",
-   "zh": "页"
-  },
-  "score.of": {
-   "en": "of",
-   "ja": "/",
-   "zh": "/"
-  },
-  "score.zoomIn": {
-   "en": "Zoom in",
-   "ja": "拡大",
-   "zh": "放大"
-  },
-  "score.zoomOut": {
-   "en": "Zoom out",
-   "ja": "縮小",
-   "zh": "缩小"
-  },
-  "score.fitWidth": {
-   "en": "Fit width",
-   "ja": "幅に合わせる",
-   "zh": "适合宽度"
-  },
-  "score.fitPage": {
-   "en": "Fit page",
-   "ja": "ページ全体",
-   "zh": "整页"
-  },
-  "score.spread": {
-   "en": "Two pages",
-   "ja": "見開き",
-   "zh": "双页"
-  },
-  "score.single": {
-   "en": "One page",
-   "ja": "1ページ",
-   "zh": "单页"
-  },
-  "score.fullscreen": {
-   "en": "Full screen",
-   "ja": "全画面",
-   "zh": "全屏"
-  },
-  "score.follow": {
-   "en": "Follow the recording",
-   "ja": "録音に合わせてめくる",
-   "zh": "随录音翻页"
-  },
-  "score.loading": {
-   "en": "Loading the score…",
-   "ja": "楽譜を読み込み中…",
-   "zh": "正在加载乐谱…"
-  },
-  "score.error": {
-   "en": "The score couldn’t be loaded here.",
-   "ja": "ここでは楽譜を表示できませんでした。",
-   "zh": "无法在此显示乐谱。"
-  },
-  "score.openFile": {
-   "en": "Open the PDF directly",
-   "ja": "PDFを直接開く",
-   "zh": "直接打开 PDF"
-  },
-  "score.pages": {
-   "en": "{n} pages",
-   "ja": "{n}ページ",
-   "zh": "{n}页"
-  },
-  "score.restricted": {
-   "en": "The full score isn’t online. Ask and I’ll send a copy.",
-   "ja": "フルスコアは公開していません。ご希望の方はお問い合わせください。",
-   "zh": "总谱未公开，如需请联系我。"
-  },
-  "score.link": {
-   "en": "Link to this page",
-   "ja": "このページへのリンク",
-   "zh": "本页链接"
-  },
-  "concerts.title": {
-   "en": "Concerts",
-   "ja": "演奏会",
-   "zh": "音乐会"
-  },
-  "concerts.intro": {
-   "en": "Where my music is being played. Past concerts stay here as a record.",
-   "ja": "私の作品が演奏される演奏会の情報です。終了した演奏会も記録として残しています。",
-   "zh": "我的作品的演出信息。已结束的音乐会也保留在这里作为记录。"
-  },
-  "concerts.view": {
-   "en": "View",
-   "ja": "表示",
-   "zh": "视图"
-  },
-  "concerts.list": {
-   "en": "List",
-   "ja": "リスト",
-   "zh": "列表"
-  },
-  "concerts.calendar": {
-   "en": "Calendar",
-   "ja": "カレンダー",
-   "zh": "日历"
-  },
-  "concerts.posters": {
-   "en": "Posters",
-   "ja": "チラシ",
-   "zh": "海报"
-  },
-  "concerts.upcoming": {
-   "en": "Upcoming",
-   "ja": "今後",
-   "zh": "即将举行"
-  },
-  "concerts.past": {
-   "en": "Past",
-   "ja": "終了",
-   "zh": "已结束"
-  },
-  "concerts.all": {
-   "en": "All",
-   "ja": "すべて",
-   "zh": "全部"
-  },
-  "concerts.none": {
-   "en": "No upcoming concerts at the moment.",
-   "ja": "現在予定されている演奏会はありません。",
-   "zh": "目前没有即将举行的音乐会。"
-  },
-  "concerts.noneHint": {
-   "en": "Subscribe to the calendar and new dates will appear in your calendar app.",
-   "ja": "カレンダーを購読すると、新しい日程が自動でカレンダーアプリに追加されます。",
-   "zh": "订阅日历后，新的日程会自动出现在你的日历应用中。"
-  },
-  "concerts.allWorks": {
-   "en": "All compositions",
-   "ja": "すべての作品",
-   "zh": "全部作品"
-  },
-  "concerts.subscribe": {
-   "en": "Subscribe to concert dates",
-   "ja": "演奏会の日程を購読する",
-   "zh": "订阅音乐会日程"
-  },
-  "cal.prev": {
-   "en": "Previous month",
-   "ja": "前の月",
-   "zh": "上个月"
-  },
-  "cal.next": {
-   "en": "Next month",
-   "ja": "次の月",
-   "zh": "下个月"
-  },
-  "cal.today": {
-   "en": "Today",
-   "ja": "今日",
-   "zh": "今天"
-  },
-  "cal.nextConcert": {
-   "en": "Next concert",
-   "ja": "次の演奏会",
-   "zh": "下一场"
-  },
-  "cal.noEvents": {
-   "en": "No concerts this month.",
-   "ja": "この月の演奏会はありません。",
-   "zh": "本月没有音乐会。"
-  },
-  "cal.thisMonth": {
-   "en": "This month",
-   "ja": "この月の演奏会",
-   "zh": "本月音乐会"
-  },
-  "poster.none": {
-   "en": "No flyer",
-   "ja": "チラシなし",
-   "zh": "暂无海报"
-  },
-  "event.tickets": {
-   "en": "Tickets",
-   "ja": "チケット",
-   "zh": "购票"
-  },
-  "event.reserve": {
-   "en": "Reserve",
-   "ja": "予約",
-   "zh": "预约"
-  },
-  "event.addToCalendar": {
-   "en": "Add to calendar",
-   "ja": "カレンダーに追加",
-   "zh": "添加到日历"
-  },
-  "event.directions": {
-   "en": "Directions",
-   "ja": "地図",
-   "zh": "地图"
-  },
-  "event.share": {
-   "en": "Share",
-   "ja": "共有",
-   "zh": "分享"
-  },
-  "event.viewWork": {
-   "en": "About the piece",
-   "ja": "作品について",
-   "zh": "关于作品"
-  },
-  "event.details": {
-   "en": "Details",
-   "ja": "詳細",
-   "zh": "详情"
-  },
-  "event.date": {
-   "en": "Date",
-   "ja": "日時",
-   "zh": "日期"
-  },
-  "event.doors": {
-   "en": "Doors",
-   "ja": "開場",
-   "zh": "入场"
-  },
-  "event.start": {
-   "en": "Starts",
-   "ja": "開演",
-   "zh": "开演"
-  },
-  "event.ends": {
-   "en": "Ends",
-   "ja": "終演",
-   "zh": "结束"
-  },
-  "event.venue": {
-   "en": "Venue",
-   "ja": "会場",
-   "zh": "地点"
-  },
-  "event.address": {
-   "en": "Address",
-   "ja": "住所",
-   "zh": "地址"
-  },
-  "event.access": {
-   "en": "Access",
-   "ja": "アクセス",
-   "zh": "交通"
-  },
-  "event.organizer": {
-   "en": "Organiser",
-   "ja": "主催",
-   "zh": "主办"
-  },
-  "event.website": {
-   "en": "Official page",
-   "ja": "公式ページ",
-   "zh": "官方页面"
-  },
-  "event.series": {
-   "en": "Series",
-   "ja": "シリーズ",
-   "zh": "系列"
-  },
-  "event.programme": {
-   "en": "Programme",
-   "ja": "プログラム",
-   "zh": "曲目"
-  },
-  "event.myPieces": {
-   "en": "On the programme",
-   "ja": "演奏される作品",
-   "zh": "演出曲目"
-  },
-  "event.performers": {
-   "en": "Performers",
-   "ja": "出演",
-   "zh": "演出者"
-  },
-  "event.admission": {
-   "en": "Admission",
-   "ja": "料金",
-   "zh": "票价"
-  },
-  "event.premiere.world": {
-   "en": "World première",
-   "ja": "世界初演",
-   "zh": "世界首演"
-  },
-  "event.premiere.japan": {
-   "en": "Japan première",
-   "ja": "日本初演",
-   "zh": "日本首演"
-  },
-  "event.premiere.revised": {
-   "en": "Première of the revised version",
-   "ja": "改訂版初演",
-   "zh": "修订版首演"
-  },
-  "event.status.cancelled": {
-   "en": "Cancelled",
-   "ja": "中止",
-   "zh": "已取消"
-  },
-  "event.status.postponed": {
-   "en": "Postponed",
-   "ja": "延期",
-   "zh": "延期"
-  },
-  "event.status.tentative": {
-   "en": "Tentative",
-   "ja": "調整中",
-   "zh": "待定"
-  },
-  "event.status.past": {
-   "en": "Took place",
-   "ja": "終了",
-   "zh": "已结束"
-  },
-  "event.postponedNote": {
-   "en": "This concert has been postponed. A new date hasn’t been announced yet.",
-   "ja": "この演奏会は延期になりました。新しい日程は未定です。",
-   "zh": "本场音乐会已延期，新日期尚未公布。"
-  },
-  "event.cancelledNote": {
-   "en": "This concert has been cancelled.",
-   "ja": "この演奏会は中止になりました。",
-   "zh": "本场音乐会已取消。"
-  },
-  "event.pastNote": {
-   "en": "This concert has taken place.",
-   "ja": "この演奏会は終了しました。",
-   "zh": "本场音乐会已结束。"
-  },
-  "ticket.sold-out": {
-   "en": "Sold out",
-   "ja": "完売",
-   "zh": "售罄"
-  },
-  "ticket.forthcoming": {
-   "en": "Tickets on sale soon",
-   "ja": "チケット発売予定",
-   "zh": "即将开票"
-  },
-  "ticket.reservations-open": {
-   "en": "Reservations open",
-   "ja": "予約受付中",
-   "zh": "接受预约"
-  },
-  "ticket.on-sale": {
-   "en": "Tickets on sale",
-   "ja": "チケット発売中",
-   "zh": "售票中"
-  },
-  "ticket.free": {
-   "en": "Free admission",
-   "ja": "入場無料",
-   "zh": "免费入场"
-  },
-  "ticket.reservation-required": {
-   "en": "Reservation required",
-   "ja": "要予約",
-   "zh": "需预约"
-  },
-  "event.seating.reserved": {
-   "en": "Reserved seating",
-   "ja": "全席指定",
-   "zh": "对号入座"
-  },
-  "event.seating.unreserved": {
-   "en": "Unreserved seating",
-   "ja": "全席自由",
-   "zh": "自由入座"
-  },
-  "event.sameDay": {
-   "en": "Same-day tickets available",
-   "ja": "当日券あり",
-   "zh": "有当日票"
-  },
-  "event.advance": {
-   "en": "advance",
-   "ja": "前売",
-   "zh": "预售"
-  },
-  "event.howToReserve": {
-   "en": "How to reserve",
-   "ja": "予約方法",
-   "zh": "预约方式"
-  },
-  "event.timeTba": {
-   "en": "Time to be announced",
-   "ja": "時間未定",
-   "zh": "时间待定"
-  },
-  "event.allDay": {
-   "en": "All day",
-   "ja": "終日",
-   "zh": "全天"
-  },
-  "event.yourTime": {
-   "en": "In your time zone",
-   "ja": "あなたのタイムゾーンでは",
-   "zh": "你所在时区"
-  },
-  "event.online": {
-   "en": "Online",
-   "ja": "オンライン",
-   "zh": "线上"
-  },
-  "event.watch": {
-   "en": "Watch online",
-   "ja": "オンラインで視聴",
-   "zh": "线上观看"
-  },
-  "event.flyer": {
-   "en": "Flyer",
-   "ja": "チラシ",
-   "zh": "海报"
-  },
-  "event.enlarge": {
-   "en": "Enlarge the flyer",
-   "ja": "チラシを拡大",
-   "zh": "放大海报"
-  },
-  "event.flyerText": {
-   "en": "What the flyer says",
-   "ja": "チラシの内容",
-   "zh": "海报内容"
-  },
-  "event.copyLink": {
-   "en": "Copy link",
-   "ja": "リンクをコピー",
-   "zh": "复制链接"
-  },
-  "event.copied": {
-   "en": "Link copied",
-   "ja": "コピーしました",
-   "zh": "已复制"
-  },
-  "event.qr": {
-   "en": "QR code",
-   "ja": "QRコード",
-   "zh": "二维码"
-  },
-  "event.type.competition": {
-   "en": "Competition",
-   "ja": "コンクール",
-   "zh": "比赛"
-  },
-  "event.type.university": {
-   "en": "University concert",
-   "ja": "大学の演奏会",
-   "zh": "校内音乐会"
-  },
-  "event.type.festival": {
-   "en": "Festival",
-   "ja": "音楽祭",
-   "zh": "音乐节"
-  },
-  "event.type.workshop": {
-   "en": "Workshop",
-   "ja": "ワークショップ",
-   "zh": "工作坊"
-  },
-  "event.type.online": {
-   "en": "Online performance",
-   "ja": "オンライン公演",
-   "zh": "线上演出"
-  },
-  "cal.google": {
-   "en": "Google Calendar",
-   "ja": "Googleカレンダー",
-   "zh": "Google 日历"
-  },
-  "cal.apple": {
-   "en": "Apple Calendar",
-   "ja": "Appleカレンダー",
-   "zh": "Apple 日历"
-  },
-  "cal.outlook": {
-   "en": "Outlook",
-   "ja": "Outlook",
-   "zh": "Outlook"
-  },
-  "cal.ics": {
-   "en": "Download .ics file",
-   "ja": ".icsファイルをダウンロード",
-   "zh": "下载 .ics 文件"
-  },
-  "maps.google": {
-   "en": "Google Maps",
-   "ja": "Googleマップ",
-   "zh": "Google 地图"
-  },
-  "maps.apple": {
-   "en": "Apple Maps",
-   "ja": "Appleマップ",
-   "zh": "Apple 地图"
-  },
-  "event.back": {
-   "en": "All concerts",
-   "ja": "演奏会一覧へ",
-   "zh": "返回音乐会列表"
-  },
-  "sub.title": {
-   "en": "Subscribe to concert dates",
-   "ja": "演奏会の日程を購読する",
-   "zh": "订阅音乐会日程"
-  },
-  "sub.intro": {
-   "en": "Subscribe once and new concerts, changes and cancellations will show up in your calendar app by themselves.",
-   "ja": "一度購読すれば、新しい演奏会や日程の変更・中止が自動でカレンダーアプリに反映されます。",
-   "zh": "只需订阅一次，新的音乐会以及日程变更、取消都会自动出现在你的日历应用中。"
-  },
-  "sub.address": {
-   "en": "Calendar address",
-   "ja": "カレンダーのURL",
-   "zh": "日历地址"
-  },
-  "sub.copy": {
-   "en": "Copy address",
-   "ja": "URLをコピー",
-   "zh": "复制地址"
-  },
-  "sub.apple": {
-   "en": "Apple Calendar (iPhone, iPad, Mac)",
-   "ja": "Appleカレンダー（iPhone・iPad・Mac）",
-   "zh": "Apple 日历（iPhone、iPad、Mac）"
-  },
-  "sub.appleHow": {
-   "en": "Tap the button below and confirm. On a Mac you can also choose File › New Calendar Subscription and paste the address.",
-   "ja": "下のボタンをタップして確認してください。Macでは「ファイル › 新規カレンダー照会」にURLを貼り付けても登録できます。",
-   "zh": "点按下方按钮并确认。在 Mac 上也可以选择“文件 › 新建日历订阅”并粘贴地址。"
-  },
-  "sub.appleButton": {
-   "en": "Subscribe in Apple Calendar",
-   "ja": "Appleカレンダーで購読",
-   "zh": "在 Apple 日历中订阅"
-  },
-  "sub.google": {
-   "en": "Google Calendar",
-   "ja": "Googleカレンダー",
-   "zh": "Google 日历"
-  },
-  "sub.googleHow": {
-   "en": "Open the link below while signed in, or in Google Calendar on a computer choose Other calendars › + › From URL and paste the address.",
-   "ja": "ログインした状態で下のリンクを開くか、パソコンのGoogleカレンダーで「他のカレンダー › ＋ › URLで追加」を選び、URLを貼り付けてください。",
-   "zh": "登录后打开下方链接，或在电脑版 Google 日历中选择“其他日历 › + › 通过网址添加”并粘贴地址。"
-  },
-  "sub.googleButton": {
-   "en": "Add to Google Calendar",
-   "ja": "Googleカレンダーに追加",
-   "zh": "添加到 Google 日历"
-  },
-  "sub.outlook": {
-   "en": "Outlook",
-   "ja": "Outlook",
-   "zh": "Outlook"
-  },
-  "sub.outlookHow": {
-   "en": "In Outlook on the web choose Add calendar › Subscribe from web and paste the address.",
-   "ja": "Web版Outlookで「予定表を追加 › Webから定期受信」を選び、URLを貼り付けてください。",
-   "zh": "在网页版 Outlook 中选择“添加日历 › 从网页订阅”并粘贴地址。"
-  },
-  "sub.outlookButton": {
-   "en": "Subscribe in Outlook",
-   "ja": "Outlookで購読",
-   "zh": "在 Outlook 中订阅"
-  },
-  "sub.delay": {
-   "en": "Calendar apps fetch updates on their own schedule. Apple Calendar usually checks every few hours; Google Calendar can take up to a day.",
-   "ja": "更新の反映タイミングはアプリによって異なります。Appleカレンダーは数時間おき、Googleカレンダーは最大で1日ほどかかることがあります。",
-   "zh": "各日历应用按自己的频率获取更新：Apple 日历通常每几小时一次，Google 日历可能需要一天左右。"
-  },
-  "sub.private": {
-   "en": "Only public concerts are in this calendar.",
-   "ja": "このカレンダーには公開済みの演奏会のみが含まれます。",
-   "zh": "此日历只包含已公开的音乐会。"
-  },
-  "about.title": {
-   "en": "About",
-   "ja": "プロフィール",
-   "zh": "简介"
-  },
-  "about.education": {
-   "en": "Education",
-   "ja": "学歴",
-   "zh": "教育背景"
-  },
-  "about.teachers": {
-   "en": "Teachers",
-   "ja": "師事",
-   "zh": "师从"
-  },
-  "about.performances": {
-   "en": "Selected performances",
-   "ja": "主な演奏",
-   "zh": "主要演出"
-  },
-  "about.awards": {
-   "en": "Awards and selections",
-   "ja": "受賞・入選",
-   "zh": "获奖与入选"
-  },
-  "about.collaborations": {
-   "en": "Collaborations",
-   "ja": "コラボレーション",
-   "zh": "合作"
-  },
-  "about.materials": {
-   "en": "For organisers",
-   "ja": "主催者の方へ",
-   "zh": "给主办方"
-  },
-  "about.biographies": {
-   "en": "Biographies",
-   "ja": "略歴",
-   "zh": "简介文本"
-  },
-  "about.worksList": {
-   "en": "Works list",
-   "ja": "作品リスト",
-   "zh": "作品列表"
-  },
-  "about.performanceList": {
-   "en": "Performance list",
-   "ja": "演奏歴",
-   "zh": "演出列表"
-  },
-  "about.printable": {
-   "en": "printable",
-   "ja": "印刷用",
-   "zh": "可打印"
-  },
-  "about.photos": {
-   "en": "Photos",
-   "ja": "写真",
-   "zh": "照片"
-  },
-  "about.photoCredit": {
-   "en": "Photo",
-   "ja": "撮影",
-   "zh": "摄影"
-  },
-  "about.name": {
-   "en": "Name",
-   "ja": "名前の表記",
-   "zh": "姓名"
-  },
-  "about.allConcerts": {
-   "en": "All concerts",
-   "ja": "演奏会一覧",
-   "zh": "全部音乐会"
-  },
-  "about.copyText": {
-   "en": "Copy text",
-   "ja": "テキストをコピー",
-   "zh": "复制文字"
-  },
-  "about.downloadPhoto": {
-   "en": "Download",
-   "ja": "ダウンロード",
-   "zh": "下载"
-  },
-  "contact.title": {
-   "en": "Contact",
-   "ja": "お問い合わせ",
-   "zh": "联系"
-  },
-  "contact.intro": {
-   "en": "Email is the best way to reach me. I usually reply within a few days.",
-   "ja": "ご連絡はメールでお願いします。通常数日以内にお返事します。",
-   "zh": "请通过电子邮件联系我，我通常会在几天内回复。"
-  },
-  "contact.write": {
-   "en": "Write an email",
-   "ja": "メールを書く",
-   "zh": "写邮件"
-  },
-  "contact.general": {
-   "en": "General",
-   "ja": "一般",
-   "zh": "一般咨询"
-  },
-  "contact.materials": {
-   "en": "Scores and parts",
-   "ja": "楽譜・パート譜",
-   "zh": "乐谱与分谱"
-  },
-  "contact.materialsNote": {
-   "en": "For a particular piece, the link on its page fills in the title for you.",
-   "ja": "特定の作品については、作品ページのリンクから送るとタイトルが自動で入ります。",
-   "zh": "如需特定作品，从作品页面的链接发送会自动填入标题。"
-  },
-  "contact.commissions": {
-   "en": "Commissions",
-   "ja": "委嘱",
-   "zh": "委约"
-  },
-  "contact.collaborations": {
-   "en": "Collaborations",
-   "ja": "コラボレーション",
-   "zh": "合作"
-  },
-  "contact.concerts": {
-   "en": "Concerts",
-   "ja": "演奏会について",
-   "zh": "音乐会"
-  },
-  "contact.elsewhere": {
-   "en": "Elsewhere",
-   "ja": "SNS",
-   "zh": "社交媒体"
-  },
-  "contact.subject.general": {
-   "en": "Hello",
-   "ja": "お問い合わせ",
-   "zh": "咨询"
-  },
-  "contact.subject.materials": {
-   "en": "Score and parts",
-   "ja": "楽譜・パート譜について",
-   "zh": "乐谱与分谱"
-  },
-  "contact.subject.commissions": {
-   "en": "Commission enquiry",
-   "ja": "委嘱のご相談",
-   "zh": "委约咨询"
-  },
-  "contact.subject.collaborations": {
-   "en": "Collaboration",
-   "ja": "コラボレーションのご相談",
-   "zh": "合作"
-  },
-  "contact.subject.concerts": {
-   "en": "Concert",
-   "ja": "演奏会について",
-   "zh": "音乐会"
-  },
-  "contact.copyAddress": {
-   "en": "Copy address",
-   "ja": "アドレスをコピー",
-   "zh": "复制地址"
-  },
-  "live.title": {
-   "en": "Links",
-   "ja": "リンク",
-   "zh": "链接"
-  },
-  "live.next": {
-   "en": "Next concerts",
-   "ja": "次の演奏会",
-   "zh": "近期音乐会"
-  },
-  "live.listen": {
-   "en": "Listen",
-   "ja": "聴く",
-   "zh": "聆听"
-  },
-  "live.works": {
-   "en": "All works",
-   "ja": "作品一覧",
-   "zh": "全部作品"
-  },
-  "live.site": {
-   "en": "Full website",
-   "ja": "ウェブサイト",
-   "zh": "完整网站"
-  },
-  "footer.privacy": {
-   "en": "No cookies, no tracking. Your language and appearance choices are saved in this browser only.",
-   "ja": "Cookieやトラッキングは使用していません。言語と表示の設定はこのブラウザ内にのみ保存されます。",
-   "zh": "本站不使用 Cookie 或追踪。语言和外观设置只保存在你的浏览器中。"
-  },
-  "footer.subscribe": {
-   "en": "Subscribe to concert dates",
-   "ja": "演奏会の日程を購読",
-   "zh": "订阅音乐会日程"
-  },
-  "footer.email": {
-   "en": "Email",
-   "ja": "メール",
-   "zh": "邮箱"
-  },
-  "misc.ca": {
-   "en": "ca.",
-   "ja": "約",
-   "zh": "约"
-  },
-  "misc.demo": {
-   "en": "Demonstration data, not a real event",
-   "ja": "デモ用のデータです（実在の公演ではありません）",
-   "zh": "演示数据，并非真实活动"
-  },
-  "misc.demoShort": {
-   "en": "Demo",
-   "ja": "デモ",
-   "zh": "演示"
-  },
-  "misc.draft": {
-   "en": "Draft, not yet approved",
-   "ja": "未承認の下書き",
-   "zh": "草稿，尚未确认"
-  },
-  "misc.placeholder": {
-   "en": "Placeholder",
-   "ja": "プレースホルダー",
-   "zh": "占位"
-  },
-  "misc.preview": {
-   "en": "Preview build: includes drafts and demonstration data. Nothing here is public.",
-   "ja": "プレビュー版：下書きとデモデータを含みます。公開されていません。",
-   "zh": "预览版：包含草稿和演示数据，未公开。"
-  },
-  "misc.notFound": {
-   "en": "Page not found",
-   "ja": "ページが見つかりません",
-   "zh": "页面不存在"
-  },
-  "misc.notFoundText": {
-   "en": "This page doesn’t exist, or it has moved.",
-   "ja": "このページは存在しないか、移動しました。",
-   "zh": "此页面不存在或已移动。"
-  },
-  "misc.backHome": {
-   "en": "Back to the home page",
-   "ja": "ホームへ戻る",
-   "zh": "返回首页"
-  },
-  "misc.redirect": {
-   "en": "This page has moved.",
-   "ja": "このページは移動しました。",
-   "zh": "此页面已移动。"
-  },
-  "misc.continue": {
-   "en": "Continue",
-   "ja": "移動する",
-   "zh": "前往"
-  },
-  "misc.moreInfo": {
-   "en": "More",
-   "ja": "詳しく",
-   "zh": "更多"
-  },
-  "misc.readMore": {
-   "en": "Read",
-   "ja": "読む",
-   "zh": "阅读"
-  },
-  "misc.close": {
-   "en": "Close",
-   "ja": "閉じる",
-   "zh": "关闭"
-  },
-  "misc.and": {
-   "en": " and ",
-   "ja": "と",
-   "zh": "与"
-  },
-  "misc.listSep": {
-   "en": ", ",
-   "ja": "、",
-   "zh": "、"
-  },
-  "misc.draftShort": {
-   "en": "Draft",
-   "ja": "下書き",
-   "zh": "草稿"
-  },
-  "home.intro.links": {
-   "en": "Go to",
-   "ja": "目次",
-   "zh": "目录"
-  },
-  "misc.print": {
-   "en": "Print",
-   "ja": "印刷",
-   "zh": "打印"
-  },
-  "event.when": {
-   "en": "Time and place",
-   "ja": "日時・会場",
-   "zh": "时间与地点"
+  "_about": "Interface text in English, Japanese and Simplified Chinese. Keep keys in sync across languages; the build warns about gaps.",
+  "strings": {
+    "nav.home": {
+      "en": "Home",
+      "ja": "ホーム",
+      "zh": "首页"
+    },
+    "nav.works": {
+      "en": "Works",
+      "ja": "作品",
+      "zh": "作品"
+    },
+    "nav.concerts": {
+      "en": "Concerts",
+      "ja": "演奏会",
+      "zh": "音乐会"
+    },
+    "nav.about": {
+      "en": "About",
+      "ja": "プロフィール",
+      "zh": "简介"
+    },
+    "nav.contact": {
+      "en": "Contact",
+      "ja": "お問い合わせ",
+      "zh": "联系"
+    },
+    "nav.menu": {
+      "en": "Menu",
+      "ja": "メニュー",
+      "zh": "菜单"
+    },
+    "nav.close": {
+      "en": "Close",
+      "ja": "閉じる",
+      "zh": "关闭"
+    },
+    "nav.skip": {
+      "en": "Skip to content",
+      "ja": "本文へ移動",
+      "zh": "跳到正文"
+    },
+    "nav.main": {
+      "en": "Main",
+      "ja": "メイン",
+      "zh": "主导航"
+    },
+    "lang.label": {
+      "en": "Language",
+      "ja": "言語",
+      "zh": "语言"
+    },
+    "theme.label": {
+      "en": "Appearance",
+      "ja": "表示",
+      "zh": "外观"
+    },
+    "theme.auto": {
+      "en": "Auto",
+      "ja": "自動",
+      "zh": "自动"
+    },
+    "theme.light": {
+      "en": "Light",
+      "ja": "ライト",
+      "zh": "浅色"
+    },
+    "theme.dark": {
+      "en": "Dark",
+      "ja": "ダーク",
+      "zh": "深色"
+    },
+    "home.upcoming": {
+      "en": "Upcoming concerts",
+      "ja": "今後の演奏会",
+      "zh": "即将举行的音乐会"
+    },
+    "home.recent": {
+      "en": "Recent performance",
+      "ja": "最近の演奏",
+      "zh": "最近的演出"
+    },
+    "home.allConcerts": {
+      "en": "All concerts",
+      "ja": "演奏会一覧",
+      "zh": "全部音乐会"
+    },
+    "home.selected": {
+      "en": "Selected works",
+      "ja": "主な作品",
+      "zh": "作品选"
+    },
+    "home.catalogue": {
+      "en": "Complete catalogue",
+      "ja": "作品一覧",
+      "zh": "全部作品"
+    },
+    "home.news": {
+      "en": "News",
+      "ja": "お知らせ",
+      "zh": "动态"
+    },
+    "home.from": {
+      "en": "From the score of",
+      "ja": "楽譜より：",
+      "zh": "乐谱片段："
+    },
+    "works.title": {
+      "en": "Works",
+      "ja": "作品",
+      "zh": "作品"
+    },
+    "works.intro": {
+      "en": "Classical pieces, popular music and guitar arrangements. Scores and recordings are linked where they’re available.",
+      "ja": "クラシック作品、ポピュラー音楽、ギター編曲。楽譜や録音があるものはリンクしています。",
+      "zh": "古典音乐作品、流行音乐和吉他编曲。有乐谱或录音的作品附有链接。"
+    },
+    "works.search": {
+      "en": "Search",
+      "ja": "検索",
+      "zh": "搜索"
+    },
+    "works.searchPlaceholder": {
+      "en": "Title or instrument",
+      "ja": "タイトルまたは楽器",
+      "zh": "标题或乐器"
+    },
+    "works.category": {
+      "en": "Category",
+      "ja": "カテゴリー",
+      "zh": "类别"
+    },
+    "works.all": {
+      "en": "All",
+      "ja": "すべて",
+      "zh": "全部"
+    },
+    "works.sort": {
+      "en": "Sort",
+      "ja": "並べ替え",
+      "zh": "排序"
+    },
+    "sort.newest": {
+      "en": "Newest first",
+      "ja": "新しい順",
+      "zh": "由新到旧"
+    },
+    "sort.oldest": {
+      "en": "Oldest first",
+      "ja": "古い順",
+      "zh": "由旧到新"
+    },
+    "sort.title": {
+      "en": "Title",
+      "ja": "タイトル順",
+      "zh": "按标题"
+    },
+    "sort.duration": {
+      "en": "Duration",
+      "ja": "演奏時間順",
+      "zh": "按时长"
+    },
+    "sort.size": {
+      "en": "Number of players",
+      "ja": "編成の大きさ順",
+      "zh": "按编制人数"
+    },
+    "works.more": {
+      "en": "More filters",
+      "ja": "詳細な絞り込み",
+      "zh": "更多筛选"
+    },
+    "works.hasRecording": {
+      "en": "Has a recording",
+      "ja": "録音あり",
+      "zh": "有录音"
+    },
+    "works.hasScore": {
+      "en": "Has a score online",
+      "ja": "楽譜あり",
+      "zh": "有乐谱"
+    },
+    "works.interactive": {
+      "en": "Has an interactive edition",
+      "ja": "インタラクティブ版あり",
+      "zh": "有互动版"
+    },
+    "works.players": {
+      "en": "Players",
+      "ja": "奏者数",
+      "zh": "演奏人数"
+    },
+    "works.anyNumber": {
+      "en": "Any number",
+      "ja": "指定なし",
+      "zh": "不限"
+    },
+    "works.maxDuration": {
+      "en": "Up to",
+      "ja": "演奏時間の上限",
+      "zh": "时长不超过"
+    },
+    "works.anyDuration": {
+      "en": "Any length",
+      "ja": "指定なし",
+      "zh": "不限"
+    },
+    "works.minutes": {
+      "en": "{n} minutes",
+      "ja": "{n}分",
+      "zh": "{n}分钟"
+    },
+    "works.reset": {
+      "en": "Reset",
+      "ja": "リセット",
+      "zh": "重置"
+    },
+    "works.count": {
+      "en": "{n} works",
+      "ja": "{n}作品",
+      "zh": "{n}部作品"
+    },
+    "works.countOne": {
+      "en": "1 work",
+      "ja": "1作品",
+      "zh": "1部作品"
+    },
+    "works.noResults": {
+      "en": "No works match these filters.",
+      "ja": "条件に合う作品はありません。",
+      "zh": "没有符合条件的作品。"
+    },
+    "works.ensemble": {
+      "en": "Works for your ensemble",
+      "ja": "編成から探す",
+      "zh": "按编制查找"
+    },
+    "works.ensembleHint": {
+      "en": "List the instruments you have, separated by commas. For example: clarinet, violin, cello, piano",
+      "ja": "手元の楽器をカンマ区切りで入力してください。例：クラリネット, ヴァイオリン, チェロ, ピアノ",
+      "zh": "请输入现有的乐器，用逗号分隔。例如：单簧管, 小提琴, 大提琴, 钢琴"
+    },
+    "works.ensembleFind": {
+      "en": "Find works",
+      "ja": "探す",
+      "zh": "查找"
+    },
+    "works.ensembleExact": {
+      "en": "Written for exactly this ensemble",
+      "ja": "この編成のための作品",
+      "zh": "正好为此编制而作"
+    },
+    "works.ensembleSubset": {
+      "en": "Playable by some of these players",
+      "ja": "この中の一部で演奏できる作品",
+      "zh": "可由其中部分乐手演奏"
+    },
+    "works.ensembleNone": {
+      "en": "Nothing in the catalogue fits these instruments yet.",
+      "ja": "この編成に合う作品はまだありません。",
+      "zh": "目前还没有适合这些乐器的作品。"
+    },
+    "works.ensembleUnknown": {
+      "en": "Not recognised: {list}",
+      "ja": "認識できなかった楽器：{list}",
+      "zh": "未能识别：{list}"
+    },
+    "works.elsewhere": {
+      "en": "Elsewhere",
+      "ja": "そのほか",
+      "zh": "其他"
+    },
+    "col.year": {
+      "en": "Year",
+      "ja": "年",
+      "zh": "年份"
+    },
+    "col.title": {
+      "en": "Title",
+      "ja": "タイトル",
+      "zh": "标题"
+    },
+    "col.instrumentation": {
+      "en": "Instrumentation",
+      "ja": "編成",
+      "zh": "编制"
+    },
+    "col.duration": {
+      "en": "Duration",
+      "ja": "演奏時間",
+      "zh": "时长"
+    },
+    "col.available": {
+      "en": "Available",
+      "ja": "資料",
+      "zh": "资料"
+    },
+    "legend.recording": {
+      "en": "recording",
+      "ja": "録音",
+      "zh": "录音"
+    },
+    "legend.score": {
+      "en": "score",
+      "ja": "楽譜",
+      "zh": "乐谱"
+    },
+    "legend.interactive": {
+      "en": "interactive edition",
+      "ja": "インタラクティブ版",
+      "zh": "互动版"
+    },
+    "work.composed": {
+      "en": "Composed",
+      "ja": "作曲年",
+      "zh": "创作年份"
+    },
+    "work.revised": {
+      "en": "Revised",
+      "ja": "改訂",
+      "zh": "修订"
+    },
+    "work.duration": {
+      "en": "Duration",
+      "ja": "演奏時間",
+      "zh": "时长"
+    },
+    "work.instrumentation": {
+      "en": "Instrumentation",
+      "ja": "編成",
+      "zh": "编制"
+    },
+    "work.movements": {
+      "en": "Movements",
+      "ja": "楽章",
+      "zh": "乐章"
+    },
+    "work.tracks": {
+      "en": "Tracks",
+      "ja": "収録曲",
+      "zh": "曲目"
+    },
+    "work.premiere": {
+      "en": "First performance",
+      "ja": "初演",
+      "zh": "首演"
+    },
+    "work.catalogue": {
+      "en": "Catalogue",
+      "ja": "作品番号",
+      "zh": "作品编号"
+    },
+    "work.dedication": {
+      "en": "Dedication",
+      "ja": "献呈",
+      "zh": "献给"
+    },
+    "work.commission": {
+      "en": "Commission",
+      "ja": "委嘱",
+      "zh": "委约"
+    },
+    "work.arrangedFrom": {
+      "en": "Original by",
+      "ja": "原曲",
+      "zh": "原作"
+    },
+    "work.explore": {
+      "en": "Explore",
+      "ja": "体験する",
+      "zh": "探索"
+    },
+    "work.listen": {
+      "en": "Listen",
+      "ja": "聴く",
+      "zh": "聆听"
+    },
+    "work.score": {
+      "en": "Score",
+      "ja": "楽譜",
+      "zh": "乐谱"
+    },
+    "work.notes": {
+      "en": "Programme note",
+      "ja": "プログラム・ノート",
+      "zh": "乐曲解说"
+    },
+    "work.performances": {
+      "en": "Performances",
+      "ja": "演奏",
+      "zh": "演出"
+    },
+    "work.nextPerformance": {
+      "en": "Next performance",
+      "ja": "次の演奏",
+      "zh": "下一场演出"
+    },
+    "work.history": {
+      "en": "Performance history",
+      "ja": "演奏歴",
+      "zh": "演出记录"
+    },
+    "work.related": {
+      "en": "Related works",
+      "ja": "関連作品",
+      "zh": "相关作品"
+    },
+    "work.back": {
+      "en": "All works",
+      "ja": "作品一覧へ",
+      "zh": "返回作品列表"
+    },
+    "work.materials": {
+      "en": "Scores and parts",
+      "ja": "楽譜・パート譜",
+      "zh": "乐谱与分谱"
+    },
+    "work.request": {
+      "en": "Ask about the score and parts",
+      "ja": "楽譜・パート譜について問い合わせる",
+      "zh": "咨询乐谱与分谱"
+    },
+    "work.requestSubject": {
+      "en": "Score and parts: {title}",
+      "ja": "楽譜・パート譜について：{title}",
+      "zh": "乐谱与分谱咨询：{title}"
+    },
+    "work.videos": {
+      "en": "Videos",
+      "ja": "映像",
+      "zh": "视频"
+    },
+    "work.writing": {
+      "en": "Writing",
+      "ja": "文章",
+      "zh": "文字"
+    },
+    "work.links": {
+      "en": "Links",
+      "ja": "リンク",
+      "zh": "链接"
+    },
+    "work.noteIn": {
+      "en": "This note is also available in",
+      "ja": "このノートは次の言語でも読めます：",
+      "zh": "本说明也有以下语言版本："
+    },
+    "work.noteFallback": {
+      "en": "Not yet translated; shown in {language}.",
+      "ja": "まだ翻訳がないため、{language}で表示しています。",
+      "zh": "暂无译文，以下为{language}原文。"
+    },
+    "work.noRecordingYet": {
+      "en": "No recording online yet.",
+      "ja": "録音はまだ公開していません。",
+      "zh": "暂无公开录音。"
+    },
+    "work.howItWorks": {
+      "en": "How it works",
+      "ja": "しくみ",
+      "zh": "说明"
+    },
+    "work.prototype": {
+      "en": "Interaction prototype",
+      "ja": "インタラクションの試作",
+      "zh": "互动原型"
+    },
+    "work.recordingCredit": {
+      "en": "Recording",
+      "ja": "録音",
+      "zh": "录音"
+    },
+    "work.videoNote": {
+      "en": "Videos play on this page only; the player at the bottom stops when you leave the page.",
+      "ja": "映像はこのページ内でのみ再生されます。",
+      "zh": "视频仅在本页播放。"
+    },
+    "work.loadVideo": {
+      "en": "Play video from YouTube",
+      "ja": "YouTubeで再生",
+      "zh": "播放 YouTube 视频"
+    },
+    "work.videoConsent": {
+      "en": "Loads YouTube, which may set its own cookies.",
+      "ja": "YouTubeを読み込みます（YouTube側でCookieが使われる場合があります）。",
+      "zh": "将加载 YouTube（YouTube 可能会设置 Cookie）。"
+    },
+    "rec.play": {
+      "en": "Play",
+      "ja": "再生",
+      "zh": "播放"
+    },
+    "rec.pause": {
+      "en": "Pause",
+      "ja": "一時停止",
+      "zh": "暂停"
+    },
+    "rec.playing": {
+      "en": "Playing",
+      "ja": "再生中",
+      "zh": "正在播放"
+    },
+    "player.region": {
+      "en": "Audio player",
+      "ja": "オーディオプレーヤー",
+      "zh": "音频播放器"
+    },
+    "player.close": {
+      "en": "Stop and close the player",
+      "ja": "停止してプレーヤーを閉じる",
+      "zh": "停止并关闭播放器"
+    },
+    "player.seek": {
+      "en": "Playback position",
+      "ja": "再生位置",
+      "zh": "播放位置"
+    },
+    "player.volume": {
+      "en": "Volume",
+      "ja": "音量",
+      "zh": "音量"
+    },
+    "player.prev": {
+      "en": "Previous recording",
+      "ja": "前の録音",
+      "zh": "上一个录音"
+    },
+    "player.next": {
+      "en": "Next recording",
+      "ja": "次の録音",
+      "zh": "下一个录音"
+    },
+    "player.loading": {
+      "en": "Loading…",
+      "ja": "読み込み中…",
+      "zh": "加载中…"
+    },
+    "player.error": {
+      "en": "This recording couldn’t be loaded.",
+      "ja": "録音を読み込めませんでした。",
+      "zh": "无法加载此录音。"
+    },
+    "player.resume": {
+      "en": "Resume",
+      "ja": "続きから再生",
+      "zh": "继续播放"
+    },
+    "score.open": {
+      "en": "Open the score",
+      "ja": "楽譜を開く",
+      "zh": "打开乐谱"
+    },
+    "score.download": {
+      "en": "Download PDF",
+      "ja": "PDFをダウンロード",
+      "zh": "下载 PDF"
+    },
+    "score.prev": {
+      "en": "Previous page",
+      "ja": "前のページ",
+      "zh": "上一页"
+    },
+    "score.next": {
+      "en": "Next page",
+      "ja": "次のページ",
+      "zh": "下一页"
+    },
+    "score.page": {
+      "en": "Page",
+      "ja": "ページ",
+      "zh": "页"
+    },
+    "score.of": {
+      "en": "of",
+      "ja": "/",
+      "zh": "/"
+    },
+    "score.zoomIn": {
+      "en": "Zoom in",
+      "ja": "拡大",
+      "zh": "放大"
+    },
+    "score.zoomOut": {
+      "en": "Zoom out",
+      "ja": "縮小",
+      "zh": "缩小"
+    },
+    "score.fitWidth": {
+      "en": "Fit width",
+      "ja": "幅に合わせる",
+      "zh": "适合宽度"
+    },
+    "score.fitPage": {
+      "en": "Fit page",
+      "ja": "ページ全体",
+      "zh": "整页"
+    },
+    "score.spread": {
+      "en": "Two pages",
+      "ja": "見開き",
+      "zh": "双页"
+    },
+    "score.single": {
+      "en": "One page",
+      "ja": "1ページ",
+      "zh": "单页"
+    },
+    "score.fullscreen": {
+      "en": "Full screen",
+      "ja": "全画面",
+      "zh": "全屏"
+    },
+    "score.follow": {
+      "en": "Follow the recording",
+      "ja": "録音に合わせてめくる",
+      "zh": "随录音翻页"
+    },
+    "score.loading": {
+      "en": "Loading the score…",
+      "ja": "楽譜を読み込み中…",
+      "zh": "正在加载乐谱…"
+    },
+    "score.error": {
+      "en": "The score couldn’t be loaded here.",
+      "ja": "ここでは楽譜を表示できませんでした。",
+      "zh": "无法在此显示乐谱。"
+    },
+    "score.openFile": {
+      "en": "Open the PDF directly",
+      "ja": "PDFを直接開く",
+      "zh": "直接打开 PDF"
+    },
+    "score.pages": {
+      "en": "{n} pages",
+      "ja": "{n}ページ",
+      "zh": "{n}页"
+    },
+    "score.restricted": {
+      "en": "The full score isn’t online. Ask and I’ll send a copy.",
+      "ja": "フルスコアは公開していません。ご希望の方はお問い合わせください。",
+      "zh": "总谱未公开，如需请联系我。"
+    },
+    "score.link": {
+      "en": "Link to this page",
+      "ja": "このページへのリンク",
+      "zh": "本页链接"
+    },
+    "concerts.title": {
+      "en": "Concerts",
+      "ja": "演奏会",
+      "zh": "音乐会"
+    },
+    "concerts.intro": {
+      "en": "Where my music is being played. Past concerts stay here as a record.",
+      "ja": "私の作品が演奏される演奏会の情報です。終了した演奏会も記録として残しています。",
+      "zh": "我的作品的演出信息。已结束的音乐会也保留在这里作为记录。"
+    },
+    "concerts.view": {
+      "en": "View",
+      "ja": "表示",
+      "zh": "视图"
+    },
+    "concerts.list": {
+      "en": "List",
+      "ja": "リスト",
+      "zh": "列表"
+    },
+    "concerts.calendar": {
+      "en": "Calendar",
+      "ja": "カレンダー",
+      "zh": "日历"
+    },
+    "concerts.posters": {
+      "en": "Posters",
+      "ja": "チラシ",
+      "zh": "海报"
+    },
+    "concerts.upcoming": {
+      "en": "Upcoming",
+      "ja": "今後",
+      "zh": "即将举行"
+    },
+    "concerts.past": {
+      "en": "Past",
+      "ja": "終了",
+      "zh": "已结束"
+    },
+    "concerts.all": {
+      "en": "All",
+      "ja": "すべて",
+      "zh": "全部"
+    },
+    "concerts.none": {
+      "en": "No upcoming concerts at the moment.",
+      "ja": "現在予定されている演奏会はありません。",
+      "zh": "目前没有即将举行的音乐会。"
+    },
+    "concerts.noneHint": {
+      "en": "Subscribe to the calendar and new dates will appear in your calendar app.",
+      "ja": "カレンダーを購読すると、新しい日程が自動でカレンダーアプリに追加されます。",
+      "zh": "订阅日历后，新的日程会自动出现在你的日历应用中。"
+    },
+    "concerts.allWorks": {
+      "en": "All compositions",
+      "ja": "すべての作品",
+      "zh": "全部作品"
+    },
+    "concerts.subscribe": {
+      "en": "Subscribe to concert dates",
+      "ja": "演奏会の日程を購読する",
+      "zh": "订阅音乐会日程"
+    },
+    "cal.prev": {
+      "en": "Previous month",
+      "ja": "前の月",
+      "zh": "上个月"
+    },
+    "cal.next": {
+      "en": "Next month",
+      "ja": "次の月",
+      "zh": "下个月"
+    },
+    "cal.today": {
+      "en": "Today",
+      "ja": "今日",
+      "zh": "今天"
+    },
+    "cal.nextConcert": {
+      "en": "Next concert",
+      "ja": "次の演奏会",
+      "zh": "下一场"
+    },
+    "cal.noEvents": {
+      "en": "No concerts this month.",
+      "ja": "この月の演奏会はありません。",
+      "zh": "本月没有音乐会。"
+    },
+    "cal.thisMonth": {
+      "en": "This month",
+      "ja": "この月の演奏会",
+      "zh": "本月音乐会"
+    },
+    "poster.none": {
+      "en": "No flyer",
+      "ja": "チラシなし",
+      "zh": "暂无海报"
+    },
+    "event.tickets": {
+      "en": "Tickets",
+      "ja": "チケット",
+      "zh": "购票"
+    },
+    "event.reserve": {
+      "en": "Reserve",
+      "ja": "予約",
+      "zh": "预约"
+    },
+    "event.addToCalendar": {
+      "en": "Add to calendar",
+      "ja": "カレンダーに追加",
+      "zh": "添加到日历"
+    },
+    "event.directions": {
+      "en": "Directions",
+      "ja": "地図",
+      "zh": "地图"
+    },
+    "event.share": {
+      "en": "Share",
+      "ja": "共有",
+      "zh": "分享"
+    },
+    "event.viewWork": {
+      "en": "About the piece",
+      "ja": "作品について",
+      "zh": "关于作品"
+    },
+    "event.details": {
+      "en": "Details",
+      "ja": "詳細",
+      "zh": "详情"
+    },
+    "event.date": {
+      "en": "Date",
+      "ja": "日時",
+      "zh": "日期"
+    },
+    "event.doors": {
+      "en": "Doors",
+      "ja": "開場",
+      "zh": "入场"
+    },
+    "event.start": {
+      "en": "Starts",
+      "ja": "開演",
+      "zh": "开演"
+    },
+    "event.ends": {
+      "en": "Ends",
+      "ja": "終演",
+      "zh": "结束"
+    },
+    "event.venue": {
+      "en": "Venue",
+      "ja": "会場",
+      "zh": "地点"
+    },
+    "event.address": {
+      "en": "Address",
+      "ja": "住所",
+      "zh": "地址"
+    },
+    "event.access": {
+      "en": "Access",
+      "ja": "アクセス",
+      "zh": "交通"
+    },
+    "event.organizer": {
+      "en": "Organiser",
+      "ja": "主催",
+      "zh": "主办"
+    },
+    "event.website": {
+      "en": "Official page",
+      "ja": "公式ページ",
+      "zh": "官方页面"
+    },
+    "event.series": {
+      "en": "Series",
+      "ja": "シリーズ",
+      "zh": "系列"
+    },
+    "event.programme": {
+      "en": "Programme",
+      "ja": "プログラム",
+      "zh": "曲目"
+    },
+    "event.myPieces": {
+      "en": "On the programme",
+      "ja": "演奏される作品",
+      "zh": "演出曲目"
+    },
+    "event.performers": {
+      "en": "Performers",
+      "ja": "出演",
+      "zh": "演出者"
+    },
+    "event.admission": {
+      "en": "Admission",
+      "ja": "料金",
+      "zh": "票价"
+    },
+    "event.premiere.world": {
+      "en": "World première",
+      "ja": "世界初演",
+      "zh": "世界首演"
+    },
+    "event.premiere.japan": {
+      "en": "Japan première",
+      "ja": "日本初演",
+      "zh": "日本首演"
+    },
+    "event.premiere.revised": {
+      "en": "Première of the revised version",
+      "ja": "改訂版初演",
+      "zh": "修订版首演"
+    },
+    "event.status.cancelled": {
+      "en": "Cancelled",
+      "ja": "中止",
+      "zh": "已取消"
+    },
+    "event.status.postponed": {
+      "en": "Postponed",
+      "ja": "延期",
+      "zh": "延期"
+    },
+    "event.status.tentative": {
+      "en": "Tentative",
+      "ja": "調整中",
+      "zh": "待定"
+    },
+    "event.status.past": {
+      "en": "Took place",
+      "ja": "終了",
+      "zh": "已结束"
+    },
+    "event.postponedNote": {
+      "en": "This concert has been postponed. A new date hasn’t been announced yet.",
+      "ja": "この演奏会は延期になりました。新しい日程は未定です。",
+      "zh": "本场音乐会已延期，新日期尚未公布。"
+    },
+    "event.cancelledNote": {
+      "en": "This concert has been cancelled.",
+      "ja": "この演奏会は中止になりました。",
+      "zh": "本场音乐会已取消。"
+    },
+    "event.pastNote": {
+      "en": "This concert has taken place.",
+      "ja": "この演奏会は終了しました。",
+      "zh": "本场音乐会已结束。"
+    },
+    "ticket.sold-out": {
+      "en": "Sold out",
+      "ja": "完売",
+      "zh": "售罄"
+    },
+    "ticket.forthcoming": {
+      "en": "Tickets on sale soon",
+      "ja": "チケット発売予定",
+      "zh": "即将开票"
+    },
+    "ticket.reservations-open": {
+      "en": "Reservations open",
+      "ja": "予約受付中",
+      "zh": "接受预约"
+    },
+    "ticket.on-sale": {
+      "en": "Tickets on sale",
+      "ja": "チケット発売中",
+      "zh": "售票中"
+    },
+    "ticket.free": {
+      "en": "Free admission",
+      "ja": "入場無料",
+      "zh": "免费入场"
+    },
+    "ticket.reservation-required": {
+      "en": "Reservation required",
+      "ja": "要予約",
+      "zh": "需预约"
+    },
+    "event.seating.reserved": {
+      "en": "Reserved seating",
+      "ja": "全席指定",
+      "zh": "对号入座"
+    },
+    "event.seating.unreserved": {
+      "en": "Unreserved seating",
+      "ja": "全席自由",
+      "zh": "自由入座"
+    },
+    "event.sameDay": {
+      "en": "Same-day tickets available",
+      "ja": "当日券あり",
+      "zh": "有当日票"
+    },
+    "event.advance": {
+      "en": "advance",
+      "ja": "前売",
+      "zh": "预售"
+    },
+    "event.howToReserve": {
+      "en": "How to reserve",
+      "ja": "予約方法",
+      "zh": "预约方式"
+    },
+    "event.timeTba": {
+      "en": "Time to be announced",
+      "ja": "時間未定",
+      "zh": "时间待定"
+    },
+    "event.allDay": {
+      "en": "All day",
+      "ja": "終日",
+      "zh": "全天"
+    },
+    "event.yourTime": {
+      "en": "In your time zone",
+      "ja": "あなたのタイムゾーンでは",
+      "zh": "你所在时区"
+    },
+    "event.online": {
+      "en": "Online",
+      "ja": "オンライン",
+      "zh": "线上"
+    },
+    "event.watch": {
+      "en": "Watch online",
+      "ja": "オンラインで視聴",
+      "zh": "线上观看"
+    },
+    "event.flyer": {
+      "en": "Flyer",
+      "ja": "チラシ",
+      "zh": "海报"
+    },
+    "event.enlarge": {
+      "en": "Enlarge the flyer",
+      "ja": "チラシを拡大",
+      "zh": "放大海报"
+    },
+    "event.flyerText": {
+      "en": "What the flyer says",
+      "ja": "チラシの内容",
+      "zh": "海报内容"
+    },
+    "event.copyLink": {
+      "en": "Copy link",
+      "ja": "リンクをコピー",
+      "zh": "复制链接"
+    },
+    "event.copied": {
+      "en": "Link copied",
+      "ja": "コピーしました",
+      "zh": "已复制"
+    },
+    "event.qr": {
+      "en": "QR code",
+      "ja": "QRコード",
+      "zh": "二维码"
+    },
+    "event.type.competition": {
+      "en": "Competition",
+      "ja": "コンクール",
+      "zh": "比赛"
+    },
+    "event.type.university": {
+      "en": "University concert",
+      "ja": "大学の演奏会",
+      "zh": "校内音乐会"
+    },
+    "event.type.festival": {
+      "en": "Festival",
+      "ja": "音楽祭",
+      "zh": "音乐节"
+    },
+    "event.type.workshop": {
+      "en": "Workshop",
+      "ja": "ワークショップ",
+      "zh": "工作坊"
+    },
+    "event.type.online": {
+      "en": "Online performance",
+      "ja": "オンライン公演",
+      "zh": "线上演出"
+    },
+    "cal.google": {
+      "en": "Google Calendar",
+      "ja": "Googleカレンダー",
+      "zh": "Google 日历"
+    },
+    "cal.apple": {
+      "en": "Apple Calendar",
+      "ja": "Appleカレンダー",
+      "zh": "Apple 日历"
+    },
+    "cal.outlook": {
+      "en": "Outlook",
+      "ja": "Outlook",
+      "zh": "Outlook"
+    },
+    "cal.ics": {
+      "en": "Download .ics file",
+      "ja": ".icsファイルをダウンロード",
+      "zh": "下载 .ics 文件"
+    },
+    "maps.google": {
+      "en": "Google Maps",
+      "ja": "Googleマップ",
+      "zh": "Google 地图"
+    },
+    "maps.apple": {
+      "en": "Apple Maps",
+      "ja": "Appleマップ",
+      "zh": "Apple 地图"
+    },
+    "event.back": {
+      "en": "All concerts",
+      "ja": "演奏会一覧へ",
+      "zh": "返回音乐会列表"
+    },
+    "sub.title": {
+      "en": "Subscribe to concert dates",
+      "ja": "演奏会の日程を購読する",
+      "zh": "订阅音乐会日程"
+    },
+    "sub.intro": {
+      "en": "Subscribe once and new concerts, changes and cancellations will show up in your calendar app by themselves.",
+      "ja": "一度購読すれば、新しい演奏会や日程の変更・中止が自動でカレンダーアプリに反映されます。",
+      "zh": "只需订阅一次，新的音乐会以及日程变更、取消都会自动出现在你的日历应用中。"
+    },
+    "sub.address": {
+      "en": "Calendar address",
+      "ja": "カレンダーのURL",
+      "zh": "日历地址"
+    },
+    "sub.copy": {
+      "en": "Copy address",
+      "ja": "URLをコピー",
+      "zh": "复制地址"
+    },
+    "sub.apple": {
+      "en": "Apple Calendar (iPhone, iPad, Mac)",
+      "ja": "Appleカレンダー（iPhone・iPad・Mac）",
+      "zh": "Apple 日历（iPhone、iPad、Mac）"
+    },
+    "sub.appleHow": {
+      "en": "Tap the button below and confirm. On a Mac you can also choose File › New Calendar Subscription and paste the address.",
+      "ja": "下のボタンをタップして確認してください。Macでは「ファイル › 新規カレンダー照会」にURLを貼り付けても登録できます。",
+      "zh": "点按下方按钮并确认。在 Mac 上也可以选择“文件 › 新建日历订阅”并粘贴地址。"
+    },
+    "sub.appleButton": {
+      "en": "Subscribe in Apple Calendar",
+      "ja": "Appleカレンダーで購読",
+      "zh": "在 Apple 日历中订阅"
+    },
+    "sub.google": {
+      "en": "Google Calendar",
+      "ja": "Googleカレンダー",
+      "zh": "Google 日历"
+    },
+    "sub.googleHow": {
+      "en": "Open the link below while signed in, or in Google Calendar on a computer choose Other calendars › + › From URL and paste the address.",
+      "ja": "ログインした状態で下のリンクを開くか、パソコンのGoogleカレンダーで「他のカレンダー › ＋ › URLで追加」を選び、URLを貼り付けてください。",
+      "zh": "登录后打开下方链接，或在电脑版 Google 日历中选择“其他日历 › + › 通过网址添加”并粘贴地址。"
+    },
+    "sub.googleButton": {
+      "en": "Add to Google Calendar",
+      "ja": "Googleカレンダーに追加",
+      "zh": "添加到 Google 日历"
+    },
+    "sub.outlook": {
+      "en": "Outlook",
+      "ja": "Outlook",
+      "zh": "Outlook"
+    },
+    "sub.outlookHow": {
+      "en": "In Outlook on the web choose Add calendar › Subscribe from web and paste the address.",
+      "ja": "Web版Outlookで「予定表を追加 › Webから定期受信」を選び、URLを貼り付けてください。",
+      "zh": "在网页版 Outlook 中选择“添加日历 › 从网页订阅”并粘贴地址。"
+    },
+    "sub.outlookButton": {
+      "en": "Subscribe in Outlook",
+      "ja": "Outlookで購読",
+      "zh": "在 Outlook 中订阅"
+    },
+    "sub.delay": {
+      "en": "Calendar apps fetch updates on their own schedule. Apple Calendar usually checks every few hours; Google Calendar can take up to a day.",
+      "ja": "更新の反映タイミングはアプリによって異なります。Appleカレンダーは数時間おき、Googleカレンダーは最大で1日ほどかかることがあります。",
+      "zh": "各日历应用按自己的频率获取更新：Apple 日历通常每几小时一次，Google 日历可能需要一天左右。"
+    },
+    "sub.private": {
+      "en": "Only public concerts are in this calendar.",
+      "ja": "このカレンダーには公開済みの演奏会のみが含まれます。",
+      "zh": "此日历只包含已公开的音乐会。"
+    },
+    "about.title": {
+      "en": "About",
+      "ja": "プロフィール",
+      "zh": "简介"
+    },
+    "about.education": {
+      "en": "Education",
+      "ja": "学歴",
+      "zh": "教育背景"
+    },
+    "about.teachers": {
+      "en": "Teachers",
+      "ja": "師事",
+      "zh": "师从"
+    },
+    "about.performances": {
+      "en": "Selected performances",
+      "ja": "主な演奏",
+      "zh": "主要演出"
+    },
+    "about.awards": {
+      "en": "Awards and selections",
+      "ja": "受賞・入選",
+      "zh": "获奖与入选"
+    },
+    "about.collaborations": {
+      "en": "Collaborations",
+      "ja": "コラボレーション",
+      "zh": "合作"
+    },
+    "about.materials": {
+      "en": "For organisers",
+      "ja": "主催者の方へ",
+      "zh": "给主办方"
+    },
+    "about.biographies": {
+      "en": "Biographies",
+      "ja": "略歴",
+      "zh": "简介文本"
+    },
+    "about.worksList": {
+      "en": "Works list",
+      "ja": "作品リスト",
+      "zh": "作品列表"
+    },
+    "about.performanceList": {
+      "en": "Performance list",
+      "ja": "演奏歴",
+      "zh": "演出列表"
+    },
+    "about.printable": {
+      "en": "printable",
+      "ja": "印刷用",
+      "zh": "可打印"
+    },
+    "about.photos": {
+      "en": "Photos",
+      "ja": "写真",
+      "zh": "照片"
+    },
+    "about.photoCredit": {
+      "en": "Photo",
+      "ja": "撮影",
+      "zh": "摄影"
+    },
+    "about.name": {
+      "en": "Name",
+      "ja": "名前の表記",
+      "zh": "姓名"
+    },
+    "about.allConcerts": {
+      "en": "All concerts",
+      "ja": "演奏会一覧",
+      "zh": "全部音乐会"
+    },
+    "about.copyText": {
+      "en": "Copy text",
+      "ja": "テキストをコピー",
+      "zh": "复制文字"
+    },
+    "about.downloadPhoto": {
+      "en": "Download",
+      "ja": "ダウンロード",
+      "zh": "下载"
+    },
+    "contact.title": {
+      "en": "Contact",
+      "ja": "お問い合わせ",
+      "zh": "联系"
+    },
+    "contact.intro": {
+      "en": "Email is the best way to reach me. I usually reply within a few days.",
+      "ja": "ご連絡はメールでお願いします。通常数日以内にお返事します。",
+      "zh": "请通过电子邮件联系我，我通常会在几天内回复。"
+    },
+    "contact.write": {
+      "en": "Write an email",
+      "ja": "メールを書く",
+      "zh": "写邮件"
+    },
+    "contact.general": {
+      "en": "General",
+      "ja": "一般",
+      "zh": "一般咨询"
+    },
+    "contact.materials": {
+      "en": "Scores and parts",
+      "ja": "楽譜・パート譜",
+      "zh": "乐谱与分谱"
+    },
+    "contact.materialsNote": {
+      "en": "For a particular piece, the link on its page fills in the title for you.",
+      "ja": "特定の作品については、作品ページのリンクから送るとタイトルが自動で入ります。",
+      "zh": "如需特定作品，从作品页面的链接发送会自动填入标题。"
+    },
+    "contact.commissions": {
+      "en": "Commissions",
+      "ja": "委嘱",
+      "zh": "委约"
+    },
+    "contact.collaborations": {
+      "en": "Collaborations",
+      "ja": "コラボレーション",
+      "zh": "合作"
+    },
+    "contact.concerts": {
+      "en": "Concerts",
+      "ja": "演奏会について",
+      "zh": "音乐会"
+    },
+    "contact.elsewhere": {
+      "en": "Elsewhere",
+      "ja": "SNS",
+      "zh": "社交媒体"
+    },
+    "contact.subject.general": {
+      "en": "Hello",
+      "ja": "お問い合わせ",
+      "zh": "咨询"
+    },
+    "contact.subject.materials": {
+      "en": "Score and parts",
+      "ja": "楽譜・パート譜について",
+      "zh": "乐谱与分谱"
+    },
+    "contact.subject.commissions": {
+      "en": "Commission enquiry",
+      "ja": "委嘱のご相談",
+      "zh": "委约咨询"
+    },
+    "contact.subject.collaborations": {
+      "en": "Collaboration",
+      "ja": "コラボレーションのご相談",
+      "zh": "合作"
+    },
+    "contact.subject.concerts": {
+      "en": "Concert",
+      "ja": "演奏会について",
+      "zh": "音乐会"
+    },
+    "contact.copyAddress": {
+      "en": "Copy address",
+      "ja": "アドレスをコピー",
+      "zh": "复制地址"
+    },
+    "live.title": {
+      "en": "Links",
+      "ja": "リンク",
+      "zh": "链接"
+    },
+    "live.next": {
+      "en": "Next concerts",
+      "ja": "次の演奏会",
+      "zh": "近期音乐会"
+    },
+    "live.listen": {
+      "en": "Listen",
+      "ja": "聴く",
+      "zh": "聆听"
+    },
+    "live.works": {
+      "en": "All works",
+      "ja": "作品一覧",
+      "zh": "全部作品"
+    },
+    "live.site": {
+      "en": "Full website",
+      "ja": "ウェブサイト",
+      "zh": "完整网站"
+    },
+    "footer.privacy": {
+      "en": "No cookies, no tracking. Your language and appearance choices are saved in this browser only.",
+      "ja": "Cookieやトラッキングは使用していません。言語と表示の設定はこのブラウザ内にのみ保存されます。",
+      "zh": "本站不使用 Cookie 或追踪。语言和外观设置只保存在你的浏览器中。"
+    },
+    "footer.subscribe": {
+      "en": "Subscribe to concert dates",
+      "ja": "演奏会の日程を購読",
+      "zh": "订阅音乐会日程"
+    },
+    "footer.email": {
+      "en": "Email",
+      "ja": "メール",
+      "zh": "邮箱"
+    },
+    "misc.ca": {
+      "en": "ca.",
+      "ja": "約",
+      "zh": "约"
+    },
+    "misc.demo": {
+      "en": "Demonstration data, not a real event",
+      "ja": "デモ用のデータです（実在の公演ではありません）",
+      "zh": "演示数据，并非真实活动"
+    },
+    "misc.demoShort": {
+      "en": "Demo",
+      "ja": "デモ",
+      "zh": "演示"
+    },
+    "misc.draft": {
+      "en": "Draft, not yet approved",
+      "ja": "未承認の下書き",
+      "zh": "草稿，尚未确认"
+    },
+    "misc.placeholder": {
+      "en": "Placeholder",
+      "ja": "プレースホルダー",
+      "zh": "占位"
+    },
+    "misc.preview": {
+      "en": "Preview build: includes drafts and demonstration data. Nothing here is public.",
+      "ja": "プレビュー版：下書きとデモデータを含みます。公開されていません。",
+      "zh": "预览版：包含草稿和演示数据，未公开。"
+    },
+    "misc.notFound": {
+      "en": "Page not found",
+      "ja": "ページが見つかりません",
+      "zh": "页面不存在"
+    },
+    "misc.notFoundText": {
+      "en": "This page doesn’t exist, or it has moved.",
+      "ja": "このページは存在しないか、移動しました。",
+      "zh": "此页面不存在或已移动。"
+    },
+    "misc.backHome": {
+      "en": "Back to the home page",
+      "ja": "ホームへ戻る",
+      "zh": "返回首页"
+    },
+    "misc.redirect": {
+      "en": "This page has moved.",
+      "ja": "このページは移動しました。",
+      "zh": "此页面已移动。"
+    },
+    "misc.continue": {
+      "en": "Continue",
+      "ja": "移動する",
+      "zh": "前往"
+    },
+    "misc.moreInfo": {
+      "en": "More",
+      "ja": "詳しく",
+      "zh": "更多"
+    },
+    "misc.readMore": {
+      "en": "Read",
+      "ja": "読む",
+      "zh": "阅读"
+    },
+    "misc.close": {
+      "en": "Close",
+      "ja": "閉じる",
+      "zh": "关闭"
+    },
+    "misc.and": {
+      "en": " and ",
+      "ja": "と",
+      "zh": "与"
+    },
+    "misc.listSep": {
+      "en": ", ",
+      "ja": "、",
+      "zh": "、"
+    },
+    "misc.draftShort": {
+      "en": "Draft",
+      "ja": "下書き",
+      "zh": "草稿"
+    },
+    "home.intro.links": {
+      "en": "Go to",
+      "ja": "目次",
+      "zh": "目录"
+    },
+    "misc.print": {
+      "en": "Print",
+      "ja": "印刷",
+      "zh": "打印"
+    },
+    "event.when": {
+      "en": "Time and place",
+      "ja": "日時・会場",
+      "zh": "时间与地点"
+    },
+    "works.orchestrations": {
+      "en": "Orchestrations",
+      "ja": "オーケストレーション",
+      "zh": "管弦乐编配"
+    },
+    "works.orchestrationsNote": {
+      "en": "I made these while practising orchestration. You’re welcome to download them and use them for study, performance, or anything else.",
+      "ja": "オーケストレーションの練習として作ったものです。勉強や演奏など、自由にダウンロードしてお使いください。",
+      "zh": "这些是我练习配器时做的，欢迎下载，用于学习、演出或其他用途。"
+    },
+    "guitar.for.1": {
+      "en": "solo guitar",
+      "ja": "ギター独奏",
+      "zh": "吉他独奏"
+    },
+    "guitar.for.2": {
+      "en": "two guitars",
+      "ja": "ギター二重奏",
+      "zh": "吉他二重奏"
+    },
+    "guitar.for.3": {
+      "en": "three guitars",
+      "ja": "ギター三重奏",
+      "zh": "吉他三重奏"
+    },
+    "guitar.score": {
+      "en": "Score",
+      "ja": "楽譜",
+      "zh": "乐谱"
+    },
+    "guitar.scoreAt": {
+      "en": "Score on MyMusicSheet",
+      "ja": "MyMusicSheet の楽譜",
+      "zh": "MyMusicSheet 上的乐谱"
+    },
+    "guitar.count": {
+      "en": "A selection of {n}",
+      "ja": "{n}曲を抜粋",
+      "zh": "精选 {n} 首"
+    },
+    "home.concerts": {
+      "en": "Concerts",
+      "ja": "演奏会",
+      "zh": "音乐会"
+    },
+    "home.works": {
+      "en": "Works",
+      "ja": "作品",
+      "zh": "作品"
+    },
+    "home.about": {
+      "en": "About",
+      "ja": "プロフィール",
+      "zh": "简介"
+    },
+    "home.readMore": {
+      "en": "Read more",
+      "ja": "続きを読む",
+      "zh": "阅读全文"
+    },
+    "home.allWorks": {
+      "en": "All works",
+      "ja": "作品一覧",
+      "zh": "全部作品"
+    },
+    "concerts.noPoster": {
+      "en": "No poster",
+      "ja": "チラシなし",
+      "zh": "暂无海报"
+    },
+    "misc.previewNoDemo": {
+      "en": "Preview build: includes drafts. Nothing here is public.",
+      "ja": "プレビュー版：下書きを含みます。公開されていません。",
+      "zh": "预览版：包含草稿，未公开。"
+    }
   }
- }
 }

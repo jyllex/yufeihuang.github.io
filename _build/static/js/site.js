@@ -230,7 +230,7 @@ function dropEndedEvents(root) {
   // The site is rebuilt from time to time; until then, events that have ended are taken out
   // of "upcoming" lists here so a stale page never advertises a past concert.
   const now = Date.now();
-  root.querySelectorAll(".band-concerts [data-end], #view-list .concert-rows:not(.is-history) [data-end], .live-concerts [data-end]").forEach((el) => {
+  root.querySelectorAll("#view-list .ccards:not(.is-history) [data-end], .live-concerts [data-end]").forEach((el) => {
     if (Date.parse(el.dataset.end) < now) el.closest("li, article").hidden = true;
   });
 }

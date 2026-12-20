@@ -1,98 +1,93 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import glyph, flags with context %}
+{% from "partials/macros.html" import glyph, flags, work_card, guitar_row with context %}
 {% block main %}
-{% set works = S.listed_works() %}
+{% set G = {} %}{% for g in S.site.genres %}{% set _ = G.update({g.id: g}) %}{% endfor %}
+{% set classical = S.works_in_genre('classical') %}
+{% set orch = S.works_in_genre('orchestration') %}
+{% set popular = S.works_in_genre('popular') %}
+
 <div class="wrap page-head">
   <h1 class="page-title">{{ p.t('works.title') }}</h1>
   <p class="lede">{{ p.t('works.intro') }}</p>
+  <nav class="genre-nav" aria-label="{{ p.t('works.category') }}">
+    <ul>
+      <li><a href="#classical">{{ p.L(G.classical.label) }}</a></li>
+      <li><a href="#popular">{{ p.L(G.popular.label) }}</a></li>
+      <li><a href="#guitar">{{ p.L(G.guitar.label) }}</a></li>
+    </ul>
+  </nav>
 </div>
 
-<div class="wrap catalogue" data-component="catalogue">
-  <form class="cat-controls" role="search" onsubmit="return false">
-    <div class="cat-row">
-      <label class="field field-search"><span class="field-label">{{ p.t('works.search') }}</span>
-        <input type="search" name="q" placeholder="{{ p.t('works.searchPlaceholder') }}" autocomplete="off" spellcheck="false"></label>
-      <label class="field"><span class="field-label">{{ p.t('works.sort') }}</span>
-        <select name="sort">
-          <option value="newest">{{ p.t('sort.newest') }}</option>
-          <option value="oldest">{{ p.t('sort.oldest') }}</option>
-          <option value="title">{{ p.t('sort.title') }}</option>
-          <option value="duration">{{ p.t('sort.duration') }}</option>
-          <option value="size">{{ p.t('sort.size') }}</option>
-        </select></label>
-    </div>
-    <fieldset class="cat-cats">
-      <legend class="vh">{{ p.t('works.category') }}</legend>
-      <label class="chip"><input type="radio" name="cat" value="" checked><span>{{ p.t('works.all') }}</span></label>
-      {% for cat in S.categories_in_use() %}
-      <label class="chip"><input type="radio" name="cat" value="{{ cat.id }}"><span>{{ p.L(cat.label) }}</span></label>
-      {% endfor %}
-    </fieldset>
-    <details class="cat-more">
-      <summary>{{ p.t('works.more') }}</summary>
-      <div class="cat-more-body">
-        <label class="check"><input type="checkbox" name="rec" value="1"> {{ p.t('works.hasRecording') }}</label>
-        <label class="check"><input type="checkbox" name="score" value="1"> {{ p.t('works.hasScore') }}</label>
-        <label class="check"><input type="checkbox" name="int" value="1"> {{ p.t('works.interactive') }}</label>
-        <label class="field"><span class="field-label">{{ p.t('works.players') }}</span>
-          <select name="players"><option value="">{{ p.t('works.anyNumber') }}</option>{% for n in [1, 2, 3, 4, 6, 10] %}<option value="{{ n }}">≤ {{ n }}</option>{% endfor %}</select></label>
-        <label class="field"><span class="field-label">{{ p.t('works.maxDuration') }}</span>
-          <select name="maxdur"><option value="">{{ p.t('works.anyDuration') }}</option>{% for m in [5, 10, 15, 20] %}<option value="{{ m * 60 }}">{{ p.t('works.minutes', n=m) }}</option>{% endfor %}</select></label>
-        <label class="field"><span class="field-label">{{ p.t('col.year') }}</span>
-          <select name="year"><option value="">{{ p.t('works.all') }}</option>{% for y in works|map(attribute='year')|select|unique|sort(reverse=True) %}<option value="{{ y }}">{{ y }}</option>{% endfor %}</select></label>
-      </div>
-    </details>
-    <details class="cat-ensemble">
-      <summary>{{ p.t('works.ensemble') }}</summary>
-      <div class="cat-more-body">
-        <label class="field field-wide"><span class="field-label">{{ p.t('works.ensembleHint') }}</span>
-          <input type="text" name="ens" autocomplete="off" spellcheck="false"></label>
-        <div class="ens-result" aria-live="polite"></div>
-      </div>
-    </details>
-    <div class="cat-status"><span class="cat-count" aria-live="polite">{{ p.t('works.count', n=works|length) }}</span><button type="reset" class="link-button cat-reset">{{ p.t('works.reset') }}</button></div>
-  </form>
-
-  <p class="legend">{{ glyph('recording', '') }} {{ p.t('legend.recording') }}<span class="legend-gap"></span>{{ glyph('score', '') }} {{ p.t('legend.score') }}<span class="legend-gap"></span>{{ glyph('interactive', '') }} {{ p.t('legend.interactive') }}</p>
-
-  <table class="cat-table">
-    <thead><tr>
-      <th scope="col" class="c-year">{{ p.t('col.year') }}</th>
-      <th scope="col" class="c-title">{{ p.t('col.title') }}</th>
-      <th scope="col" class="c-for">{{ p.t('col.instrumentation') }}</th>
-      <th scope="col" class="c-dur">{{ p.t('col.duration') }}</th>
-      <th scope="col" class="c-av"><span class="vh">{{ p.t('col.available') }}</span></th>
-    </tr></thead>
-    {% for year, group in S.works_by_year() %}
-    <tbody class="cat-group" data-year="{{ year or '' }}">
-      <tr class="cat-year"><th scope="rowgroup" colspan="5">{{ year or '—' }}</th></tr>
-      {% for w in group %}
-      <tr class="cat-row-w" data-id="{{ w.id }}" data-year="{{ w.year or 0 }}" data-title="{{ w.title.original|lower }}" data-cats="{{ w.categories|join(' ') }}"
-          data-players="{{ w._players if not w._ensemble else 99 }}" data-dur="{{ w.duration.seconds if w.duration else '' }}" data-rec="{{ 1 if w._has_recording else 0 }}"
-          data-score="{{ 1 if w._has_score else 0 }}" data-int="{{ 1 if w._interactive else 0 }}" data-ens='{{ p.json(w._ens) }}'
-          data-search="{{ w._search }}">
-        <td class="c-year">{{ w.year or '' }}</td>
+{# ---- Classical music #}
+<section class="block block-works" id="classical" aria-labelledby="h-classical">
+  <div class="wrap">
+    <header class="block-head">
+      <h2 id="h-classical" class="block-title">{{ p.L(G.classical.label) }}</h2>
+      <p class="legend">{{ glyph('recording', '') }} {{ p.t('legend.recording') }}<span class="legend-gap"></span>{{ glyph('score', '') }} {{ p.t('legend.score') }}</p>
+    </header>
+    <table class="cat-table show-year">
+      <thead><tr>
+        <th scope="col" class="c-year">{{ p.t('col.year') }}</th>
+        <th scope="col" class="c-title">{{ p.t('col.title') }}</th>
+        <th scope="col" class="c-for">{{ p.t('col.instrumentation') }}</th>
+        <th scope="col" class="c-dur">{{ p.t('col.duration') }}</th>
+        <th scope="col" class="c-av"><span class="vh">{{ p.t('col.available') }}</span></th>
+      </tr></thead>
+      <tbody>
+      {% for w in classical %}
+      <tr class="cat-row-w">
+        <td class="c-year num">{{ w.year or '' }}</td>
         <td class="c-title"><a href="{{ p.work_url(w) }}">{{ p.work_title(w) }}</a>{% if w.subtitle %} <span class="wt-sub">{{ p.name_of(w.subtitle) }}</span>{% endif %}{{ flags(p, w) }}
-          {% if w.arrangement %}<span class="c-arr">{{ w.arrangement.composer }}</span>{% endif %}
           {% if w.catalogue %}<span class="c-cat">{{ w.catalogue }}</span>{% endif %}</td>
         <td class="c-for">{{ p.instrumentation(w) }}</td>
         <td class="c-dur">{{ p.dur(w) or '' }}</td>
-        <td class="c-av">{% if w._has_recording %}{{ glyph('recording', p.t('legend.recording')) }}{% endif %}{% if w._has_score %}{{ glyph('score', p.t('legend.score')) }}{% endif %}{% if w._interactive %}{{ glyph('interactive', p.t('legend.interactive')) }}{% endif %}</td>
+        <td class="c-av">{% if w._has_recording %}{{ glyph('recording', p.t('legend.recording')) }}{% endif %}{% if w._has_score %}{{ glyph('score', p.t('legend.score')) }}{% endif %}</td>
       </tr>
       {% endfor %}
-    </tbody>
-    {% endfor %}
-  </table>
-  <p class="cat-empty" hidden>{{ p.t('works.noResults') }}</p>
+      </tbody>
+      {% if orch %}
+      <tbody class="cat-sub">
+        <tr class="cat-year"><th scope="rowgroup" colspan="5">{{ p.t('works.orchestrations') }}</th></tr>
+        {% for w in orch %}
+        <tr class="cat-row-w">
+          <td class="c-year num">{{ w.year or '' }}</td>
+          <td class="c-title"><a href="{{ p.work_url(w) }}">{{ p.work_title(w) }}</a>{{ flags(p, w) }}
+            {% if w.arrangement %}<span class="c-arr">{{ w.arrangement.composer }}</span>{% endif %}</td>
+          <td class="c-for">{{ p.instrumentation(w) }}</td>
+          <td class="c-dur">{{ p.dur(w) or '' }}</td>
+          <td class="c-av">{% if w._has_recording %}{{ glyph('recording', p.t('legend.recording')) }}{% endif %}{% if w._has_score %}{{ glyph('score', p.t('legend.score')) }}{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      {% endif %}
+    </table>
+    {% if orch %}<p class="cat-note-line quiet">{{ p.t('works.orchestrationsNote') }}</p>{% endif %}
+  </div>
+</section>
 
-  {% set cats = S.site.categories|selectattr('note', 'defined')|list %}
-  {% for cat in cats %}
-  <aside class="cat-note" data-cat-note="{{ cat.id }}">
-    <h2 class="small-head">{{ p.L(cat.label) }}</h2>
-    <p>{{ p.L(cat.note) }}</p>
-    {% for e in S.site.elsewhere if e.category == cat.id %}<p><a href="{{ e.href }}" rel="noopener">{{ p.L(e.label) }}</a> <span class="quiet">({{ e.site }})</span></p>{% endfor %}
-  </aside>
-  {% endfor %}
-</div>
-<script type="application/json" id="instrument-aliases">{{ p.json(S.alias) }}</script>
+{# ---- Popular music #}
+<section class="block block-tint" id="popular" aria-labelledby="h-popular">
+  <div class="wrap">
+    <header class="block-head">
+      <h2 id="h-popular" class="block-title">{{ p.L(G.popular.label) }}</h2>
+    </header>
+    <ol class="wcards">
+      {% for w in popular %}{{ work_card(p, w) }}{% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# ---- Guitar arrangements #}
+<section class="block" id="guitar" aria-labelledby="h-guitar">
+  <div class="wrap">
+    <header class="block-head">
+      <h2 id="h-guitar" class="block-title">{{ p.L(G.guitar.label) }}</h2>
+      {% for e in S.site.elsewhere if e.category == 'guitar' %}<p class="block-aside"><a href="{{ e.href }}" rel="noopener">{{ p.L(e.label) }}</a></p>{% endfor %}
+    </header>
+    {% if G.guitar.note %}<p class="block-note">{{ p.L(G.guitar.note) }}</p>{% endif %}
+    <ol class="grows">
+      {% for g in S.guitar %}{{ guitar_row(p, g) }}{% endfor %}
+    </ol>
+  </div>
+</section>
 {% endblock %}

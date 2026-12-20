@@ -22,10 +22,11 @@
     "orchestra"
   ],
   "level": "B",
-  "visibility": "public",
-  "featured": 5,
+  "visibility": "private",
   "source": "Brief §33: orchestra, 2026, approximately 6′10″.",
   "moduleIdea": "Exchange elements between two structures step by step (brief §12.4). Not started.",
   "review": "approved",
-  "updated": "2026-12-20"
+  "updated": "2026-12-20",
+  "hiddenBecause": "Not among the works folders the owner supplied on 20 Dec 2026 ('refer to the files in those folders'). Set visibility to public to show it again.",
+  "genre": "classical"
 }

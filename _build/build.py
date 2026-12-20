@@ -181,8 +181,6 @@ class Builder:
                 pg.jsonld = [self.ld_event(c, pg), self.ld_crumbs(pg, [(self.strings.t("concerts.title", lang), "/concerts/"), (pg.page_title, None)])]
                 self.render("pages/concert.html", pg, c=c, ev=self.ev(c, lang))
             self.render("pages/about.html", P("/about/", kind="about", title=self.strings.t("about.title", lang), section="about", jsonld=[self.ld_person()]))
-            self.render("pages/works-list.html", P("/about/works-list/", kind="print", title=self.strings.t("about.worksList", lang), section="about", body_class="is-print"))
-            self.render("pages/performance-list.html", P("/about/performances/", kind="print", title=self.strings.t("about.performanceList", lang), section="about", body_class="is-print"))
             self.render("pages/contact.html", P("/contact/", kind="contact", title=self.strings.t("contact.title", lang), section="contact"))
             self.render("pages/live.html", P("/live/", kind="live", title=self.strings.t("live.title", lang), body_class="is-live"))
             for t in S.texts:
@@ -362,11 +360,11 @@ class Builder:
             self.generated_extra.add(f"assets/og/{Path(name).stem}.key")
 
         make("default.jpg", title="Yufei Huang", kicker="黄昱斐", lines=["Composition student in Tokyo", "Works, recordings, scores and concert dates"],
-             side=REPO / "media/fragments/visceral-mechanics-system-2.png", side_kind="fragment")
+             side=REPO / S.site["home"]["visual"]["file"], side_kind="flyer")
         for w in S.works:
             bits = [p.for_text(w), " · ".join(x for x in [str(w["year"]) if w.get("year") else None, p.dur(w)] if x)]
-            side = REPO / w["fragment"]["file"] if w.get("fragment") else None
-            make(f"work-{w['slug']}.jpg", title=p.work_title_plain(w), lines=bits, side=side, side_kind="fragment" if side else None)
+            side = REPO / w["fragment"]["file"] if w.get("fragment") else (REPO / w["cover"]["file"] if w.get("cover") else None)
+            make(f"work-{w['slug']}.jpg", title=p.work_title_plain(w), lines=bits, side=side, side_kind=("fragment" if w.get("fragment") else "flyer") if side else None)
             qr(self.base_url + f"/works/{w['slug']}/", self.out / "assets" / "qr" / f"work-{w['slug']}")
             self.generated_extra |= {f"assets/qr/work-{w['slug']}.svg", f"assets/qr/work-{w['slug']}.png"}
         for c in S.concerts:
