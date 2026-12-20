@@ -5,8 +5,8 @@
 {% set G = {} %}{% for g in S.site.genres %}{% set _ = G.update({g.id: g}) %}{% endfor %}
 
 {# Block 1 — name, the one line, and a portrait #}
-<section class="hero-block{{ ' is-wide' if home.visual.layout == 'wide' else '' }}" aria-labelledby="name">
-  <div class="hero-text">
+{%- set wide = home.visual.kind == 'photo' and home.visual.layout == 'wide' %}
+{%- set name_block %}
     <div class="hero-name">
       <h1 id="name" class="display" lang="en"><span>Yufei</span> <span>Huang</span></h1>
       {% if p.lang == 'ja' %}
@@ -15,12 +15,16 @@
       <p class="name-vertical" lang="zh-Hans">黄昱斐</p>
       {% endif %}
     </div>
+{%- endset %}
+<section class="hero-block{{ ' is-wide' if wide else '' }}" aria-labelledby="name">
+  <div class="hero-text">
+    {% if not wide %}{{ name_block }}{% endif %}
     <p class="intro">{{ p.L(home.intro) }}</p>
   </div>
   {% if home.visual.kind == 'photo' %}
   <figure class="hero-photo"{% if home.visual.focus %} style="--focus: {{ home.visual.focus }}"{% endif %}>
-    {%- set wide = home.visual.layout == 'wide' %}
     {{ p.picture(home.visual.file, p.text(home.visual.alt), sizes=('100vw' if wide else '(min-width: 900px) 50vw, 100vw'), widths=((800, 1400, 2000, 2800) if wide else (600, 900, 1200, 1800)), lazy=False, fetch_high=True, ratio=False) }}
+    {% if wide %}<div class="hero-mark">{{ name_block }}</div>{% endif %}
   </figure>
   {% endif %}
 </section>
