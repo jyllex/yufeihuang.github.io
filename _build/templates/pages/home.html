@@ -73,8 +73,8 @@
         <h3 id="hg-guitar" class="genre-head"><a href="{{ p.href('/works/', frag='guitar') }}">{{ p.L(G.guitar.label) }}</a></h3>
         <ol class="glist">
           {% for g in S.guitar[:6] %}
-          {%- set pdf = g.score.href if (g.score and S.guitar_scores_linked) else None %}
-          <li>{% if pdf %}<a href="{{ p.asset(pdf) }}">{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}</a>{% elif g.href %}<a href="{{ g.href }}" rel="noopener">{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}</a>{% else %}{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}{% endif %} <span class="glist-for">{{ p.L(g.by) }}</span></li>
+          {%- set pdf = g.score.href if (g.score and not g.href and S.guitar_scores_linked) else None %}
+          <li>{% if g.href %}<a href="{{ g.href }}" rel="noopener">{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}</a>{% elif pdf %}<a href="{{ p.asset(pdf) }}">{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}</a>{% else %}{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}{% endif %} <span class="glist-for">{{ p.L(g.by) }}</span></li>
           {% endfor %}
         </ol>
         <p class="glist-more"><a href="{{ p.href('/works/', frag='guitar') }}">{{ p.t('guitar.count', n=S.guitar|length) }}</a></p>

@@ -1,6 +1,6 @@
 {
-  "_about": "All guitar arrangements in the owner's ‘00 完成’ (finished) folder, except ones credited to someone else. Each was re-engraved in Guitar Pro 8 with one stylesheet (notation + TAB) and exported to PDF by Guitar Pro; the PDFs live in media/scores/guitar/ (kept out of git until the owner approves publishing them). ‘players’ counts the parts shown in the file's own full-score view. Grouped by ‘group’: genshin, jay, pop.",
-  "scoresPublic": false,
+  "_about": "All guitar arrangements in the owner's ‘00 完成’ (finished) folder, except ones credited to someone else. Each was re-engraved in Guitar Pro 8 with one stylesheet (notation + TAB) and exported to PDF by Guitar Pro; every one is credited to Yufei Huang. Public listing rule (owner, Dec 2026): an arrangement sold on MyMusicSheet shows only its MyMusicSheet link (‘href’); every other one links its free PDF. The PDFs of the MyMusicSheet ones stay out of git (see .gitignore). ‘players’ counts the parts shown in the file's own full-score view. Grouped by ‘group’: genshin, jay, pop.",
+  "scoresPublic": true,
   "arrangements": [
     {
       "id": "g-lustrous-stars",
@@ -16,10 +16,6 @@
         "zh": "原神（HOYO-MiX）"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/lustrous-stars.pdf",
-        "pages": 2
-      },
       "href": "https://www.mymusicsheet.com/yufeiyyy/139385",
       "file": "genshin impact_fontaine_寒星遥遥 Lustrous Stars.gp"
     },
@@ -37,10 +33,6 @@
         "zh": "原神（HOYO-MiX）"
       },
       "players": 2,
-      "score": {
-        "href": "media/scores/guitar/across-the-meadows.pdf",
-        "pages": 3
-      },
       "href": "https://www.mymusicsheet.com/yufeiyyy/139390",
       "file": "genshin impact_fontaine_漫徊繁荫之原 Across the Meadows.gp"
     },
@@ -78,11 +70,8 @@
         "zh": "原神（HOYO-MiX）"
       },
       "players": 2,
-      "score": {
-        "href": "media/scores/guitar/le-souvenir-avec-le-crepuscule.pdf",
-        "pages": 4
-      },
-      "file": "genshin impact_fontaine_时暮的思眷 Le Souvenir avec le crepuscule.gp"
+      "file": "genshin impact_fontaine_时暮的思眷 Le Souvenir avec le crepuscule.gp",
+      "href": "https://www.mymusicsheet.com/yufeiyyy/140522"
     },
     {
       "id": "g-langage-des-fleurs",
@@ -118,11 +107,8 @@
         "zh": "原神（HOYO-MiX）"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/quand-la-lumiere-resplendira.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_fontaine_晨光初映时 Quand la lumiere resplendira.gp"
+      "file": "genshin impact_fontaine_晨光初映时 Quand la lumiere resplendira.gp",
+      "href": "https://www.mymusicsheet.com/yufeiyyy/139389"
     },
     {
       "id": "g-tagelied-naechtlicher-gedanken",
@@ -158,10 +144,6 @@
         "zh": "原神（HOYO-MiX）"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/lullaby-of-the-new-moon.pdf",
-        "pages": 3
-      },
       "href": "https://www.mymusicsheet.com/yufeiyyy/358553",
       "file": "genshin impact_nodkrai_新月的摇篮曲.gp"
     },
@@ -178,19 +160,16 @@
         "zh": "原神（HOYO-MiX）"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/you-bu-xin-yu.pdf",
-        "pages": 3
-      },
-      "file": "genshin impact_nodkrai_游步欣愉.gp"
+      "file": "genshin impact_nodkrai_游步欣愉.gp",
+      "href": "https://www.mymusicsheet.com/yufeiyyy/319201"
     },
     {
-      "id": "g-ruus-song",
+      "id": "g-a-memorable-fancy",
       "group": "genshin",
       "title": {
-        "original": "阿馏之歌",
+        "original": "温情的遥忆",
         "originalLang": "zh",
-        "en": "Ruu's Song"
+        "en": "A Memorable Fancy"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -198,10 +177,6 @@
         "zh": "原神（HOYO-MiX）"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/ruus-song.pdf",
-        "pages": 2
-      },
       "href": "https://www.mymusicsheet.com/yufeiyyy/65898",
       "file": "genshin impact_inazuma_阿馏之歌.gp"
     },
@@ -418,11 +393,8 @@
         "zh": "原神（HOYO-MiX）"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/po-xiao-qian-de-liu-guang.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_mondstadt_破晓前的流光.gp"
+      "file": "genshin impact_mondstadt_破晓前的流光.gp",
+      "href": "https://www.mymusicsheet.com/yufeiyyy/68160"
     },
     {
       "id": "g-another-day-in-mondstadt",
@@ -498,10 +470,6 @@
         "zh": "周杰伦"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/a-dandelions-promise.pdf",
-        "pages": 4
-      },
       "href": "https://www.mymusicsheet.com/yufeiyyy/65434",
       "file": "jay chou_蒲公英的约定.gp"
     },
@@ -519,10 +487,6 @@
         "zh": "周杰伦"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/i-truly-believe.pdf",
-        "pages": 4
-      },
       "href": "https://www.mymusicsheet.com/yufeiyyy/65451",
       "file": "jay chou_我是如此相信.gp"
     },
@@ -687,10 +651,6 @@
         "en": "EGOIST"
       },
       "players": 2,
-      "score": {
-        "href": "media/scores/guitar/omoi-wo-megurasu.pdf",
-        "pages": 5
-      },
       "href": "https://www.mymusicsheet.com/yufeiyyy/319246",
       "file": "egoist_想いを巡らす100の事象.gp"
     },
@@ -927,11 +887,8 @@
         "zh": "绚香（《破晓传奇》）"
       },
       "players": 1,
-      "score": {
-        "href": "media/scores/guitar/hello-again.pdf",
-        "pages": 4
-      },
-      "file": "tales of arise_Hello, Again ～昔からある場所～.gp"
+      "file": "tales of arise_Hello, Again ～昔からある場所～.gp",
+      "href": "https://www.mymusicsheet.com/yufeiyyy/198075"
     },
     {
       "id": "g-itsuka",

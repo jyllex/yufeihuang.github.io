@@ -52,8 +52,10 @@ A carefully typeset printed music publication that happens to contain interactiv
   Works are grouped Classical music / Popular music / Guitar arrangements (`genre` on each
   work; guitar arrangements in `content/guitar.json`, grouped genshin / jay / pop).
   Guitar arrangement PDFs come from Guitar Pro 8 itself (stylesheet `yh_guitar_arrangement`,
-  File > Export > PDF); never re-engrave them with another tool. They live in
-  `media/scores/guitar/` outside git until `guitar.json` has `"scoresPublic": true`.
+  File > Export > PDF); never re-engrave them with another tool. Owner's rule: an
+  arrangement sold on MyMusicSheet (`href` in `guitar.json`) shows only that link and its PDF
+  is never put in the repository; every other arrangement links its free PDF in
+  `media/scores/guitar/<slug>.pdf`. Every arrangement is credited to Yufei Huang.
 - Avoid: rounded card grids, pill buttons, shadows, glassmorphism, gradients, emoji,
   decorative icons, gears, vinyl, cassette players, 3D rooms, fake paper damage, stock
   photos, AI illustrations, generic audio visualisers, particles, scroll hijacking,

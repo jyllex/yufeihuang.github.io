@@ -7,8 +7,8 @@
  *  - the catalogue filters, concert views, score viewer and composition modules, each
  *    loaded only on the pages that use them.
  */
-import { player, initPlayerUI, trackFromElement } from "./player.js?v=20120f5dbb";
-import { initRouter } from "./router.js?v=20120f5dbb";
+import { player, initPlayerUI, trackFromElement } from "./player.js?v=051cb060f5";
+import { initRouter } from "./router.js?v=051cb060f5";
 
 const BASE = new URL("../../", import.meta.url);      // the site root, wherever it is served
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -246,10 +246,10 @@ function addNativeShare(root) {
 }
 
 const lazy = {
-  catalogue: () => import("./catalogue.js?v=20120f5dbb"),
-  concerts: () => import("./concerts.js?v=20120f5dbb"),
-  "score-viewer": () => import("./score-viewer.js?v=20120f5dbb"),
-  module: () => import("./modules.js?v=20120f5dbb"),
+  catalogue: () => import("./catalogue.js?v=051cb060f5"),
+  concerts: () => import("./concerts.js?v=051cb060f5"),
+  "score-viewer": () => import("./score-viewer.js?v=051cb060f5"),
+  module: () => import("./modules.js?v=051cb060f5"),
 };
 async function mountComponents(root) {
   initModes(root);

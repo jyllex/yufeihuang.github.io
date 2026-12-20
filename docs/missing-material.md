@@ -6,31 +6,23 @@ the public pages (and shown as marked placeholders in previews).
 
 ## 1. Questions to answer (no files needed)
 
-Updated 20 Dec 2026, second round.
+Updated 20 Dec 2026, third round.
 
-1. **Guitar arrangement PDFs on the public site** — all 50 are engraved and listed, but the
-   free PDFs are only linked in the private preview. Most are arrangements of copyrighted
-   songs and game music, and seven are sold on MyMusicSheet. Publish the PDFs (all, some, or
-   none and keep MyMusicSheet links only)? Set `"scoresPublic": true` in `guitar.json` to
-   publish, and remove `media/scores/guitar/` from `.gitignore`.
-2. **Arranger credits** — White Windmill (白色风车) and HANABI name "Amia" as the tab author,
-   I Truly Believe names "小黑白Amia"; Itsuka has "Kevin" in its copyright line and カタオモイ
-   "月見里音楽社". Kept as they were. Who should be credited?
-3. **Titles inside two files differ from the file names** — 阿馏之歌 (file title was
-   温情的遥忆 / A Memorable Fancy) and 游步欣愉 (file title was 倫波島 / Lempo Isle). The site
-   and the new scores use the file names. Correct?
-4. **Guitar Pro "Force stylesheet"** — your Guitar Pro is set to force the "default"
-   stylesheet on every file it opens, so the reworked files show your old style when opened.
-   Change that setting to `yh_guitar_arrangement` (or turn it off) to see the new layout.
-5. **全日本作曲家コンクール (TIAA)** — three entries got "入選・入賞された皆様へ" emails
-   (C0030, C0031, C0104 = The Fourfold Prison); which pieces and which level is only on the
-   TIAA page. Which were selected?
-6. **Upcoming premieres** — STUMME SCHWESTER (ECα, spring 2027) and The Pipes of Heaven and
+1. **TIAA level** — The Fourfold Prison and Visceral Mechanics are listed as "selected"
+   (入選). If either won a prize (入賞, with a place), say which and the wording changes.
+2. **Guitar files credited to others** — five files in `00 完成` name another arranger and
+   are left off: 诗人的工作 and 退后 (玩吉他的Kevin; you sell "Bard's Adventure" and "A Step
+   Back" on MyMusicSheet), 兰亭序 (theia), 風を食む (弦花), Release My Soul (Kevin). Add any
+   that are yours?
+3. **Guitar Pro "Force stylesheet"** — your Guitar Pro forces the "default" stylesheet on
+   every file it opens, so the reworked files show your old style when opened. Change it to
+   `yh_guitar_arrangement` (or turn it off) to see the new layout.
+4. **Upcoming premieres** — STUMME SCHWESTER (ECα, spring 2027) and The Pipes of Heaven and
    Earth (Kei Kondo, March 2027): concert details once announced.
-7. **Not converted** — 永远的花火 (Lingering Blossom) and 海螺里的回音 exist only as MuseScore
+5. **Not converted** — 永远的花火 (Lingering Blossom) and 海螺里的回音 exist only as MuseScore
    files, and 15 loose .gp files sit outside `00 完成`. Add any of them?
-8. **Approve drafts** — "awards and selections" wording and the news entries.
-9. **Photographer credits** for the two portraits (home: at the piano; About: concrete wall).
+6. **Approve drafts** — "awards and selections" wording and the news entries.
+7. **Photographer credits** for the two portraits (home: at the piano; About: concrete wall).
 
 ## 2. For each composition (the six in the brief first)
 

@@ -2,6 +2,21 @@
 
 The live site on `main` is unchanged until the owner approves merging.
 
+## Changes of 20 December 2026, third round
+
+- Guitar list: an arrangement sold on MyMusicSheet links only there (12, five more found on
+  the MyMusicSheet profile: 时暮的思眷, 晨光初映时, 破晓前的流光, 游步欣愉 = "Night at
+  Nod-Krai", Hello, Again); the other 38 link their free PDF, now published. The PDFs of the
+  12 sold ones are not in the repository.
+- Credits: every arrangement says "Arranged by Yufei Huang"; the other names in five files
+  (Amia, 小黑白, Kevin, 月見里音楽社) were removed from the .gp files and the PDFs re-exported
+  from Guitar Pro.
+- The file named 阿馏之歌 is listed and engraved under its own title, 温情的遥忆 (A Memorable
+  Fancy); 游步欣愉 keeps its name.
+- The Fourfold Prison and Visceral Mechanics: "Selected, 41st All Japan Composers
+  Competition (Tokyo International Association of Artists), 2026" on their pages, and in
+  the draft awards list.
+
 ## Changes of 20 December 2026, second round
 
 - No YH numbers anywhere: catalogue numbers removed from every work, the score PDFs on the
