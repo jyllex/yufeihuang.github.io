@@ -2,6 +2,35 @@
 
 The live site on `main` is unchanged until the owner approves merging.
 
+## Changes of 20 December 2026, second round
+
+- No YH numbers anywhere: catalogue numbers removed from every work, the score PDFs on the
+  site have the "YH" lines redacted (the originals on the owner's Mac are untouched), score
+  files renamed (`s/8-variations-in-c-minor.pdf`, `s/visceral-mechanics.pdf`,
+  `s/the-fourfold-prison.pdf`) and internal ids renamed (`w-fourfold-prison` etc.). The old
+  addresses `/yh1/` … `/yh6/` still redirect.
+- Selected test pieces posted with their scores (checked in the owner's email):
+  STUMME SCHWESTER (Ensemble Contemporary α Call for Works 2027) and The Pipes of Heaven and
+  Earth (Kei Kondo's horn recital, JSCM). Free scores for every composition except
+  Nocturnal Misalignment, which has no free material.
+- Visceral Mechanics: the Suntory Hall performance, with the talk before and after cut out
+  (2:24.0–11:10.3, short fades over room tone, no other processing).
+- JSCM final (2 Dec 2026) filled in from the flyer; flyer panel used as its poster.
+- Social links: YouTube (compositions) @yufeihuang_music, YouTube (guitar) @yufei_gt,
+  Instagram yufeihuang.music.
+- Arrangements: guitar only. The Bartók, Debussy and Ravel orchestrations are private and
+  their PDFs are out of the repository.
+- Guitar arrangements: all 50 finished arrangements in `00 完成` (files credited to someone
+  else left out). Each was reworked in the owner's Guitar Pro 8 with one stylesheet
+  (`yh_guitar_arrangement.gpss` in Guitar Pro's My Styles: centred title, original title /
+  English title / game or singer, "Music by" and "Arranged by Yufei Huang" on the right,
+  ensemble bracket, part names, notation + TAB for every part, bar numbers per system) and
+  exported to PDF by Guitar Pro into `music_arrangement/00 完成 PDF/`. The original .gp
+  files were backed up first to `music_arrangement/_gp originals 2026-12-20/`; the music in
+  every file was checked unchanged. The PDFs are copied to `media/scores/guitar/<slug>.pdf`
+  but kept out of git (`.gitignore`) and linked only in preview builds until
+  `guitar.json` says `"scoresPublic": true`.
+
 ## Changes of 20 December 2026 (owner's notes on the preview)
 
 - Home: new line "might be a composer, mostly procrastinating …" (JA/ZH translated), the piano
@@ -10,8 +39,8 @@ The live site on `main` is unchanged until the owner approves merging.
 - About: the old site's About text in all three languages; Education, Teachers and "For
   organisers" removed (the printable works and performance lists are no longer built).
 - Concerts: the list is now poster cards (official flyer, or a typographic stand-in).
-- Works: three groups — Classical music (YH.1–7, then the orchestrations), Popular music
-  (cover cards), Guitar arrangements (`content/guitar.json`, 12 picked from `00 完成`). Search,
+- Works: three groups — Classical music (newest first), Popular music
+  (cover cards), Guitar arrangements (`content/guitar.json`). Search,
   filters and the ensemble finder are off the page for now (`static/js/catalogue.js` kept).
 - Real material from the works folders: Lullabies for Nini (six tracks, Maryna Buksha) and
   Four Pieces I and III as playable recordings (MP3 encodes of the WAV masters, level

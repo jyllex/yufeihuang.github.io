@@ -522,7 +522,7 @@ main:has(> .block:last-child) + .colophon { margin-top: 0; }
 .grows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .grow {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) 5rem;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) 9.5rem;
   gap: .25rem var(--col-gap);
   align-items: baseline;
   padding-block: .8rem;
@@ -535,7 +535,11 @@ main:has(> .block:last-child) + .colophon { margin-top: 0; }
 .grow-by { color: var(--ink); font-size: var(--t-small); }
 .grow-for { font-style: italic; color: var(--ink-2); font-size: var(--t-small); }
 :lang(ja) .grow-for, :lang(zh) .grow-for { font-style: normal; }
-.grow-link { text-align: right; font-size: var(--t-small); }
+.grow-link { text-align: right; font-size: var(--t-small); white-space: nowrap; }
+.grow-sep { color: var(--ink-2); }
+.grow-group { --latin: var(--latin-display); font-size: var(--t-h3); font-weight: 400; line-height: 1.2; margin: 2.25rem 0 .6rem; display: flex; align-items: baseline; gap: .6rem; }
+.grow-group:first-of-type { margin-top: .5rem; }
+.grow-group-n { --latin: var(--latin-mono); font-size: var(--t-mono); color: var(--ink-2); }
 @media (max-width: 760px) {
   .grow { grid-template-columns: minmax(0, 1fr) auto; }
   .grow-by, .grow-for { grid-column: 1; }

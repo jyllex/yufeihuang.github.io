@@ -1487,9 +1487,9 @@
       "zh": "MyMusicSheet 上的乐谱"
     },
     "guitar.count": {
-      "en": "A selection of {n}",
-      "ja": "{n}曲を抜粋",
-      "zh": "精选 {n} 首"
+      "en": "All {n} arrangements",
+      "ja": "全{n}曲",
+      "zh": "全部 {n} 首"
     },
     "home.concerts": {
       "en": "Concerts",
@@ -1525,6 +1525,41 @@
       "en": "Preview build: includes drafts. Nothing here is public.",
       "ja": "プレビュー版：下書きを含みます。公開されていません。",
       "zh": "预览版：包含草稿，未公开。"
+    },
+    "guitar.for.4": {
+      "en": "four guitars",
+      "ja": "ギター四重奏",
+      "zh": "吉他四重奏"
+    },
+    "guitar.pdf": {
+      "en": "PDF",
+      "ja": "PDF",
+      "zh": "PDF"
+    },
+    "guitar.pdfOf": {
+      "en": "Score (Guitar Pro PDF)",
+      "ja": "楽譜（Guitar Pro の PDF）",
+      "zh": "乐谱（Guitar Pro PDF）"
+    },
+    "guitar.mms": {
+      "en": "MyMusicSheet",
+      "ja": "MyMusicSheet",
+      "zh": "MyMusicSheet"
+    },
+    "guitar.group.genshin": {
+      "en": "Genshin Impact",
+      "ja": "原神",
+      "zh": "原神"
+    },
+    "guitar.group.jay": {
+      "en": "Jay Chou",
+      "ja": "ジェイ・チョウ",
+      "zh": "周杰伦"
+    },
+    "guitar.group.pop": {
+      "en": "Songs",
+      "ja": "歌もの",
+      "zh": "歌曲"
     }
   }
 }

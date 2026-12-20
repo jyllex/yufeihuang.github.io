@@ -1,7 +1,6 @@
 {
   "slug": "visceral-mechanics",
-  "id": "w-yh6",
-  "catalogue": "YH.6",
+  "id": "w-visceral-mechanics",
   "legacy": [
     "/yh6/"
   ],
@@ -44,9 +43,9 @@
   },
   "scores": [
     {
-      "id": "s-yh6",
+      "id": "s-visceral-mechanics",
       "kind": "full",
-      "file": "s/00_yh6_publish.pdf",
+      "file": "s/visceral-mechanics.pdf",
       "pages": 21,
       "download": true,
       "visibility": "public"
@@ -55,9 +54,35 @@
   "texts": [
     "visceral-mechanics-premiere-thoughts"
   ],
-  "source": "Programme note and ca. 8′45″ from the published score (s/00_yh6_publish.pdf). The old site said 8 min.",
+  "source": "Programme note and ca. 8′45″ from the published score (s/visceral-mechanics.pdf). The old site said 8 min.",
   "moduleIdea": "Three interconnected geometric structures; moving one causes a related change in another (brief §12.5). Not started.",
   "review": "approved",
   "updated": "2026-12-20",
-  "genre": "classical"
+  "genre": "classical",
+  "sortDate": "2026-05-25",
+  "recordings": [
+    {
+      "id": "r-visceral-mechanics-suntory",
+      "performers": [
+        "p-maiko-matsuoka",
+        "p-sachiko-suda",
+        "p-aki-kitajima"
+      ],
+      "audio": "media/audio/visceral-mechanics/visceral-mechanics-2026-08-25.mp3",
+      "durationSeconds": 526,
+      "label": {
+        "en": "First performance, 25 August 2026",
+        "ja": "初演 2026年8月25日",
+        "zh": "首演 2026年8月25日"
+      },
+      "credit": {
+        "en": "Maiko Matsuoka, violin · Sachiko Suda, viola · Aki Kitajima, cello — Blue Rose, Suntory Hall",
+        "ja": "松岡麻衣子（ヴァイオリン）須田祥子（ヴィオラ）北嶋愛季（チェロ）— サントリーホール ブルーローズ",
+        "zh": "松冈麻衣子（小提琴）须田祥子（中提琴）北嶋爱季（大提琴）— 三得利音乐厅 蓝玫瑰厅"
+      },
+      "concert": "c-2026-08-25-suntory",
+      "visibility": "public",
+      "master": "260525_visceral mechanics_yh.6/performance_recordings.m4a, 2:24.0–11:10.3 (the introduction, applause and the talk after the performance removed; 0.3 s / 0.4 s fades over room tone at the cuts; no other processing). MP3 VBR ~180 kbps."
+    }
+  ]
 }

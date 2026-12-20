@@ -1,0 +1,56 @@
+{
+  "slug": "the-pipes-of-heaven-and-earth",
+  "id": "w-pipes-of-heaven-and-earth",
+  "title": {
+    "original": "The Pipes of Heaven and Earth"
+  },
+  "form": {
+    "en": "for F/B♭ double horn",
+    "ja": "F/B♭ ダブルホルンのための",
+    "zh": "为 F/B♭ 双管圆号而作"
+  },
+  "year": 2026,
+  "sortDate": "2026-11-26",
+  "duration": {
+    "seconds": 330,
+    "approx": true
+  },
+  "players": [
+    {
+      "instrument": "horn",
+      "note": {
+        "en": "double horn in F/B♭",
+        "ja": "F/B♭ ダブルホルン",
+        "zh": "F/B♭ 双管圆号"
+      }
+    }
+  ],
+  "categories": [
+    "solo"
+  ],
+  "genre": "classical",
+  "level": "B",
+  "visibility": "public",
+  "notes": {
+    "en": "Zhuang Zhou was a Chinese philosopher of the fourth century BCE whose ideas helped shape Daoism. The title of this piece comes from one of his works, *Qiwulun* (齊物論). Wind passes through the hollows of trees, and each hollow gives it a different voice. *The Pipes of Heaven and Earth* takes up that image inside a single horn.\n\nThe hornist holds the shape of a note with the lips while the left thumb moves the valve between the F and B♭ sides and the right hand covers and uncovers the bell. The composer slows the thumb’s crossing until it becomes audible. The two hands can move in separate rhythms, so a ringing tone can darken even as its pitch begins to bend. The sound can turn hollow, split, or break into pulses.\n\nPairs of pitches from the two sides’ harmonic series begin about a quarter-tone apart and draw closer as the piece unfolds. The last pitch is shared by both sides. The thumb stays partway through the crossing.",
+    "ja": "荘周は紀元前4世紀の中国の哲学者で、道家思想の形成に影響を与えた。本作の題名は『荘子』の「斉物論」（齊物論）に由来する。風が木々のうろを吹き抜けると、一つひとつのうろが異なる声で鳴る。本作は、その情景を一本のホルンの中に移した作品である。\n\n奏者は唇で音のかたちを保ちながら、左手の親指でF管とB♭管を切り替えるバルブを動かし、右手でベルを覆ったり開いたりする。ふだんは一瞬で過ぎる切り替えを引き延ばすことで、その途中の響きが耳に届く。左右の手がそれぞれのリズムで動くと、音の高さが揺らぎはじめるのと同時に、澄んだ響きに陰りが差すこともある。音はうつろに響いたり、二つに割れたり、細かな脈動へとほどけたりする。\n\n二つの倍音列から選ばれた音の間隔は、はじめはおよそ四分音で、曲が進むにつれて少しずつ狭まっていく。最後に響くのは、両方の管に共通する一音。その音が続くあいだ、親指は切り替えの途中にとどまる。"
+  },
+  "scores": [
+    {
+      "id": "s-pipes",
+      "kind": "full",
+      "file": "s/the-pipes-of-heaven-and-earth.pdf",
+      "pages": 11,
+      "download": true,
+      "visibility": "public"
+    }
+  ],
+  "selection": {
+    "en": "Selected for Kei Kondo’s horn recital (Japan Society for Contemporary Music, 現音 in 関西).",
+    "ja": "日本現代音楽協会「現音in関西」近藤圭ホルンリサイタル 上演作品に選出。",
+    "zh": "入选日本现代音乐协会「现音 in 关西」近藤圭圆号独奏会上演作品。"
+  },
+  "source": "Selected by the JSCM (email of 18 Dec 2026). Facts, programme note (EN/JA) and score: the PDF submitted on 27 Nov 2026 ('The Pipes of Heaven and Earth - 2026-11-26.pdf'). Recital date not on the site until it is announced.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

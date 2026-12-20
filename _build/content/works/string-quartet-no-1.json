@@ -1,7 +1,6 @@
 {
   "slug": "string-quartet-no-1",
-  "id": "w-yh3",
-  "catalogue": "YH.3",
+  "id": "w-string-quartet-no-1",
   "legacy": [
     "/yh3/"
   ],
@@ -47,5 +46,16 @@
   "source": "Old site /yh3/.",
   "review": "approved",
   "updated": "2026-12-20",
-  "genre": "classical"
+  "genre": "classical",
+  "sortDate": "2025-03-24",
+  "scores": [
+    {
+      "id": "s-string-quartet-no-1",
+      "kind": "full",
+      "file": "s/string-quartet-no-1.pdf",
+      "pages": 21,
+      "download": true,
+      "visibility": "public"
+    }
+  ]
 }

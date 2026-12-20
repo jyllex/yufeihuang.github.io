@@ -85,9 +85,12 @@
       {% for e in S.site.elsewhere if e.category == 'guitar' %}<p class="block-aside"><a href="{{ e.href }}" rel="noopener">{{ p.L(e.label) }}</a></p>{% endfor %}
     </header>
     {% if G.guitar.note %}<p class="block-note">{{ p.L(G.guitar.note) }}</p>{% endif %}
+    {% for key, items in S.guitar_groups %}
+    <h3 class="grow-group" id="guitar-{{ key }}">{{ p.t('guitar.group.' ~ key) }} <span class="grow-group-n">{{ items|length }}</span></h3>
     <ol class="grows">
-      {% for g in S.guitar %}{{ guitar_row(p, g) }}{% endfor %}
+      {% for g in items %}{{ guitar_row(p, g) }}{% endfor %}
     </ol>
+    {% endfor %}
   </div>
 </section>
 {% endblock %}

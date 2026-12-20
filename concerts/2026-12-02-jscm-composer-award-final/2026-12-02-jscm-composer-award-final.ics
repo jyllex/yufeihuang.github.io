@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//yufeihuang.art//Concerts//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+BEGIN:STANDARD
+DTSTART:20250101T000000
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:c-2026-12-02-jscm@yufeihuang.art
+DTSTAMP:20261220T073815Z
+LAST-MODIFIED:20261220T073815Z
+SEQUENCE:1
+DTSTART;TZID=Asia/Tokyo:20261202T184500
+SUMMARY:第43回現音作曲新人賞本選会
+LOCATION:Tokyo Opera City Recital Hall\, Tokyo
+DESCRIPTION:Yufei Huang: Nocturnal Misalignment // 03:47 AM (for bassoon\, 
+ cello and double bass) — World première\n中川日出鷹\, 松本卓以
+ \, 山本昌史
+URL:https://www.yufeihuang.art/concerts/2026-12-02-jscm-composer-award-fina
+ l/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

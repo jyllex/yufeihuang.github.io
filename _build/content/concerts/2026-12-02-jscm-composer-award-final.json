@@ -2,12 +2,12 @@
   "slug": "2026-12-02-jscm-composer-award-final",
   "id": "c-2026-12-02-jscm",
   "title": {
-    "original": "第43回 現音作曲新人賞 本選会",
+    "original": "第43回現音作曲新人賞本選会",
     "originalLang": "ja"
   },
   "start": {
     "date": "2026-12-02",
-    "time": null
+    "time": "18:45"
   },
   "timeZone": "Asia/Tokyo",
   "venue": "v-tokyo-opera-city-recital-hall",
@@ -16,12 +16,70 @@
   ],
   "performances": [
     {
-      "work": "w-yh7"
+      "work": "w-nocturnal-misalignment",
+      "premiere": "world",
+      "performers": [
+        "p-hidetaka-nakagawa",
+        "p-takui-matsumoto",
+        "p-masashi-yamamoto"
+      ]
     }
   ],
   "status": "confirmed",
   "visibility": "public",
-  "review": "draft",
-  "source": "From earlier chats: finalist, final concert 2 Dec 2026 at Tokyo Opera City Recital Hall. Official title, times and performers NOT verified — kept as a draft until confirmed.",
-  "updated": "2026-12-20"
+  "review": "approved",
+  "source": "Official JSCM flyer supplied by the owner on 20 Dec 2026 (the 12/2 panel is media/img/event-jscm-2026.jpg).",
+  "updated": "2026-12-20",
+  "series": {
+    "original": "第43回現音作曲新人賞本選会／現音会員小個展〜金ヨハン",
+    "originalLang": "ja"
+  },
+  "doors": "18:30",
+  "organizer": {
+    "name": {
+      "original": "日本現代音楽協会",
+      "originalLang": "ja",
+      "en": "Japan Society for Contemporary Music"
+    },
+    "url": "https://www.jscm.net/"
+  },
+  "tickets": [
+    {
+      "label": {
+        "en": "General",
+        "ja": "一般",
+        "zh": "普通"
+      },
+      "price": 3000,
+      "currency": "JPY"
+    },
+    {
+      "label": {
+        "en": "Students",
+        "ja": "学生",
+        "zh": "学生"
+      },
+      "price": 1500,
+      "currency": "JPY"
+    },
+    {
+      "label": {
+        "en": "Online (recording from the next day; no live stream)",
+        "ja": "配信（翌日から録画配信・生配信無し）",
+        "zh": "线上（次日起录像播放，无直播）"
+      },
+      "price": 1500,
+      "currency": "JPY"
+    }
+  ],
+  "programme": {
+    "ja": "第1部：現音作曲新人賞本選会（全曲2026年作曲・初演）— 黄昱斐『Nocturnal Misalignment // 03:47』[bsn, vc, db]／高岡日和『ことの綾』[fl, cl, vc]／趙祥旭『相』[db, bsn, sax]／近持亮平『Pulse from the ...』[va, vc, db]\n演奏：木ノ脇道元（フルート）岩瀬龍太（クラリネット）中川日出鷹（ファゴット）大石将紀（サクソフォン）甲斐史子（ヴィオラ）松本卓以（チェロ）山本昌史（コントラバス）\n審査員：北爪道夫（長）、徳永崇、福士則夫\n第2部：日本現代音楽協会会員による小個展〜金ヨハン",
+    "en": "Part 1: final of the 43rd JSCM Composer Award (all four works composed in 2026, first performances) — Yufei Huang, *Nocturnal Misalignment // 03:47* (bassoon, cello, double bass); 高岡日和, *ことの綾*; 趙祥旭, *相*; 近持亮平, *Pulse from the ...*.\nJury: 北爪道夫 (chair), 徳永崇, 福士則夫.\nPart 2: a portrait concert of JSCM member 金ヨハン."
+  },
+  "flyer": {
+    "file": "media/img/event-jscm-2026.jpg",
+    "description": {
+      "ja": "第43回現音作曲新人賞本選会／現音会員小個展〜金ヨハン。東京オペラシティ リサイタルホール。12月2日（水）18:30開場 18:45開演。一般¥3,000、学生¥1,500、配信¥1,500（翌日から録画配信・生配信無し）。聴衆賞あり（会場で投票）。"
+    }
+  }
 }

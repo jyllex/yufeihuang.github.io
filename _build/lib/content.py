@@ -50,6 +50,7 @@ class LocalJSONSource:
             "texts": [self._read(p) | {"_file": p.name} for p in sorted((r / "texts").glob("*.json"))],
             "recordings": [], "sync": {},
             "guitar": self._read(r / "guitar.json")["arrangements"] if (r / "guitar.json").exists() else [],
+            "guitar_scores_public": self._read(r / "guitar.json").get("scoresPublic", False) if (r / "guitar.json").exists() else False,
         }
         for t in data["texts"]:
             t["_body"] = (r / "texts" / t["body"]).read_text(encoding="utf-8")
@@ -93,6 +94,12 @@ class Store:
         self.text_by_slug = {t["slug"]: t for t in self.texts}
         self.news = [n for n in raw["news"] if self._ok_review(n)]
         self.guitar = [g for g in raw["guitar"] if self._ok_review(g)]
+        # Guitar Pro PDFs of the arrangements: linked in preview builds for review, and on the
+        # public site only once guitar.json says "scoresPublic": true (the files stay out of git until then).
+        self.guitar_scores_public = bool(raw["guitar_scores_public"])
+        self.guitar_scores_linked = self.guitar_scores_public or self.preview
+        self.guitar_groups = [(k, [g for g in self.guitar if g.get("group", "pop") == k]) for k in ("genshin", "jay", "pop")]
+        self.guitar_groups = [(k, gs) for k, gs in self.guitar_groups if gs]
         self._attach_demo_recordings(raw["recordings"])
         self._derive()
 
@@ -310,10 +317,8 @@ class Store:
     def works_in_genre(self, genre):
         """Listed works of one genre (site.json 'genres'; arrangements for orchestra are 'orchestration'), newest first."""
         ws = [w for w in self.listed_works() if w.get("genre") == genre]
-        def num(w):
-            m = re.search(r"(\d+)", w.get("catalogue") or "")
-            return -int(m.group(1)) if m else 0
-        return sorted(ws, key=lambda w: (-(w.get("year") or 0), num(w), w["title"]["original"].lower()))
+        # newest first: by year, then by the date in the owner's folder name (sortDate), then title
+        return sorted(ws, key=lambda w: (w.get("year") or 0, w.get("sortDate") or "", w["title"]["original"].lower()), reverse=True)
 
     def featured_works(self):
         ws = [w for w in self.listed_works() if w.get("featured")]

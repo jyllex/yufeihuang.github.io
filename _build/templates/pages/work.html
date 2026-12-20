@@ -67,12 +67,13 @@
 
 <article class="work{{ ' work-a' if is_a else '' }}{{ ' work-c' if w.level == 'C' else '' }}" data-work-id="{{ w.id }}">
   <header class="wrap work-head">
-    <p class="running-head"><a href="{{ p.href('/works/') }}">{{ p.t('nav.works') }}</a>{% if w.catalogue %}<span class="rh-cat">{{ w.catalogue }}</span>{% endif %}</p>
+    <p class="running-head"><a href="{{ p.href('/works/') }}">{{ p.t('nav.works') }}</a></p>
     <h1 class="work-title">{{ p.work_title(w) }}{{ flags(p, w) }}</h1>
     {% if w.subtitle %}<p class="work-subtitle">{{ p.name_of(w.subtitle) }}</p>{% endif %}
     {% if w.arrangement %}<p class="work-arr">{{ w.arrangement.composer }}</p>{% endif %}
     <p class="work-for">{{ p.for_text(w) }}</p>
     <p class="work-meta">{% if w.year %}<span>{{ w.year }}</span>{% endif %}{% if p.dur(w) %}<span>{{ p.dur(w) }}</span>{% endif %}</p>
+    {% if w.selection %}<p class="work-selection">{{ p.L(w.selection) }}</p>{% endif %}
   </header>
 
   {% if w.fragment and not is_a %}

@@ -1,0 +1,61 @@
+{
+  "slug": "stumme-schwester",
+  "id": "w-stumme-schwester",
+  "title": {
+    "original": "STUMME SCHWESTER"
+  },
+  "year": 2026,
+  "sortDate": "2026-12-02",
+  "duration": {
+    "seconds": 560,
+    "approx": true
+  },
+  "players": [
+    {
+      "instrument": "flute"
+    },
+    {
+      "instrument": "oboe"
+    },
+    {
+      "instrument": "clarinet"
+    },
+    {
+      "instrument": "horn"
+    },
+    {
+      "instrument": "bassoon"
+    },
+    {
+      "instrument": "piano"
+    }
+  ],
+  "categories": [
+    "chamber"
+  ],
+  "genre": "classical",
+  "level": "B",
+  "visibility": "public",
+  "notes": {
+    "en": "In Thomas Mann’s *The Magic Mountain* the sanatorium keeps a thermometer without a scale, the “silent sister”, for patients who are not to know their own reading. This piece is a tribute to the novel, and it treats the piano as that instrument. For most of its length the piano is played dry, or not at all. The pianist holds keys down silently; the woodwinds leave their chairs one after another and come to stand at the open instrument, where horn and bassoon are already waiting, and all of them play into the strings. What stays in the air after each attack is a halo that nobody played.\n\nWhere the horn plays natural harmonics it leaves them as they fall; the woodwinds answer in tempered pitches. Where the two disagree about a third, a seventh or an eleventh, the interval beats, slowly or fast, and that beating is the fever the piece keeps taking. It is written as a line inside an unmarked tube, to be read by ear.\n\nSeven sections follow the book up the mountain: arrival by the clock of the flatland, the seven minutes of the thermometer, the doctor’s knocking and the X-ray room, carnival night, snow, a gramophone running down. Then comes the thunderbolt, the first time the piano is allowed to ring from its own blow. Under it lies a song the horn has been playing in its own tuning, Schubert’s *Der Lindenbaum*, the last thing Hans Castorp is heard singing. Every figure before it is cut from that song: its contour gives the notes and its rhythm the durations, read in the tuning and the time of each place. The flatland counts in twos on a tempered scale; the mountain counts in uneven ratios on the harmonic series of E; and when the fever rises, that series is pushed up by quarter-tones against the piano.",
+    "ja": "トーマス・マン『魔の山』の療養所には、目盛りのない体温計がある。自分の熱を知らされない患者のためのもので、〈物言わぬ看護婦〉（die stumme Schwester）と呼ばれる。本作はこの小説へのオマージュであり、ピアノをその体温計として扱う。ピアノは曲の大半で、響きを残さずに弾かれるか、まったく弾かれない。ピアニストは鍵盤を無音で押さえ、木管奏者は一人ずつ席を立って、ホルンとファゴットがすでに待つ蓋のないピアノのそばへ移り、全員が弦に向かって吹く。アタックのあとに漂うのは、誰も弾いていない余韻である。\n\nホルンは自然倍音を出たままの音程で吹き、木管は平均律の音で応える。三度、七度、十一度で両者が食い違うところにうなりが生じる。その遅い速いが、この曲が測りつづける熱である。楽譜では、目盛りのない管の中の一本の線として書かれ、耳で読まれる。\n\n七つの部分は小説を追って山を登る。平地の時計が刻む到着、体温計の七分間、医師の打診と透視室、謝肉祭の夜、雪、止まりかけの蓄音機。そして霹靂が来て、ピアノは初めて自らの打鍵で鳴り響く。その下には、ホルンが自分の調律で吹きつづけてきた歌がある。シューベルトの《菩提樹》、ハンス・カストルプが最後に口ずさむ歌である。それ以前のすべての音型はこの歌から切り出されている。旋律の輪郭が音高を、リズムが音価を与え、それぞれの場所の調律と時間で読まれる。平地は平均律の音階の上で二分割に数え、山は E の倍音列の上で不均等な比に数える。熱が上がると、その倍音列はピアノに対して四分音ずつ押し上げられる。"
+  },
+  "scores": [
+    {
+      "id": "s-stumme-schwester",
+      "kind": "full",
+      "file": "s/stumme-schwester.pdf",
+      "pages": 18,
+      "download": true,
+      "visibility": "public"
+    }
+  ],
+  "selection": {
+    "en": "Selected in the Ensemble Contemporary α Call for Works 2027.",
+    "ja": "アンサンブル・コンテンポラリーα 作品公募2027 選出作品。",
+    "zh": "入选 Ensemble Contemporary α 2027 年作品征集。"
+  },
+  "source": "Selected by Ensemble Contemporary α (email of 10 Dec 2026). Title in capitals as on the score (the ensemble's own question of 20 Dec). Facts, programme note (EN/JA) and score: 'STUMME SCHWESTER_Conductor score complete A3.pdf' from 'scores_ver. 261202.zip' sent to the ensemble on 12 Dec 2026. Premiere concert not announced yet — add it when it is.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

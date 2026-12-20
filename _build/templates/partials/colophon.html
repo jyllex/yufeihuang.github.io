@@ -6,7 +6,7 @@
     </div>
     <ul class="colophon-links">
       <li><a href="mailto:{{ S.site.email }}">{{ S.site.email }}</a></li>
-      {% for s in S.site.social %}<li><a href="{{ s.href }}" rel="me noopener">{{ s.label }}</a></li>
+      {% for s in S.site.social %}<li><a href="{{ s.href }}" rel="me noopener">{{ p.L(s.labelLong) if s.labelLong else s.label }}</a></li>
       {% endfor %}
       <li><a href="{{ p.href('/concerts/subscribe/') }}">{{ p.t('footer.subscribe') }}</a></li>
     </ul>

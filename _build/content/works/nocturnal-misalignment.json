@@ -1,7 +1,6 @@
 {
   "slug": "nocturnal-misalignment",
-  "id": "w-yh7",
-  "catalogue": "YH.7",
+  "id": "w-nocturnal-misalignment",
   "title": {
     "original": "Nocturnal Misalignment // 03:47 AM"
   },
@@ -32,7 +31,7 @@
   "level": "B",
   "visibility": "public",
   "featured": 4,
-  "source": "Title, instrumentation (contrabass, 5 strings), 2026, ca. 6′ and the programme note (EN/JA) from the score's front matter, 00_yh7_publish.pdf. The score itself is not published on the site.",
+  "source": "Title, instrumentation (contrabass, 5 strings), 2026, ca. 6′ and the programme note (EN/JA) from the score's front matter, 00_yh7_publish.pdf. The score itself is not published on the site. Owner, 20 Dec 2026: the only work with no free score or recording on the site.",
   "moduleIdea": "Three timelines drifting in and out of alignment around 03:47 (brief §12.3). Not started.",
   "review": "approved",
   "updated": "2026-12-20",
@@ -40,5 +39,7 @@
   "notes": {
     "en": "The body’s biological rhythms have fallen out of alignment, and the clock already reads 03:47. Sleep has still not arrived. The room is motionless, yet the body continues to pulse, breathe, tense, twitch, count, and turn over.\n\n*Nocturnal Misalignment* listens to insomnia from within this restless body. Rather than sustaining a single nocturnal atmosphere, the piece moves through a succession of physical states, each carrying a different pattern of breath, pulse, muscular tension, and movement.\n\nTo embody the abrupt transitions between these phases and their changing bodily rhythms, I employ shifting tempi, elastic metres, overlapping cycles, irregular subdivisions, and sudden changes of density. Breath sounds, key clicks, tapping, and friction extend these processes into physical gesture, allowing the trio to behave like a single restless body whose internal systems repeatedly approach alignment and then slip apart. The music follows the body as it moves between conscious control, involuntary response, and the unstable approach of sleep.",
     "ja": "生体リズムが崩れ、時計はすでに午前3時47分を指している。眠りはまだ訪れない。部屋は静まり返っているのに、身体は脈打ち、呼吸し、筋肉を緊張させ、震え、時を数え、寝返りを続ける。\n\n『Nocturnal Misalignment』は、この落ち着かない身体の内側から不眠を聴く。作品は一つの夜の情景に留まらず、呼吸、脈拍、筋肉の緊張、動きがそれぞれ異なる型を示す、連続した身体状態をたどる。\n\n各段階の急激な移行と変化する身体リズムを表すため、テンポの推移、伸縮する拍節、重なり合う周期、不規則な分割、密度の突然の変化を用いた。呼吸音、キークリック、タッピング、摩擦音はこれらの過程を身体的な身振りへと拡張し、三つの楽器を、内部の周期が束の間重なっては再びずれてゆく一つの不眠の身体として響かせる。音楽は、意識的な制御と不随意な反応、そして不安定な入眠の間を揺れ動く身体を追う。"
-  }
+  },
+  "sortDate": "2026-08-27",
+  "noFreeMaterial": true
 }

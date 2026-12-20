@@ -1,7 +1,6 @@
 {
   "slug": "fantasia-for-orchestra-labyrinth",
-  "id": "w-yh4",
-  "catalogue": "YH.4",
+  "id": "w-fantasia",
   "legacy": [
     "/yh4/"
   ],
@@ -32,5 +31,16 @@
   "source": "Old site /yh4/. Orchestration details not supplied. Duration ‘approximately 14 minutes’ from the score's instrumentation page.",
   "review": "approved",
   "updated": "2026-12-20",
-  "genre": "classical"
+  "genre": "classical",
+  "sortDate": "2025-07-22",
+  "scores": [
+    {
+      "id": "s-fantasia",
+      "kind": "full",
+      "file": "s/fantasia-for-orchestra-labyrinth.pdf",
+      "pages": 59,
+      "download": true,
+      "visibility": "public"
+    }
+  ]
 }

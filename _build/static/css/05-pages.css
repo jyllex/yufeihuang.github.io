@@ -97,6 +97,7 @@
 .work-subtitle { --latin: var(--latin-display); font-size: clamp(1.4rem, 2.4vw, 2rem); margin: .35rem 0 0; }
 .work-arr { font-size: var(--t-lead); margin: .5rem 0 0; }
 .work-for { font-size: clamp(1.25rem, 2vw, 1.6rem); font-style: italic; margin: .6rem 0 0; color: var(--ink); }
+.work-selection { margin: .8rem 0 0; font-size: var(--t-small); color: var(--accent); }
 .work-meta { display: flex; flex-wrap: wrap; gap: .2rem 2rem; margin: 1.1rem 0 0; --latin: var(--latin-mono); font-size: .875rem; color: var(--ink-2); }
 .work-plate { margin-block: .5rem clamp(32px, 5vw, 64px); }
 .work-body {

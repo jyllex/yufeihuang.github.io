@@ -1,7 +1,6 @@
 {
   "slug": "four-pieces-for-piano",
-  "id": "w-yh2",
-  "catalogue": "YH.2",
+  "id": "w-four-pieces",
   "legacy": [
     "/yh2/"
   ],
@@ -49,7 +48,7 @@
   },
   "recordings": [
     {
-      "id": "r-yh2-1-buksha",
+      "id": "r-four-pieces-1-buksha",
       "performers": [
         "p-maryna-buksha"
       ],
@@ -67,7 +66,7 @@
       "master": "241116_夜に燃ゆる花/夜に燃る花_played by maryna.wav — encoded to MP3 (VBR ~190 kbps), level unchanged."
     },
     {
-      "id": "r-yh2-3-buksha",
+      "id": "r-four-pieces-3-buksha",
       "performers": [
         "p-maryna-buksha"
       ],
@@ -106,5 +105,16 @@
       "ja": "「Despair by Charm」のジャケット",
       "zh": "《Despair by Charm》封面"
     }
-  }
+  },
+  "sortDate": "2024-11-16",
+  "scores": [
+    {
+      "id": "s-four-pieces",
+      "kind": "full",
+      "file": "s/four-pieces-for-piano.pdf",
+      "pages": 20,
+      "download": true,
+      "visibility": "public"
+    }
+  ]
 }

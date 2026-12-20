@@ -81,6 +81,45 @@
         "ja": "ピアノ",
         "zh": "钢琴"
       }
+    },
+    {
+      "id": "p-hidetaka-nakagawa",
+      "kind": "person",
+      "name": {
+        "original": "中川日出鷹",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "bassoon",
+        "ja": "ファゴット",
+        "zh": "巴松管"
+      }
+    },
+    {
+      "id": "p-takui-matsumoto",
+      "kind": "person",
+      "name": {
+        "original": "松本卓以",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "cello",
+        "ja": "チェロ",
+        "zh": "大提琴"
+      }
+    },
+    {
+      "id": "p-masashi-yamamoto",
+      "kind": "person",
+      "name": {
+        "original": "山本昌史",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "double bass",
+        "ja": "コントラバス",
+        "zh": "低音提琴"
+      }
     }
   ]
 }

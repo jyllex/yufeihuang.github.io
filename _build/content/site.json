@@ -17,14 +17,29 @@
   "timeZone": "Asia/Tokyo",
   "social": [
     {
-      "id": "instagram",
-      "label": "Instagram",
-      "href": "https://www.instagram.com/yufei.huang_composer/"
+      "id": "youtube-classical",
+      "label": "YouTube",
+      "labelLong": {
+        "en": "YouTube (compositions)",
+        "ja": "YouTube（作品）",
+        "zh": "YouTube（作品）"
+      },
+      "href": "https://www.youtube.com/@yufeihuang_music"
     },
     {
-      "id": "youtube",
-      "label": "YouTube",
-      "href": "https://www.youtube.com/@yufeihuang.composer"
+      "id": "youtube-guitar",
+      "label": "YouTube (guitar)",
+      "labelLong": {
+        "en": "YouTube (guitar)",
+        "ja": "YouTube（ギター）",
+        "zh": "YouTube（吉他）"
+      },
+      "href": "https://www.youtube.com/@yufei_gt"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/yufeihuang.music/"
     }
   ],
   "home": {
@@ -190,9 +205,9 @@
         "zh": "吉他编曲"
       },
       "note": {
-        "en": "Songs and game music I arranged for acoustic guitar. The scores are on MyMusicSheet.",
-        "ja": "アコースティック・ギターのために編曲した歌やゲーム音楽です。楽譜は MyMusicSheet で公開しています。",
-        "zh": "我为原声吉他改编的歌曲和游戏音乐，乐谱发布在 MyMusicSheet。"
+        "en": "Songs and game music I arranged for one to four guitars, in standard notation with tablature, engraved in Guitar Pro. Some are also on MyMusicSheet.",
+        "ja": "1〜4本のギターのために編曲した歌やゲーム音楽です。五線譜とタブ譜で、Guitar Pro で浄書しました。一部は MyMusicSheet でも公開しています。",
+        "zh": "我为一至四把吉他改编的歌曲和游戏音乐，五线谱加六线谱，用 Guitar Pro 制谱。部分也发布在 MyMusicSheet。"
       }
     }
   ]

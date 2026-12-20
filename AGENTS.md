@@ -50,7 +50,10 @@ A carefully typeset printed music publication that happens to contain interactiv
   the first yufeihuang.art): `.block` on paper, `.block-tint` on paper-2, the footer as a dark
   block. Home: name + portrait split, concert posters, works in three columns, About lines.
   Works are grouped Classical music / Popular music / Guitar arrangements (`genre` on each
-  work; guitar arrangements in `content/guitar.json`).
+  work; guitar arrangements in `content/guitar.json`, grouped genshin / jay / pop).
+  Guitar arrangement PDFs come from Guitar Pro 8 itself (stylesheet `yh_guitar_arrangement`,
+  File > Export > PDF); never re-engrave them with another tool. They live in
+  `media/scores/guitar/` outside git until `guitar.json` has `"scoresPublic": true`.
 - Avoid: rounded card grids, pill buttons, shadows, glassmorphism, gradients, emoji,
   decorative icons, gears, vinyl, cassette players, 3D rooms, fake paper damage, stock
   photos, AI illustrations, generic audio visualisers, particles, scroll hijacking,

@@ -18,7 +18,7 @@
     },
     {
       "id": "demo-r2",
-      "work": "w-yh5",
+      "work": "w-fourfold-prison",
       "audio": "media/audio/demo/test-signal-b.mp3",
       "durationSeconds": 60,
       "label": {
@@ -29,13 +29,13 @@
       "credit": {
         "en": "Synthesized sine tones for testing playback and score page turns."
       },
-      "sync": "demo-sync-yh5"
+      "sync": "demo-sync-fourfold-prison"
     }
   ],
   "sync": {
-    "demo-sync-yh5": {
+    "demo-sync-fourfold-prison": {
       "recording": "demo-r2",
-      "score": "s-yh5",
+      "score": "s-fourfold-prison",
       "verified": false,
       "note": "Demonstration only: page turns every 8 seconds to test the mechanism. Not derived from any performance.",
       "points": [

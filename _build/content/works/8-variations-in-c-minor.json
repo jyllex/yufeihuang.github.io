@@ -1,7 +1,6 @@
 {
   "slug": "8-variations-in-c-minor",
-  "id": "w-yh1",
-  "catalogue": "YH.1",
+  "id": "w-8-variations",
   "legacy": [
     "/yh1/"
   ],
@@ -28,7 +27,7 @@
   },
   "recordings": [
     {
-      "id": "r-yh1-buksha",
+      "id": "r-8-variations-buksha",
       "performers": [
         "p-maryna-buksha"
       ],
@@ -41,9 +40,9 @@
   ],
   "scores": [
     {
-      "id": "s-yh1",
+      "id": "s-8-variations",
       "kind": "full",
-      "file": "s/240826_8-Variations-in-C-minor_YH1-Full-score-Full-score.pdf",
+      "file": "s/8-variations-in-c-minor.pdf",
       "pages": 14,
       "download": true,
       "visibility": "public"
@@ -60,5 +59,6 @@
       "ja": "「Variation in C minor」のジャケット",
       "zh": "《Variation in C minor》封面"
     }
-  }
+  },
+  "sortDate": "2024-08-26"
 }

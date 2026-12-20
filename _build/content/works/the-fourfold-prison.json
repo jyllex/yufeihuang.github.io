@@ -1,7 +1,6 @@
 {
   "slug": "the-fourfold-prison",
-  "id": "w-yh5",
-  "catalogue": "YH.5",
+  "id": "w-fourfold-prison",
   "legacy": [
     "/yh5/"
   ],
@@ -41,16 +40,17 @@
   },
   "scores": [
     {
-      "id": "s-yh5",
+      "id": "s-fourfold-prison",
       "kind": "full",
-      "file": "s/05_full-score.pdf",
+      "file": "s/the-fourfold-prison.pdf",
       "pages": 16,
       "download": true,
       "visibility": "public"
     }
   ],
-  "source": "Programme note and ca. 7′ from the published score (s/05_full-score.pdf). The old site said 6 min and had an older note.",
+  "source": "Programme note and ca. 7′ from the published score (s/the-fourfold-prison.pdf). The old site said 6 min and had an older note.",
   "review": "approved",
   "updated": "2026-12-20",
-  "genre": "classical"
+  "genre": "classical",
+  "sortDate": "2025-09-26"
 }

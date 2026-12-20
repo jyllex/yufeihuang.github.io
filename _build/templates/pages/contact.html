@@ -18,6 +18,6 @@
     {% endfor %}
   </ul>
   <h2 class="small-head">{{ p.t('contact.elsewhere') }}</h2>
-  <ul class="link-list">{% for s in S.site.social %}<li><a href="{{ s.href }}" rel="me noopener">{{ s.label }}</a></li>{% endfor %}</ul>
+  <ul class="link-list">{% for s in S.site.social %}<li><a href="{{ s.href }}" rel="me noopener">{{ p.L(s.labelLong) if s.labelLong else s.label }}</a></li>{% endfor %}</ul>
 </div>
 {% endblock %}
