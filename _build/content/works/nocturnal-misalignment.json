@@ -1,0 +1,31 @@
+{
+  "slug": "nocturnal-misalignment",
+  "id": "w-yh7",
+  "catalogue": "YH.7",
+  "title": {
+    "original": "Nocturnal Misalignment // 03:47 AM"
+  },
+  "year": 2026,
+  "duration": null,
+  "players": [
+    {
+      "instrument": "bassoon"
+    },
+    {
+      "instrument": "cello"
+    },
+    {
+      "instrument": "double-bass"
+    }
+  ],
+  "categories": [
+    "chamber"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "featured": 4,
+  "source": "Title as on the old site's Works list (the new brief writes “// 3:47am”). YH.7 from earlier chats. Duration not supplied.",
+  "moduleIdea": "Three timelines drifting in and out of alignment around 03:47 (brief §12.3). Not started.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

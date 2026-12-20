@@ -1,0 +1,57 @@
+{
+  "_about": "Demonstration venues: fictional, for layout testing only.",
+  "venues": [
+    {
+      "id": "demo-v1",
+      "name": {
+        "original": "Sample Hall (demo)"
+      },
+      "city": {
+        "en": "Tokyo",
+        "ja": "東京",
+        "zh": "东京"
+      },
+      "country": "JP",
+      "address": {
+        "original": "1-2-3 Example-cho, Demo-ku, Tokyo (demo address)"
+      },
+      "station": {
+        "en": "Example Station, 5 min walk (demo)",
+        "ja": "サンプル駅より徒歩5分（デモ）"
+      },
+      "mapsQuery": null
+    },
+    {
+      "id": "demo-v2",
+      "name": {
+        "original": "サンプルホール（デモ）",
+        "originalLang": "ja",
+        "en": "Sample Recital Hall (demo)"
+      },
+      "city": {
+        "en": "Tokyo",
+        "ja": "東京",
+        "zh": "东京"
+      },
+      "country": "JP",
+      "address": null,
+      "station": null,
+      "mapsQuery": null
+    },
+    {
+      "id": "demo-v3",
+      "name": {
+        "original": "Beispielsaal (demo)"
+      },
+      "city": {
+        "en": "Berlin",
+        "ja": "ベルリン",
+        "zh": "柏林"
+      },
+      "country": "DE",
+      "address": null,
+      "station": null,
+      "mapsQuery": null
+    }
+  ]
+}

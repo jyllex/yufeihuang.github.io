@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block main %}
+{% set email = S.site.email %}
+<div class="wrap page-head">
+  <h1 class="page-title">{{ p.t('contact.title') }}</h1>
+  <p class="lede">{{ p.t('contact.intro') }}</p>
+</div>
+<div class="wrap contact">
+  <p class="contact-email"><a href="mailto:{{ email }}">{{ email }}</a></p>
+  <p data-component="copy"><input type="text" readonly value="{{ email }}" id="email-copy" class="vh" tabindex="-1" aria-hidden="true"><button type="button" class="link-button" data-copy="#email-copy" data-done="{{ p.t('event.copied') }}">{{ p.t('contact.copyAddress') }}</button></p>
+  <ul class="contact-routes">
+    {% for key in ['general', 'materials', 'commissions', 'collaborations', 'concerts'] %}
+    <li>
+      <span class="cr-label">{{ p.t('contact.' ~ key) }}</span>
+      <a href="{{ p.mailto(p.t('contact.subject.' ~ key)) }}">{{ p.t('contact.write') }}</a>
+      {% if key == 'materials' %}<span class="quiet small">{{ p.t('contact.materialsNote') }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <h2 class="small-head">{{ p.t('contact.elsewhere') }}</h2>
+  <ul class="link-list">{% for s in S.site.social %}<li><a href="{{ s.href }}" rel="me noopener">{{ s.label }}</a></li>{% endfor %}</ul>
+</div>
+{% endblock %}

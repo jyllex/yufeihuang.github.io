@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ p.html_lang }}" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ p.full_title }}</title>
+{% if b.preview %}<meta name="claude:search" content="Private preview of a composer’s personal website: works catalogue with filters, concert list, calendar and poster views, a persistent audio player, a PDF score viewer and an interactive pitch spiral for one string quartet. Set like a printed music publication: cream paper, Bodoni and Garamond type, fine rules, one burgundy accent, with a warm dark mode. Also a music portfolio or concert listings site in English, Japanese and Chinese.">
+{% endif %}<meta name="description" content="{{ p.description }}">
+{% if p.noindex %}<meta name="robots" content="noindex">
+{% endif %}
+<link rel="canonical" href="{{ p.canonical }}">
+{% for hl, url in p.alternates %}<link rel="alternate" hreflang="{{ hl }}" href="{{ url }}">
+{% endfor %}
+<meta property="og:type" content="{{ 'website' if p.kind == 'home' else 'article' }}">
+<meta property="og:site_name" content="Yufei Huang">
+<meta property="og:title" content="{{ p.page_title or 'Yufei Huang' }}">
+<meta property="og:description" content="{{ p.description }}">
+<meta property="og:url" content="{{ p.canonical }}">
+<meta property="og:locale" content="{{ {'en': 'en_GB', 'ja': 'ja_JP', 'zh': 'zh_CN'}[p.lang] }}">
+<meta property="og:image" content="{{ b.base_url }}/{{ p.og or 'assets/og/default.jpg' }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1D1B" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+{% for f in b.preload_fonts|default([]) %}<link rel="preload" href="{{ p.asset('assets/fonts/' ~ f) }}" as="font" type="font/woff2" crossorigin>
+{% endfor %}
+<link rel="stylesheet" href="{{ p.asset('assets/css/site.css') }}?v=__V__">
+<link rel="icon" href="{{ p.asset('favicon.svg') }}" type="image/svg+xml">
+<link rel="alternate" type="text/calendar" title="Yufei Huang — concerts" href="{{ p.asset('concerts.ics') }}">
+<script>
+(function(){var d=document.documentElement;d.className=d.className.replace('no-js','js');try{var t=localStorage.getItem('yh-theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+{{ p.jsonld_tags() }}
+</head>
+<body class="{{ p.body_class }}">
+<a class="skip" href="#main">{{ p.t('nav.skip') }}</a>
+<div id="page" data-kind="{{ p.kind }}" data-route="{{ p.route }}">
+<script type="application/json" id="yh-data">{{ p.json(b.js_data(p.lang)) }}</script>
+{% if b.preview %}<p class="preview-bar" role="note">{{ p.t('misc.preview') }}</p>
+{% endif %}
+{% if p.kind != 'live' and p.kind != 'redirect' %}{% include "partials/masthead.html" %}{% endif %}
+<main id="main" tabindex="-1">
+{% block main %}{% endblock %}
+</main>
+{% if p.kind not in ('live', 'redirect') %}{% include "partials/colophon.html" %}{% endif %}
+</div>
+{% include "partials/player.html" %}
+<div id="announcer" class="vh" aria-live="polite"></div>
+<script type="module" src="{{ p.asset('assets/js/site.js') }}?v=__V__"></script>
+</body>
+</html>

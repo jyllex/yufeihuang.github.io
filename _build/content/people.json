@@ -1,0 +1,86 @@
+{
+  "_about": "Performers, ensembles, conductors, photographers. Add a person once and refer to them by id from concerts and recordings.",
+  "people": [
+    {
+      "id": "p-maryna-buksha",
+      "kind": "person",
+      "name": {
+        "original": "Maryna Buksha"
+      },
+      "role": {
+        "en": "piano",
+        "ja": "ピアノ",
+        "zh": "钢琴"
+      },
+      "url": null
+    },
+    {
+      "id": "p-maiko-matsuoka",
+      "kind": "person",
+      "name": {
+        "original": "松岡麻衣子",
+        "originalLang": "ja",
+        "en": "Maiko Matsuoka"
+      },
+      "role": {
+        "en": "violin",
+        "ja": "ヴァイオリン",
+        "zh": "小提琴"
+      }
+    },
+    {
+      "id": "p-sachiko-suda",
+      "kind": "person",
+      "name": {
+        "original": "須田祥子",
+        "originalLang": "ja",
+        "en": "Sachiko Suda"
+      },
+      "role": {
+        "en": "viola",
+        "ja": "ヴィオラ",
+        "zh": "中提琴"
+      }
+    },
+    {
+      "id": "p-aki-kitajima",
+      "kind": "person",
+      "name": {
+        "original": "北嶋愛季",
+        "originalLang": "ja",
+        "en": "Aki Kitajima"
+      },
+      "role": {
+        "en": "cello",
+        "ja": "チェロ",
+        "zh": "大提琴"
+      }
+    },
+    {
+      "id": "p-yui-endo",
+      "kind": "person",
+      "name": {
+        "original": "遠藤優衣",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "flute",
+        "ja": "フルート",
+        "zh": "长笛"
+      }
+    },
+    {
+      "id": "p-yuko-sasaki",
+      "kind": "person",
+      "name": {
+        "original": "佐々木祐子",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "piano",
+        "ja": "ピアノ",
+        "zh": "钢琴"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+{% set w = S.work_by_id.get(t.work) if t.work else None %}
+<article class="text-page">
+  <header class="wrap narrow text-head">
+    <p class="running-head">{% if w %}<a href="{{ p.work_url(w) }}">{{ w.title.original }}</a>{% else %}<a href="{{ p.href('/works/') }}">{{ p.t('nav.works') }}</a>{% endif %}<span class="rh-cat">{{ p.date_short(t.date) }}</span></p>
+    <h1 class="page-title" lang="{{ p.html_lang_of(t.lang) }}">{{ t.title[t.lang] }}</h1>
+    {% if t.lang != p.lang %}<p class="quiet small">{{ p.t('work.noteFallback', language=p.lang_name(t.lang)) }}</p>{% endif %}
+  </header>
+  {% if t.image %}
+  <figure class="wrap narrow text-figure">{{ p.picture(t.image.file, p.text(t.image.alt), sizes='(min-width: 760px) 560px, 92vw', widths=(480, 960)) }}</figure>
+  {% endif %}
+  <div class="wrap narrow prose text-body" lang="{{ p.html_lang_of(t.lang) }}">
+    {{ t._body|safe }}
+  </div>
+  {% if w %}<p class="wrap narrow back"><a href="{{ p.work_url(w) }}">{{ w.title.original }}</a></p>{% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,40 @@
+{
+  "slug": "bartok-out-of-doors-arrangement",
+  "id": "w-arr-bartok",
+  "title": {
+    "original": "Out of Doors, I. With Drums and Pipes"
+  },
+  "arrangement": {
+    "composer": "Béla Bartók",
+    "for": {
+      "en": "arranged for orchestra",
+      "ja": "オーケストラ編曲",
+      "zh": "管弦乐编曲"
+    }
+  },
+  "year": null,
+  "duration": null,
+  "players": [
+    {
+      "instrument": "orchestra"
+    }
+  ],
+  "categories": [
+    "arrangements"
+  ],
+  "level": "C",
+  "visibility": "public",
+  "scores": [
+    {
+      "id": "s-arr-bartok",
+      "kind": "full",
+      "file": "s/arr_bartok_out-of-doors-Full-score-Full-score.pdf",
+      "pages": 10,
+      "download": true,
+      "visibility": "public"
+    }
+  ],
+  "source": "Old site /classicalarr/.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

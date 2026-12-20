@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import date_block, concert_place, concert_works, concert_time, status_label, cal_menu, maps_menu, flags, placeholder with context %}
+{% block main %}
+{% set t = c._t %}
+{% set v = S.venues.get(c.venue) if c.venue else None %}
+{% set live = not c._past and c.status not in ('cancelled',) %}
+<article class="concert{{ ' is-cancelled' if c.status == 'cancelled' else '' }}" data-end="{{ t.last.isoformat() }}">
+  {% if c.demo %}<div class="wrap"><p class="demo-note" role="note">{{ p.t('misc.demo') }}</p></div>{% endif %}
+  <header class="wrap concert-head">
+    <p class="running-head"><a href="{{ p.href('/concerts/') }}">{{ p.t('nav.concerts') }}</a>{% for et in c.eventType %}<span class="rh-cat">{{ p.t('event.type.' ~ et) }}</span>{% endfor %}</p>
+    <div class="concert-head-grid">
+      {{ date_block(p, c) }}
+      <div class="ch-main">
+        <h1 class="concert-title">{{ p.name_of(c.title) }}{{ flags(p, c) }}</h1>
+        {% if c.series %}<p class="concert-series">{{ p.name_of(c.series) }}</p>{% endif %}
+        <p class="ch-place">{{ concert_place(p, c) }}</p>
+        <p class="ch-status">{{ status_label(p, c) }}</p>
+        {% if c.status == 'postponed' %}<p class="notice">{{ p.t('event.postponedNote') }}</p>{% endif %}
+        {% if c.status == 'cancelled' %}<p class="notice">{{ p.t('event.cancelledNote') }}</p>{% endif %}
+        {% if c._past and c.status not in ('cancelled', 'postponed') %}<p class="quiet">{{ p.t('event.pastNote') }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="actions concert-actions" id="actions">
+      {% if c.ticketUrl and live and c.status != 'postponed' %}<a class="action action-primary" href="{{ c.ticketUrl }}" rel="noopener">{{ p.t('event.tickets') }}</a>{% endif %}
+      {% if c.online and live %}<a class="action action-primary" href="{{ c.online.url }}" rel="noopener">{{ p.t('event.watch') }}</a>{% endif %}
+      {% if c.status != 'cancelled' and not c._past %}{{ cal_menu(p, c) }}{% endif %}
+      {{ maps_menu(p, c) }}
+      <details class="menu" data-component="share" data-url="{{ p.canonical }}" data-title="{{ p.page_title }}">
+        <summary>{{ p.t('event.share') }}</summary>
+        <ul class="menu-list">
+          <li><button type="button" class="link-button" data-share="copy">{{ p.t('event.copyLink') }}</button></li>
+          <li><a href="{{ p.asset('assets/qr/concert-' ~ c.slug ~ '.svg') }}">{{ p.t('event.qr') }} (SVG)</a></li>
+          <li><a href="{{ p.asset('assets/qr/concert-' ~ c.slug ~ '.png') }}">{{ p.t('event.qr') }} (PNG)</a></li>
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <div class="wrap concert-body">
+    <div class="concert-main">
+      <section class="work-section" aria-labelledby="h-prog">
+        <h2 id="h-prog" class="section-head">{{ p.t('event.myPieces') }}</h2>
+        {{ concert_works(p, c) }}
+        {% if c.programme %}<div class="programme">{{ p.L(c.programme, block=True) }}</div>{% endif %}
+      </section>
+
+      <section class="work-section" aria-labelledby="h-when">
+        <h2 id="h-when" class="section-head">{{ p.t('event.when') }}</h2>
+        <dl class="facts facts-wide">
+          <dt>{{ p.t('event.date') }}</dt><dd>{{ p.date_range(t.start_date, t.end_date) }}{% if c.timeZone != 'Asia/Tokyo' %}<br><span class="quiet">{{ c.timeZone }}</span>{% endif %}</dd>
+          {% if t.start %}
+          {% if t.doors %}<dt>{{ p.t('event.doors') }}</dt><dd class="num">{{ t.doors.strftime('%H:%M') }}</dd>{% endif %}
+          <dt>{{ p.t('event.start') }}</dt><dd class="num">{{ t.start.strftime('%H:%M') }}{% if c.timeZone != S.site.timeZone %} <span class="quiet">({{ t.start.tzname() }})</span>{% endif %}
+            {% if c.online or c.timeZone != S.site.timeZone %}<span class="local-time" data-local-time="{{ t.start.isoformat() }}" data-label="{{ p.t('event.yourTime') }}"></span>{% endif %}</dd>
+          {% if t.end %}<dt>{{ p.t('event.ends') }}</dt><dd class="num">{{ t.end.strftime('%H:%M') }}</dd>{% endif %}
+          {% elif not t.multi_day %}
+          <dt>{{ p.t('event.start') }}</dt><dd class="quiet">{{ p.t('event.timeTba') }}</dd>
+          {% endif %}
+          {% if v %}
+          <dt>{{ p.t('event.venue') }}</dt><dd>{{ p.name_of(v.name) }}{% if v.city %}<br>{{ p.L(v.city) }}{% endif %}</dd>
+          {% if v.address %}<dt>{{ p.t('event.address') }}</dt><dd>{{ p.name_of(v.address) }}</dd>{% endif %}
+          {% if v.station %}<dt>{{ p.t('event.access') }}</dt><dd>{{ p.L(v.station) }}</dd>{% endif %}
+          {% if v.accessibility %}<dt></dt><dd>{{ p.L(v.accessibility) }}</dd>{% endif %}
+          {% endif %}
+          {% if c.organizer %}<dt>{{ p.t('event.organizer') }}</dt><dd>{% if c.organizer.url %}<a href="{{ c.organizer.url }}" rel="noopener">{{ p.name_of(c.organizer.name) }}</a>{% else %}{{ p.name_of(c.organizer.name) }}{% endif %}</dd>{% endif %}
+          {% if c.officialUrl %}<dt>{{ p.t('event.website') }}</dt><dd><a href="{{ c.officialUrl }}" rel="noopener">{{ c.officialUrl|replace('https://', '')|replace('www.', '')|truncate(42, True, '…') }}</a></dd>{% endif %}
+        </dl>
+        {% if b.preview and v and not v.address and not c.demo %}{{ placeholder(p, 'Venue address, nearest station and walking directions — not supplied yet (content/venues.json).') }}{% endif %}
+      </section>
+
+      {% if c.tickets or c.ticketStatus in ('free',) or c.reservation or c.seating %}
+      <section class="work-section" aria-labelledby="h-tix">
+        <h2 id="h-tix" class="section-head">{{ p.t('event.admission') }}</h2>
+        {% if c.tickets %}
+        <table class="price-table">
+          <tbody>{% for x in c.tickets %}<tr><th scope="row">{{ p.L(x.label) }}{% if x.advance %} <span class="quiet">({{ p.t('event.advance') }})</span>{% endif %}</th><td class="num">{{ '{:,}'.format(x.price) }} {{ 'JPY' if x.currency == 'JPY' and p.lang == 'en' else ('円' if x.currency == 'JPY' else x.currency) }}</td></tr>{% endfor %}</tbody>
+        </table>
+        {% endif %}
+        <p class="tix-notes">
+          {% if c.ticketStatus == 'free' %}<span>{{ p.t('ticket.free') }}</span>{% endif %}
+          {% if c.seating %}<span>{{ p.t('event.seating.' ~ c.seating) }}</span>{% endif %}
+          {% if c.sameDay %}<span>{{ p.t('event.sameDay') }}</span>{% endif %}
+        </p>
+        {% if c.reservation %}<p><span class="sub-head-inline">{{ p.t('event.howToReserve') }}</span> {{ p.L(c.reservation) }}</p>{% endif %}
+      </section>
+      {% elif b.preview and not c.demo and not c._past %}{{ placeholder(p, 'Ticket prices and reservation method — not supplied yet.') }}
+      {% endif %}
+    </div>
+
+    <aside class="concert-aside">
+      {% if c.flyer %}
+      <figure class="flyer" data-component="lightbox">
+        <a href="{{ p.full_image(c.flyer.file) }}" data-lightbox aria-label="{{ p.t('event.enlarge') }}">{{ p.picture(c.flyer.file, p.text(c.flyer.description) if c.flyer.description else p.t('event.flyer'), sizes='(min-width: 900px) 360px, 90vw', widths=(480, 960, 1600)) }}</a>
+        <figcaption>{{ p.t('event.flyer') }} <button type="button" class="link-button" data-lightbox-open>{{ p.t('event.enlarge') }}</button></figcaption>
+        {% if c.flyer.description %}<details class="flyer-text"><summary>{{ p.t('event.flyerText') }}</summary><p>{{ p.L(c.flyer.description) }}</p></details>{% endif %}
+      </figure>
+      {% elif b.preview and not c.demo %}{{ placeholder(p, 'Flyer — none supplied; a typographic version is used in the poster view.') }}
+      {% endif %}
+    </aside>
+  </div>
+  <p class="wrap back"><a href="{{ p.href('/concerts/') }}">{{ p.t('event.back') }}</a></p>
+
+  {% if live and (c.ticketUrl or v) %}
+  <nav class="action-bar" aria-label="{{ p.t('event.details') }}">
+    {% if c.ticketUrl and c.status != 'postponed' %}<a href="{{ c.ticketUrl }}" rel="noopener">{{ p.t('event.tickets') }}</a>{% endif %}
+    <a href="{{ p.concert_ics(c) }}" download>{{ p.t('event.addToCalendar') }}</a>
+    {% if v and v.mapsQuery %}<a href="https://maps.apple.com/?q={{ v.mapsQuery|urlencode }}" rel="noopener">{{ p.t('event.directions') }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</article>
+{% endblock %}

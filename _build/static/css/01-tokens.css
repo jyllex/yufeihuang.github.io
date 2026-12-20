@@ -1,0 +1,95 @@
+/* ==========================================================================
+   yufeihuang.art — design tokens
+   A printed music publication: cream paper, printing ink, one burgundy.
+   Bodoni for names and headings, Garamond for reading, Plex Mono for the
+   small technical figures (durations, dates, timecodes) like a typed label.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --paper: #F5F1E8;
+  --paper-2: #EDE7DA;
+  --ink: #252420;
+  --ink-2: #6F6A61;
+  --ink-3: #827D73;
+  --accent: #783B38;
+  --accent-2: #5D2929;
+  --rule: #CBC4B6;
+  --plate-bg: transparent;
+  --plate-blend: multiply;
+  --plate-pad: 0px;
+  --on-ink: #F5F1E8;
+  --texture-opacity: 1;
+
+  --cjk: "YH Song", "Songti SC", "STSong", "Noto Serif CJK SC";
+
+  /* type scale (rem at 16px): 13 · 15 · 17 · 19 · 22 · 26 · 32 · 44 · 64+ */
+  --t-mono: .8125rem;
+  --t-small: .9375rem;
+  --t-meta: 1.0625rem;
+  --t-body: 1.1875rem;
+  --t-lead: 1.375rem;
+  --t-h3: 1.625rem;
+  --t-h2: 2rem;
+  --t-title: clamp(2.25rem, 4.2vw, 2.75rem);
+
+  --lh-body: 1.52;
+  --measure: 34em;
+  --wrap: 1320px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --col-gap: clamp(20px, 2.6vw, 40px);
+  --band: clamp(40px, 6vw, 80px);
+  --header-h: 68px;
+  --player-h: 0px;
+
+  --dur: 200ms;
+  --ease: cubic-bezier(.2, .6, .2, 1);
+}
+/* Fonts are chosen per element: --latin names the role (text, display, mono) and is
+   inherited; --cjk follows the element's own language (Shippori Mincho for Japanese, Noto
+   Serif SC for Chinese). Components set --latin, never font-family or the font shorthand. */
+:lang(ja) { --cjk: "YH Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP"; }
+:lang(zh) { --cjk: "YH Song", "Songti SC", "STSong", "Noto Serif CJK SC"; }
+:root {
+  --latin-text: "YH Garamond", "YH Music", Garamond, "Times New Roman";
+  --latin-display: "YH Bodoni", "YH Music", "Bodoni 72", Didot;
+  --latin-mono: "YH Mono", ui-monospace, "SF Mono", Menlo;
+  --latin: var(--latin-text);
+}
+* { font-family: var(--latin), var(--cjk), serif; }
+.f-display { --latin: var(--latin-display); }
+.f-mono { --latin: var(--latin-mono); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #1C1D1B;
+    --paper-2: #252624;
+    --ink: #ECE6D9;
+    --ink-2: #B4ADA0;
+    --ink-3: #8F897E;
+    --accent: #C89083;
+    --accent-2: #DDA99D;
+    --rule: #454640;
+    --plate-bg: #EFE9DD;
+    --plate-blend: normal;
+    --plate-pad: clamp(10px, 1.6vw, 22px);
+    --on-ink: #1C1D1B;
+    --texture-opacity: 0;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1C1D1B;
+  --paper-2: #252624;
+  --ink: #ECE6D9;
+  --ink-2: #B4ADA0;
+  --ink-3: #8F897E;
+  --accent: #C89083;
+  --accent-2: #DDA99D;
+  --rule: #454640;
+  --plate-bg: #EFE9DD;
+  --plate-blend: normal;
+  --plate-pad: clamp(10px, 1.6vw, 22px);
+  --on-ink: #1C1D1B;
+  --texture-opacity: 0;
+}

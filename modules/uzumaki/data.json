@@ -1,0 +1,151 @@
+{
+  "_about": "Uzumaki interactive edition — prototype. Everything marked verified:false is a placeholder until checked against the score and an authorised recording.",
+  "status": "prototype",
+  "verified": false,
+  "geometry": {
+    "_note": "Plain acoustics, not an analysis of the piece: one turn per octave, radius proportional to the length of an ideal vibrating string (r = R0 · f0 / f).",
+    "referencePitch": "C2",
+    "referenceHz": 65.406,
+    "turnsShown": 4.1
+  },
+  "strings": {
+    "vn1": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+    ],
+    "vn2": [
+      "G3",
+      "D4",
+      "A4",
+      "E5"
+    ],
+    "va": [
+      "C3",
+      "G3",
+      "D4",
+      "A4"
+    ],
+    "vc": [
+      "C2",
+      "G2",
+      "D3",
+      "A3"
+    ]
+  },
+  "sections": {
+    "verified": false,
+    "_note": "To be filled from the score: [{\"label\": \"A\", \"bar\": 1, \"t\": 0.0}, …] per recording, in content/works/uzumaki.json recordings[].sync. Until then playback is spread evenly along the spiral.",
+    "items": []
+  },
+  "text": {
+    "instruments": {
+      "vn1": {
+        "en": "Violin I",
+        "ja": "第1ヴァイオリン",
+        "zh": "第一小提琴"
+      },
+      "vn2": {
+        "en": "Violin II",
+        "ja": "第2ヴァイオリン",
+        "zh": "第二小提琴"
+      },
+      "va": {
+        "en": "Viola",
+        "ja": "ヴィオラ",
+        "zh": "中提琴"
+      },
+      "vc": {
+        "en": "Cello",
+        "ja": "チェロ",
+        "zh": "大提琴"
+      }
+    },
+    "openStrings": {
+      "en": "Open strings on this line",
+      "ja": "この線上の開放弦",
+      "zh": "此线上的空弦"
+    },
+    "none": {
+      "en": "No open string of the quartet on this line.",
+      "ja": "この線上に四重奏の開放弦はありません。",
+      "zh": "此线上没有四重奏的空弦。"
+    },
+    "dial": {
+      "en": "Pitch spiral. Use the left and right arrow keys to turn by a fifth, up and down by a semitone.",
+      "ja": "ピッチの螺旋。左右の矢印キーで5度ずつ、上下キーで半音ずつ回ります。",
+      "zh": "音高螺旋。左右方向键按五度转动，上下方向键按半音转动。"
+    },
+    "fifthDown": {
+      "en": "Fifth down",
+      "ja": "5度下",
+      "zh": "下五度"
+    },
+    "fifthUp": {
+      "en": "Fifth up",
+      "ja": "5度上",
+      "zh": "上五度"
+    },
+    "reset": {
+      "en": "Back to C",
+      "ja": "Cに戻す",
+      "zh": "回到 C"
+    },
+    "hear": {
+      "en": "Hear these strings",
+      "ja": "この弦を鳴らす",
+      "zh": "听这些弦"
+    },
+    "showStrings": {
+      "en": "Show the strings of",
+      "ja": "開放弦を表示：",
+      "zh": "显示空弦："
+    },
+    "length": {
+      "en": "string length",
+      "ja": "弦長",
+      "zh": "弦长"
+    },
+    "relative": {
+      "en": "relative to the cello’s C string",
+      "ja": "チェロのC線を1とした比",
+      "zh": "以大提琴C弦为1"
+    },
+    "howTitle": {
+      "en": "How it works",
+      "ja": "しくみ",
+      "zh": "说明"
+    },
+    "how": {
+      "en": "A pitch spiral: one turn is one octave, and the distance from the centre is proportional to the length of a vibrating string, so every fifth up shortens the string to about two-thirds. The dots are the open strings of the quartet, C–G–D–A–E. Turn the spiral, or use the arrow keys, to bring a note to the mark at the top; tap a dot to hear it.",
+      "ja": "ピッチの螺旋です。一周が1オクターヴで、中心からの距離は振動する弦の長さに比例します。5度上がるごとに弦はおよそ3分の2になります。点は四重奏の開放弦（C–G–D–A–E）です。螺旋を回す（矢印キーでも可）と、上の印に来た音を読み取れます。点をタップすると音が鳴ります。",
+      "zh": "这是一个音高螺旋：一圈为一个八度，到中心的距离与振动弦的长度成正比，因此每升高一个五度，弦长约变为三分之二。圆点是四重奏的空弦（C–G–D–A–E）。转动螺旋（也可用方向键）把一个音转到顶部的标记处；点按圆点可以听到声音。"
+    },
+    "prototype": {
+      "en": "Interaction prototype. The geometry is plain acoustics and has not been checked against the score of Uzumaki yet. The tones are synthesized demonstrations, not the recording.",
+      "ja": "インタラクションの試作です。ここでの幾何は一般的な音響の関係で、《渦巻》の楽譜との照合はまだしていません。音は合成したデモ音で、録音ではありません。",
+      "zh": "互动原型。这里的几何关系只是一般的声学原理，尚未与《渦巻》的乐谱核对。声音是合成的演示音，并非录音。"
+    },
+    "following": {
+      "en": "Following the player. Prototype mapping: playback time is spread evenly along the spiral until section timings are taken from the score.",
+      "ja": "プレーヤーに連動中。試作の対応づけ：楽譜から区切りの時間を取るまでは、再生時間を螺旋に均等に割り当てています。",
+      "zh": "正在跟随播放器。原型映射：在从乐谱取得段落时间之前，播放时间均匀分布在螺旋上。"
+    },
+    "busy": {
+      "en": "Pause the recording to hear the demonstration tones.",
+      "ja": "デモ音を聴くには録音を一時停止してください。",
+      "zh": "请先暂停录音再试听演示音。"
+    },
+    "prototypeFlag": {
+      "en": "Prototype",
+      "ja": "試作",
+      "zh": "原型"
+    },
+    "lengthNote": {
+      "en": "Last column: string length, with the cello’s C string as 1.",
+      "ja": "右端の数値：チェロのC線を1とした弦長の比。",
+      "zh": "最后一列：以大提琴C弦为1的弦长比。"
+    }
+  }
+}

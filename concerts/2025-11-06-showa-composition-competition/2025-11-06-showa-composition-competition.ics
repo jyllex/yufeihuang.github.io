@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//yufeihuang.art//Concerts//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+BEGIN:STANDARD
+DTSTART:20240101T000000
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:c-2025-11-06-showa-competition@yufeihuang.art
+DTSTAMP:20261220T013633Z
+LAST-MODIFIED:20261220T013633Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Tokyo:20251106T183000
+SUMMARY:Showa Academia Musicae Composition Department — The 3rd Compositi
+ on Competition
+LOCATION:Yuri Hall\, Showa University of Music (South Building\, 5F)\, Kawa
+ saki
+DESCRIPTION:Yufei Huang: The Fourfold Prison (for flute and piano) — Worl
+ d première\n遠藤優衣\, 佐々木祐子\n\nTickets: https://teket.jp/1
+ 2682/58642
+URL:https://www.yufeihuang.art/concerts/2025-11-06-showa-composition-compet
+ ition/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

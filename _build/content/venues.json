@@ -1,0 +1,105 @@
+{
+  "_about": "Venues. 'name.original' is the venue's own name, kept exactly. 'address', 'station' and 'access' stay null until supplied: they are never guessed. 'mapsQuery' is what the map links search for.",
+  "venues": [
+    {
+      "id": "v-showa-yuri-hall",
+      "name": {
+        "original": "昭和音楽大学南校舎5F ユリホール",
+        "originalLang": "ja",
+        "en": "Yuri Hall, Showa University of Music (South Building, 5F)"
+      },
+      "city": {
+        "en": "Kawasaki",
+        "ja": "川崎",
+        "zh": "川崎"
+      },
+      "country": "JP",
+      "address": null,
+      "station": null,
+      "access": null,
+      "url": null,
+      "accessibility": null,
+      "mapsQuery": "昭和音楽大学 ユリホール"
+    },
+    {
+      "id": "v-showa",
+      "name": {
+        "original": "昭和音楽大学",
+        "originalLang": "ja",
+        "en": "Showa University of Music"
+      },
+      "city": {
+        "en": "Kawasaki",
+        "ja": "川崎",
+        "zh": "川崎"
+      },
+      "country": "JP",
+      "address": null,
+      "station": null,
+      "access": null,
+      "url": null,
+      "accessibility": null,
+      "mapsQuery": "昭和音楽大学"
+    },
+    {
+      "id": "v-toho-munetsugu-hall",
+      "name": {
+        "original": "桐朋学園宗次ホール",
+        "originalLang": "ja",
+        "en": "Munetsugu Hall, Toho Gakuen"
+      },
+      "city": {
+        "en": "Chofu, Tokyo",
+        "ja": "調布",
+        "zh": "调布"
+      },
+      "country": "JP",
+      "address": null,
+      "station": null,
+      "access": null,
+      "url": null,
+      "accessibility": null,
+      "mapsQuery": "桐朋学園宗次ホール"
+    },
+    {
+      "id": "v-suntory-blue-rose",
+      "name": {
+        "original": "サントリーホール ブルーローズ（小ホール）",
+        "originalLang": "ja",
+        "en": "Blue Rose (Small Hall), Suntory Hall"
+      },
+      "city": {
+        "en": "Tokyo",
+        "ja": "東京",
+        "zh": "东京"
+      },
+      "country": "JP",
+      "address": null,
+      "station": null,
+      "access": null,
+      "url": "https://www.suntory.co.jp/suntoryhall/",
+      "accessibility": null,
+      "mapsQuery": "サントリーホール"
+    },
+    {
+      "id": "v-tokyo-opera-city-recital-hall",
+      "name": {
+        "original": "東京オペラシティ リサイタルホール",
+        "originalLang": "ja",
+        "en": "Tokyo Opera City Recital Hall"
+      },
+      "city": {
+        "en": "Tokyo",
+        "ja": "東京",
+        "zh": "东京"
+      },
+      "country": "JP",
+      "address": null,
+      "station": null,
+      "access": null,
+      "url": null,
+      "accessibility": null,
+      "mapsQuery": "東京オペラシティ リサイタルホール"
+    }
+  ]
+}

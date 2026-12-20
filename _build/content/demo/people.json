@@ -1,0 +1,40 @@
+{
+  "_about": "Demonstration performers: fictional names for layout testing only.",
+  "people": [
+    {
+      "id": "demo-p1",
+      "kind": "ensemble",
+      "name": {
+        "original": "Demo Trio"
+      }
+    },
+    {
+      "id": "demo-p2",
+      "kind": "ensemble",
+      "name": {
+        "original": "Example Ensemble (demo)"
+      }
+    },
+    {
+      "id": "demo-p3",
+      "kind": "ensemble",
+      "name": {
+        "original": "デモ・アンサンブル"
+      }
+    },
+    {
+      "id": "demo-p4",
+      "kind": "ensemble",
+      "name": {
+        "original": "Sample String Quartet (demo)"
+      }
+    },
+    {
+      "id": "demo-p5",
+      "kind": "ensemble",
+      "name": {
+        "original": "Demo Festival Orchestra"
+      }
+    }
+  ]
+}

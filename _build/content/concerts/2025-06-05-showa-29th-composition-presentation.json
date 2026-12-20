@@ -1,0 +1,29 @@
+{
+  "slug": "2025-06-05-showa-29th-composition-presentation",
+  "id": "c-2025-06-05-showa",
+  "title": {
+    "original": "第29回作曲作品発表",
+    "originalLang": "ja"
+  },
+  "start": {
+    "date": "2025-06-05",
+    "time": null
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "v-showa",
+  "eventType": [
+    "university"
+  ],
+  "performances": [
+    {
+      "work": "w-yh3",
+      "premiere": "world"
+    }
+  ],
+  "ticketUrl": "https://teket.jp/12682/50623",
+  "status": "confirmed",
+  "visibility": "public",
+  "source": "Old site /yh3/ (premiere line and ticket link).",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

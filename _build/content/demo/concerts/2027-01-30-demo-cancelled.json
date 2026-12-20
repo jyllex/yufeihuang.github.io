@@ -1,0 +1,31 @@
+{
+  "slug": "2027-01-30-demo-cancelled",
+  "id": "demo-c1",
+  "title": {
+    "original": "Demo concert D — cancelled state"
+  },
+  "start": {
+    "date": "2027-01-30",
+    "time": "15:00"
+  },
+  "doors": "14:30",
+  "timeZone": "Asia/Tokyo",
+  "venue": "demo-v1",
+  "eventType": [
+    "university"
+  ],
+  "performances": [
+    {
+      "work": "w-yh5",
+      "performers": [
+        "demo-p2"
+      ]
+    }
+  ],
+  "status": "cancelled",
+  "ticketStatus": "none",
+  "visibility": "public",
+  "demo": true,
+  "review": "approved",
+  "updated": "2026-12-20"
+}

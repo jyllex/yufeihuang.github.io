@@ -1,0 +1,28 @@
+{
+  "slug": "2027-06-12-demo-postponed",
+  "id": "demo-c6",
+  "title": {
+    "original": "Demo concert F — postponed, no new date"
+  },
+  "start": {
+    "date": "2027-06-12",
+    "time": "18:00"
+  },
+  "timeZone": "Europe/Berlin",
+  "venue": "demo-v3",
+  "eventType": [],
+  "performances": [
+    {
+      "work": "w-anatomy-of-otherwise",
+      "performers": [
+        "demo-p2"
+      ]
+    }
+  ],
+  "ticketStatus": "none",
+  "status": "postponed",
+  "visibility": "public",
+  "demo": true,
+  "review": "approved",
+  "updated": "2026-12-20"
+}

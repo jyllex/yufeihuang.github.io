@@ -1,0 +1,26 @@
+{
+  "slug": "ringdown",
+  "id": "w-ringdown",
+  "title": {
+    "original": "RINGDOWN"
+  },
+  "year": 2026,
+  "duration": null,
+  "players": [
+    {
+      "instrument": "bassoon"
+    },
+    {
+      "instrument": "piano"
+    }
+  ],
+  "categories": [
+    "duo"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "source": "Brief §33: bassoon and piano, 2026. NB earlier chats describe RINGDOWN as a piece for prepared piano and six players; check.",
+  "moduleIdea": "Excite a string and watch the vibration decay (brief §12.2). Not started.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import concert_row, placeholder with context %}
+{% block main %}
+{% set A = S.about %}
+<div class="wrap about-head">
+  <h1 class="page-title">{{ p.t('about.title') }}</h1>
+</div>
+<div class="wrap about-grid">
+  <figure class="about-portrait">
+    {{ p.picture(A.portrait.file, p.text(A.portrait.alt), sizes='(min-width: 1000px) 46vw, 94vw', widths=(640, 1200, 1800), lazy=False) }}
+    {% if A.portrait.credit %}<figcaption>{{ p.t('about.photoCredit') }}: {{ A.portrait.credit }}</figcaption>{% endif %}
+  </figure>
+  <div class="about-intro">
+    {% if A.intro.review == 'approved' or p.preview %}
+    {% if A.intro.review == 'draft' %}<p class="draft-note"><span class="flag flag-draft">{{ p.t('misc.draftShort') }}</span></p>{% endif %}
+    <div class="prose prose-large">{{ p.L(A.intro.text, block=True) }}</div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="wrap about-sections">
+  {% if (A.education.review == 'approved' or p.preview) and A.education['items'] %}
+  <section class="band-grid about-sec">
+    <h2 class="band-label">{{ p.t('about.education') }}{% if A.education.review == 'draft' %}<span class="flag flag-draft">{{ p.t('misc.draftShort') }}</span>{% endif %}</h2>
+    <ul class="cv-list">{% for e in A.education['items'] %}<li><span class="cv-year num">{{ e.years or '' }}</span><span>{{ p.L(e.text) }}</span></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+  {% if (A.teachers.review == 'approved' or p.preview) %}{% if A.teachers['items'] %}
+  <section class="band-grid about-sec">
+    <h2 class="band-label">{{ p.t('about.teachers') }}</h2>
+    <ul class="cv-list">{% for e in A.teachers['items'] %}<li><span></span><span>{{ p.L(e.text) }}</span></li>{% endfor %}</ul>
+  </section>
+  {% else %}<div class="band-grid about-sec"><span class="band-label">{{ p.t('about.teachers') }}</span>{{ placeholder(p, 'Teachers — not supplied yet (content/about.json).') }}</div>{% endif %}{% endif %}
+
+  {% if (A.awards.review == 'approved' or p.preview) and A.awards['items'] %}
+  <section class="band-grid about-sec">
+    <h2 class="band-label">{{ p.t('about.awards') }}{% if A.awards.review == 'draft' %}<span class="flag flag-draft">{{ p.t('misc.draftShort') }}</span>{% endif %}</h2>
+    <ul class="cv-list">{% for e in A.awards['items'] %}<li><span class="cv-year num">{{ e.year }}</span><span>{{ p.L(e.text) }}</span></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% set hist = S.past()|rejectattr('status', 'equalto', 'cancelled')|list %}
+  {% if hist %}
+  <section class="band-grid about-sec">
+    <h2 class="band-label">{{ p.t('about.performances') }}</h2>
+    <div>
+      <ol class="concert-rows is-history is-compact">{% for c in hist[:6] %}{{ concert_row(p, c) }}{% endfor %}</ol>
+      <p class="more"><a href="{{ p.href('/concerts/') }}">{{ p.t('about.allConcerts') }}</a></p>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="band-grid about-sec" id="materials">
+    <h2 class="band-label">{{ p.t('about.materials') }}</h2>
+    <div class="materials">
+      <dl class="facts">
+        <dt>{{ p.t('about.name') }}</dt><dd>{{ p.L(A.materials.pronunciation) }}</dd>
+        <dt>{{ p.t('about.biographies') }}</dt>
+        <dd>
+          {% for bio in A.materials.biographies %}
+            {% if bio.text and (bio.review == 'approved' or p.preview) %}
+            <details class="bio" data-component="copy"><summary>{{ p.L(bio.label) }}</summary><div class="prose">{{ p.L(bio.text, block=True) }}</div></details>
+            {% else %}{{ placeholder(p, (bio.label.en) ~ ' — not written yet. Kept separate from the casual introduction above, in English, Japanese and Chinese.') }}{% endif %}
+          {% endfor %}
+        </dd>
+        <dt>{{ p.t('about.worksList') }}</dt><dd><a href="{{ p.href('/about/works-list/') }}">{{ p.t('about.worksList') }}</a> <span class="quiet">({{ p.t('about.printable') }})</span></dd>
+        <dt>{{ p.t('about.performanceList') }}</dt><dd><a href="{{ p.href('/about/performances/') }}">{{ p.t('about.performanceList') }}</a> <span class="quiet">({{ p.t('about.printable') }})</span></dd>
+        <dt>{{ p.t('about.photos') }}</dt><dd>{% for ph in A.materials.photos if ph.review == 'approved' %}<a href="{{ p.asset(ph.file) }}" download>{{ p.L(ph.label) }}</a>{% if ph.credit %} <span class="quiet">{{ p.t('about.photoCredit') }}: {{ ph.credit }}</span>{% endif %}{% endfor %}
+          {% if not A.materials.photos[0].credit %}{{ placeholder(p, 'Photographer credit for the portrait — not supplied yet.') }}{% endif %}</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band-grid about-sec">
+    <h2 class="band-label">{{ p.t('nav.contact') }}</h2>
+    <p><a href="mailto:{{ S.site.email }}">{{ S.site.email }}</a> <span class="more-sep"></span><a href="{{ p.href('/contact/') }}">{{ p.t('contact.title') }}</a></p>
+  </section>
+</div>
+{% endblock %}

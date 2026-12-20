@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//yufeihuang.art//Concerts//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:c-2025-06-05-showa@yufeihuang.art
+DTSTAMP:20261220T013633Z
+LAST-MODIFIED:20261220T013633Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20250605
+DTEND;VALUE=DATE:20250606
+SUMMARY:第29回作曲作品発表
+LOCATION:Showa University of Music\, Kawasaki
+DESCRIPTION:Yufei Huang: String Quartet No. 1 (for string quartet) — Worl
+ d première\n\nTickets: https://teket.jp/12682/50623
+URL:https://www.yufeihuang.art/concerts/2025-06-05-showa-29th-composition-p
+ resentation/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

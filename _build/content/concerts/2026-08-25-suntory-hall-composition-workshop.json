@@ -1,0 +1,58 @@
+{
+  "slug": "2026-08-25-suntory-hall-composition-workshop",
+  "id": "c-2026-08-25-suntory",
+  "title": {
+    "original": "作曲ワークショップ×トークセッション",
+    "originalLang": "ja",
+    "en": "Music Composition Workshop and Talk Session"
+  },
+  "series": {
+    "original": "サントリーホール国際作曲委嘱シリーズNo.48（監修：細川俊夫）",
+    "originalLang": "ja",
+    "en": "Suntory Hall International Program for Music Composition No. 48 (Artistic Director: Toshio Hosokawa)"
+  },
+  "start": {
+    "date": "2026-08-25",
+    "time": "19:00"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "v-suntory-blue-rose",
+  "eventType": [
+    "festival",
+    "workshop"
+  ],
+  "performances": [
+    {
+      "work": "w-yh6",
+      "premiere": "world",
+      "performers": [
+        "p-maiko-matsuoka",
+        "p-sachiko-suda",
+        "p-aki-kitajima"
+      ]
+    }
+  ],
+  "organizer": {
+    "name": {
+      "original": "サントリーホール",
+      "originalLang": "ja"
+    },
+    "url": "https://www.suntory.co.jp/suntoryhall/"
+  },
+  "officialUrl": "https://www.suntory.co.jp/suntoryhall/schedule/detail/20260825_S_3.html",
+  "status": "confirmed",
+  "visibility": "public",
+  "flyer": {
+    "file": "media/img/event-suntory-2026.jpg",
+    "description": {
+      "en": "Programme page: Theme Composer Luca Francesconi, Suntory Hall International Program for Music Composition No. 48 (Artistic Director: Toshio Hosokawa). Tuesday 25 August 2026, 19:00, Blue Rose. Music Composition Workshop and Talk Session. Part 1: Francesconi × Hosokawa talk. Part 2: workshop with performances of three selected pieces, including Visceral Mechanics by Huang Yufei. Violin Maiko Matsuoka, viola Sachiko Suda, cello Aki Kitajima; interpreter Yukako Inoue."
+    }
+  },
+  "source": "Old site, diary post, and the programme page (media/img/event-suntory-2026.jpg): official Japanese and English titles, 19:00, Blue Rose, performers.",
+  "review": "approved",
+  "updated": "2026-12-20",
+  "programme": {
+    "en": "Part 1: Luca Francesconi × Toshio Hosokawa, talk session.\nPart 2: Workshop by call for scores, with performances — Ayaka Yamao, *The Cage of Ideals* for cello solo; Aoi Kondo, *Slip Down* for violin and viola; Yufei Huang, *Visceral Mechanics* for violin, viola and cello.\nInterpreter: Yukako Inoue.",
+    "ja": "第1部：ルカ・フランチェスコーニ×細川俊夫 トークセッション\n第2部：若手作曲家からの公募作品クリニック／実演付き — 山尾絢香『理想の檻』ソロ・チェロのための／近藤碧『スリップ・ダウン』ヴァイオリンとヴィオラのための／黄昱斐『ヴィセラル・メカニクス』ヴァイオリン、ヴィオラ、チェロのための\n通訳：井上裕佳子"
+  }
+}

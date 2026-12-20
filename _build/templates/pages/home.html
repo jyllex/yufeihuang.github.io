@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import concert_feature, concert_row, work_entry, glyph, placeholder, flags with context %}
+{% block main %}
+{% set home = S.site.home %}
+<section class="title-page wrap" aria-labelledby="name">
+  <div class="tp-name">
+    <h1 id="name" class="display" lang="en"><span>Yufei</span> <span>Huang</span></h1>
+    {% if p.lang == 'ja' %}
+    <p class="name-vertical" lang="ja"><ruby>黄昱斐<rp>（</rp><rt>コウ・イクヒ</rt><rp>）</rp></ruby></p>
+    {% else %}
+    <p class="name-vertical" lang="zh-Hans">黄昱斐</p>
+    {% endif %}
+  </div>
+  <div class="tp-intro">
+    <p class="intro">{{ p.L(home.intro) }}</p>
+    <ul class="tp-index">
+      <li><a href="{{ p.href('/works/') }}">{{ p.t('nav.works') }}</a></li>
+      <li><a href="{{ p.href('/concerts/') }}">{{ p.t('nav.concerts') }}</a></li>
+      <li><a href="{{ p.href('/about/') }}">{{ p.t('nav.about') }}</a></li>
+      <li><a href="{{ p.href('/contact/') }}">{{ p.t('nav.contact') }}</a></li>
+    </ul>
+  </div>
+  {% set vw = S.work_by_id.get(home.visual.work) %}
+  {% if vw and vw.fragment %}
+  <figure class="tp-plate plate">
+    <a href="{{ p.work_url(vw) }}" tabindex="-1" aria-hidden="true">{{ p.picture(vw.fragment.file, '', sizes='(min-width: 1100px) 640px, 92vw', widths=(640, 1000, 1600), keep_png=True, lazy=False, fetch_high=True, cls='notation') }}</a>
+    <figcaption><a href="{{ p.work_url(vw) }}">{{ p.L(vw.fragment.caption) }}</a></figcaption>
+  </figure>
+  {% endif %}
+</section>
+
+{% set up = S.upcoming() %}
+{% set featured = S.featured_concert() %}
+<section class="band band-concerts" aria-labelledby="h-concerts">
+  <div class="wrap band-grid">
+    {% if up %}
+    <h2 id="h-concerts" class="band-label">{{ p.t('home.upcoming') }}</h2>
+    <div class="band-body">
+      {% if featured %}{{ concert_feature(p, featured) }}{% endif %}
+      {% set others = up|reject('equalto', featured)|list %}
+      {% if others %}
+      <ol class="concert-rows">
+        {% for c in others[:4] %}{{ concert_row(p, c) }}{% endfor %}
+      </ol>
+      {% endif %}
+      <p class="more"><a href="{{ p.href('/concerts/') }}">{{ p.t('home.allConcerts') }}</a><span class="more-sep"></span><a href="{{ p.href('/concerts/subscribe/') }}">{{ p.t('concerts.subscribe') }}</a></p>
+    </div>
+    {% else %}
+    {% set recent = S.recent_concert() %}
+    <h2 id="h-concerts" class="band-label">{{ p.t('home.recent') if recent else p.t('home.upcoming') }}</h2>
+    <div class="band-body">
+      {% if recent %}
+      <ol class="concert-rows">{{ concert_row(p, recent) }}</ol>
+      {% endif %}
+      <p class="quiet">{{ p.t('concerts.none') }} <a href="{{ p.href('/concerts/subscribe/') }}">{{ p.t('concerts.subscribe') }}</a></p>
+      <p class="more"><a href="{{ p.href('/concerts/') }}">{{ p.t('home.allConcerts') }}</a></p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-works">
+  <div class="wrap band-grid">
+    <h2 id="h-works" class="band-label">{{ p.t('home.selected') }}</h2>
+    <div class="band-body">
+      <ol class="contents">
+        {% for w in S.featured_works()[:6] %}{{ work_entry(p, w) }}{% endfor %}
+      </ol>
+      <p class="legend">{{ glyph('interactive', '') }} {{ p.t('legend.interactive') }}</p>
+      <p class="more"><a href="{{ p.href('/works/') }}">{{ p.t('home.catalogue') }}</a></p>
+    </div>
+  </div>
+</section>
+
+{% set news = S.news[:home.newsCount] %}
+{% if news %}
+<section class="band" aria-labelledby="h-news">
+  <div class="wrap band-grid">
+    <h2 id="h-news" class="band-label">{{ p.t('home.news') }}</h2>
+    <div class="band-body">
+      <ol class="news">
+        {% for n in news %}
+        {% set c = S.concert_by_id.get(n.concert) if n.concert else None %}
+        {% set tx = S.text_by_slug.get(n.text_ref) if n.text_ref else None %}
+        <li>
+          <time datetime="{{ n.date }}">{{ p.date_short(n.date) }}</time>
+          <p>{% if tx %}<a href="{{ p.text_url(tx) }}">{{ p.L(n.text) }}</a>{% elif c %}<a href="{{ p.concert_url(c) }}">{{ p.L(n.text) }}</a>{% elif n.href %}<a href="{{ n.href }}">{{ p.L(n.text) }}</a>{% else %}{{ p.L(n.text) }}{% endif %}{{ flags(p, n) }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

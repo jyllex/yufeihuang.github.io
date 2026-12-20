@@ -1,0 +1,73 @@
+{
+  "slug": "higurashi",
+  "id": "w-higurashi",
+  "legacy": [
+    "/higurashi/"
+  ],
+  "title": {
+    "original": "Higurashi",
+    "alt": {
+      "text": "ひぐらし",
+      "lang": "ja"
+    }
+  },
+  "form": {
+    "en": "EP for solo guitar",
+    "ja": "ギター・ソロEP",
+    "zh": "吉他独奏EP"
+  },
+  "year": 2023,
+  "duration": null,
+  "players": [
+    {
+      "instrument": "guitar"
+    }
+  ],
+  "categories": [
+    "popular",
+    "solo"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "cover": {
+    "file": "media/img/higurashi-cover.jpg",
+    "alt": {
+      "en": "Higurashi EP cover",
+      "ja": "EP「ひぐらし」のジャケット",
+      "zh": "EP《ひぐらし》封面"
+    }
+  },
+  "movements": [
+    {
+      "title": "I. お花見",
+      "lang": "ja"
+    },
+    {
+      "title": "II. 宵闇",
+      "lang": "ja"
+    },
+    {
+      "title": "III. 星空",
+      "lang": "ja"
+    }
+  ],
+  "notes": {
+    "en": "**I. <ja>お花見</ja>**\nThe rain has passed. Petals fall. The evening wind is clear.\nEven if life now is unbearably full of regret, one learns to passively savor the present — only because what lies ahead seems even more painful.\nFour years from now, he will remember nothing but the blossoms still blooming there, and how they lay together on the grass.\nThose who came to see the flowers may never have truly stayed.\n\n**II. <ja>宵闇</ja>**\nIt is the perfect hour to be swallowed by a borrowed identity.\nEven if the future remains uncertain, in this moment he need not wander amid false optimism.\nPerhaps his cheerfulness is genuine — perhaps not.\nYet he has never once doubted the beauty of the setting sky.\n\n**III. <ja>星空</ja>**\nThe constellations here are unlike the sea.\nFor what he loves has never been the silence that invites deep thought,\nbut rather the noise that can dissolve itself into silence.",
+    "ja": "**I. お花見**\nたとえ今の人生が残念なものであっても 未来はもっと苦しいからと、常に受動的に今を楽しむ あと4年もすれば、桜がまだ満開で芝生の上に転がっていたことだけを思い出すだろう 花見客は、ここで立ち止まったかもしれない\n\n**II. 宵闇**\n虚飾に溺れるには絶好のタイミング 未来は未知数だが、この際、見せかけの楽観でさまよう必要はないだろう 彼の楽観主義は、心から出たものなのか、そうでないのか？ いずれにせよ、彼は夕焼けの美しさを疑うことはない\n\n**III. 星空**\nここでは、星と海は別物。 決して彼が好むような瞑想的な静かさではなく、 静寂の中に溶け込むことができる喧騒だった。"
+  },
+  "videos": [
+    {
+      "youtube": "0HLTtMi6Wbg",
+      "title": "お花見 — music video",
+      "lang": "ja"
+    },
+    {
+      "youtube": "t-i3m8OXOjc",
+      "title": "宵闇 — music video",
+      "lang": "ja"
+    }
+  ],
+  "source": "Old site /higurashi/. No video for 星空 yet.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

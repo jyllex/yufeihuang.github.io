@@ -1,0 +1,132 @@
+{# ------------------------------------------------------------ small marks #}
+{% macro glyph(kind, label) -%}
+{%- if kind == 'recording' -%}
+<svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label="{{ label }}"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg>
+{%- elif kind == 'score' -%}
+<svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="{{ label }}"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg>
+{%- elif kind == 'interactive' -%}
+<svg class="glyph glyph-int" viewBox="0 0 12 12" role="img" aria-label="{{ label }}"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/></svg>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro flags(p, item) -%}
+{%- if item.demo %}<span class="flag flag-demo" title="{{ p.t('misc.demo') }}">{{ p.t('misc.demoShort') }}</span>{% endif -%}
+{%- if p.preview and item.review == 'draft' %}<span class="flag flag-draft" title="{{ p.t('misc.draft') }}">{{ p.t('misc.draftShort') }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro placeholder(p, text) -%}
+{% if p.preview %}<p class="placeholder"><span class="placeholder-tag">{{ p.t('misc.placeholder') }}</span> {{ text }}</p>{% endif %}
+{%- endmacro %}
+
+{# ------------------------------------------------------------ concerts #}
+{% macro concert_place(p, c, with_city=True) -%}
+{%- set v = S.venues.get(c.venue) if c.venue else None -%}
+{%- if v -%}<span class="venue">{{ p.name_of(v.name) }}</span>{% if with_city and v.city %}<span class="city">{{ p.L(v.city) }}</span>{% endif %}
+{%- elif c.online -%}<span class="venue">{{ p.t('event.online') }}</span>{%- endif -%}
+{%- endmacro %}
+
+{% macro concert_time(p, c) -%}
+{%- set t = c._t -%}
+{%- if t.start %}{% if c.doors %}{{ p.t('event.doors') }} {{ c.doors }}{{ ' / ' if p.lang != 'en' else ', ' }}{% endif %}{{ p.t('event.start') }} {{ t.start.strftime('%H:%M') }}{% if t.end and not t.multi_day %}–{{ t.end.strftime('%H:%M') }}{% endif %}
+{%- elif not t.multi_day %}{{ p.t('event.timeTba') }}{% endif -%}
+{%- endmacro %}
+
+{% macro status_label(p, c) -%}
+{%- if c.status == 'cancelled' -%}<span class="status status-alert">{{ p.t('event.status.cancelled') }}</span>
+{%- elif c.status == 'postponed' -%}<span class="status status-alert">{{ p.t('event.status.postponed') }}</span>
+{%- elif c.status == 'tentative' -%}<span class="status">{{ p.t('event.status.tentative') }}</span>
+{%- elif c._past -%}
+{%- elif c.ticketStatus and c.ticketStatus not in ('none', 'unknown') -%}<span class="status{{ ' status-accent' if c.ticketStatus in ('on-sale', 'reservations-open') else '' }}">{{ p.t('ticket.' ~ c.ticketStatus) }}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro concert_works(p, c, link=True) -%}
+<ul class="perf-list">
+{% for perf in c.performances %}{% set w = S.work_by_id.get(perf.work) %}{% if w %}
+  <li>{% if link %}<a href="{{ p.work_url(w) }}">{{ p.work_title(w) }}</a>{% else %}{{ p.work_title(w) }}{% endif %}<span class="perf-for">{{ p.for_text(w) }}</span>{% if perf.premiere %}<span class="perf-premiere">{{ p.t('event.premiere.' ~ perf.premiere) }}</span>{% endif %}
+  {% set ps = S.performers_of(perf) %}{% if ps %}<span class="perf-who">{% for x in ps %}{{ p.name_of(x.name) }}{{ ', ' if not loop.last }}{% endfor %}</span>{% endif %}</li>
+{% endif %}{% endfor %}
+</ul>
+{%- endmacro %}
+
+{% macro cal_menu(p, c) -%}
+{%- set links = b.calendar_links[c.id] -%}
+<details class="menu">
+  <summary>{{ p.t('event.addToCalendar') }}</summary>
+  <ul class="menu-list">
+    <li><a href="{{ p.concert_ics(c) }}" download>{{ p.t('cal.apple') }}</a></li>
+    <li><a href="{{ links.google }}" rel="noopener">{{ p.t('cal.google') }}</a></li>
+    <li><a href="{{ links.outlook }}" rel="noopener">{{ p.t('cal.outlook') }}</a></li>
+    <li><a href="{{ p.concert_ics(c) }}" download>{{ p.t('cal.ics') }}</a></li>
+  </ul>
+</details>
+{%- endmacro %}
+
+{% macro maps_menu(p, c) -%}
+{%- set v = S.venues.get(c.venue) if c.venue else None -%}
+{%- if v and v.mapsQuery -%}
+<details class="menu">
+  <summary>{{ p.t('event.directions') }}</summary>
+  <ul class="menu-list">
+    <li><a href="https://www.google.com/maps/search/?api=1&amp;query={{ v.mapsQuery|urlencode }}" rel="noopener">{{ p.t('maps.google') }}</a></li>
+    <li><a href="https://maps.apple.com/?q={{ v.mapsQuery|urlencode }}" rel="noopener">{{ p.t('maps.apple') }}</a></li>
+  </ul>
+</details>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro date_block(p, c, big=True) -%}
+{%- set t = c._t -%}
+<time class="date-block" datetime="{{ (t.start or t.start_date).isoformat() }}">
+  <span class="db-day">{{ t.start_date.day }}{% if t.multi_day %}–{% if t.end_date.month != t.start_date.month %}<br>{% endif %}{{ t.end_date.day }}{% endif %}</span>
+  <span class="db-month">{% if p.lang == 'en' %}{{ p.month(t.start_date.month) }}{% if t.multi_day and t.end_date.month != t.start_date.month %}–{{ p.month(t.end_date.month, True) }}{% endif %} {{ t.start_date.year }}{% else %}{{ t.start_date.year }}年{{ t.start_date.month }}月{% endif %}</span>
+  <span class="db-weekday">{{ p.weekday(t.start_date) }}{% if t.start %}{{ ', ' if p.lang == 'en' else '　' }}{{ t.start.strftime('%H:%M') }}{% endif %}</span>
+</time>
+{%- endmacro %}
+
+{% macro concert_feature(p, c, heading='h3') -%}
+{%- set t = c._t -%}
+<article class="concert-feature{{ ' is-cancelled' if c.status == 'cancelled' else '' }}{{ ' has-flyer' if c.flyer else '' }}" data-end="{{ t.last.isoformat() }}">
+  {{ date_block(p, c) }}
+  <div class="cf-body">
+    <{{ heading }} class="cf-title"><a href="{{ p.concert_url(c) }}">{{ p.name_of(c.title) }}</a>{{ flags(p, c) }}</{{ heading }}>
+    <p class="cf-place">{{ concert_place(p, c) }}</p>
+    {{ concert_works(p, c) }}
+    <p class="cf-status">{{ status_label(p, c) }}</p>
+    <div class="actions">
+      {% if c.ticketUrl and not c._past and c.status not in ('cancelled', 'postponed') %}<a class="action action-primary" href="{{ c.ticketUrl }}" rel="noopener">{{ p.t('event.tickets') }}</a>{% endif %}
+      {% if c.status != 'cancelled' %}{{ cal_menu(p, c) }}{% endif %}
+      <a class="action" href="{{ p.concert_url(c) }}">{{ p.t('event.details') }}</a>
+    </div>
+  </div>
+  {% if c.flyer %}
+  <a class="cf-flyer" href="{{ p.concert_url(c) }}" tabindex="-1" aria-hidden="true">{{ p.picture(c.flyer.file, '', sizes='(min-width: 900px) 220px, 40vw', widths=(320, 640)) }}</a>
+  {% endif %}
+</article>
+{%- endmacro %}
+
+{% macro concert_row(p, c) -%}
+{%- set t = c._t -%}
+<li class="concert-row{{ ' is-cancelled' if c.status == 'cancelled' else '' }}{{ ' is-past' if c._past else '' }}" data-end="{{ t.last.isoformat() }}" data-works="{{ c.performances|map(attribute='work')|join(' ') }}">
+  <time class="cr-date" datetime="{{ (t.start or t.start_date).isoformat() }}"><span class="cr-day">{{ t.start_date.day }}{% if t.multi_day %}–{{ t.end_date.day }}{% endif %}</span><span class="cr-month">{{ p.month(t.start_date.month, True) if p.lang == 'en' else p.month(t.start_date.month) }}{% if p.lang == 'en' %} {{ t.start_date.year }}{% else %} {{ t.start_date.year }}{% endif %}</span><span class="cr-weekday">{{ p.weekday(t.start_date, True) }}</span></time>
+  <div class="cr-main">
+    <a class="cr-title" href="{{ p.concert_url(c) }}">{{ p.name_of(c.title) }}</a>{{ flags(p, c) }}
+    <span class="cr-works">{% for perf in c.performances %}{% set w = S.work_by_id.get(perf.work) %}{% if w %}{{ p.work_title(w, False) }}{% if perf.premiere %} <span class="cr-premiere">({{ p.t('event.premiere.' ~ perf.premiere) }})</span>{% endif %}{{ p.t('misc.listSep') if not loop.last }}{% endif %}{% endfor %}</span>
+  </div>
+  <div class="cr-place">{{ concert_place(p, c) }}</div>
+  <div class="cr-status">{{ status_label(p, c) }}</div>
+</li>
+{%- endmacro %}
+
+{# ------------------------------------------------------------ works #}
+{% macro work_entry(p, w, show_year=True) -%}
+<li class="entry">
+  {% if show_year %}<span class="e-year">{{ w.year or '' }}</span>{% endif %}
+  <span class="e-main">
+    <a class="e-title" href="{{ p.work_url(w) }}">{{ p.work_title(w) }}</a>{% if w._interactive %} {{ glyph('interactive', p.t('legend.interactive')) }}{% endif %}{{ flags(p, w) }}
+    <span class="e-for">{{ p.instrumentation(w) }}</span>
+  </span>
+  <span class="e-leader" aria-hidden="true"></span>
+  <span class="e-dur">{{ p.dur(w) or '' }}</span>
+</li>
+{%- endmacro %}

@@ -1,0 +1,55 @@
+{
+  "slug": "8-variations-in-c-minor",
+  "id": "w-yh1",
+  "catalogue": "YH.1",
+  "legacy": [
+    "/yh1/"
+  ],
+  "title": {
+    "original": "8 Variations in C minor"
+  },
+  "year": 2024,
+  "duration": {
+    "seconds": 420,
+    "approx": true
+  },
+  "players": [
+    {
+      "instrument": "piano"
+    }
+  ],
+  "categories": [
+    "solo"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "notes": {
+    "en": "The piece is built upon a chorale-style four-part harmony in binary form.\n\n**Variation I: “Clockwork” – C minor**\nThe harmony is expanded with arpeggios of chord tones in the alto, accompanied by a G drone to evoke the ticking of a mechanical clock, setting a time-traveling mood.\n\n**Variation II: “Divinity” – C minor**\nIn the style of an invention, this variation extends the theme through counterpoint, forming a *call-and-response* dialogue.\n\n**Variation III: “Knight” – A minor**\nThe theme is lengthened, with the left hand in motion through extensive use of passing tones, appoggiaturas, and embellishing tones. The roles of the hands reverse in the second half.\n\n**Variation IV: “Fate’s Tapestry” – A minor**\nThe theme motif is presented mainly in staccato, with harmonic expansion through octaves and the use of embellishing tones and passing tones in both voices.\n\n**Variation V: “Serenade” – A minor**\nStyled after a Venetian barcarolle, the left hand provides a drifting accompaniment, while the right hand interprets the theme in a lyrical, voice-like manner.\n\n**Variation VI: “Mazurka” – F major**\nRhythmic elements of a Polish mazurka dance, with grace notes added to extend the theme and enhance the dance-like quality.\n\n**Variation VII: “Radiance”**\nThe motif is transposed to the whole-tone scale, creating ethereal tension through interwoven thirds and augmented fourths. The thirds are softened, while dissonance is heightened through dynamic shifts and accented diminished fifths.\n\n**Variation VIII: “Flame”**\nA percussive and intense extension of minor harmony, based on harmony axis theory. In the second part, a drone over the Neapolitan chord emphasizes the fiery effect with minor seconds."
+  },
+  "recordings": [
+    {
+      "id": "r-yh1-buksha",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": null,
+      "credit": {
+        "en": "Recorded by Maryna Buksha, piano."
+      },
+      "visibility": "public"
+    }
+  ],
+  "scores": [
+    {
+      "id": "s-yh1",
+      "kind": "full",
+      "file": "s/240826_8-Variations-in-C-minor_YH1-Full-score-Full-score.pdf",
+      "pages": 14,
+      "download": true,
+      "visibility": "public"
+    }
+  ],
+  "source": "Text and details from the old yufeihuang.art page /yh1/. The score's cover reads “Variation in C minor — Lament”.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

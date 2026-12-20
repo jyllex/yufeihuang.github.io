@@ -1,0 +1,55 @@
+{
+  "slug": "the-fourfold-prison",
+  "id": "w-yh5",
+  "catalogue": "YH.5",
+  "legacy": [
+    "/yh5/"
+  ],
+  "title": {
+    "original": "The Fourfold Prison"
+  },
+  "year": 2025,
+  "duration": {
+    "seconds": 420,
+    "approx": true
+  },
+  "players": [
+    {
+      "instrument": "flute"
+    },
+    {
+      "instrument": "piano"
+    }
+  ],
+  "categories": [
+    "duo"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "featured": 3,
+  "fragment": {
+    "file": "media/fragments/fourfold-prison-system-1.png",
+    "caption": {
+      "en": "The Fourfold Prison, bars 1–6",
+      "ja": "The Fourfold Prison 第1–6小節",
+      "zh": "The Fourfold Prison 第1–6小节"
+    }
+  },
+  "notes": {
+    "en": "*The Fourfold Prison* grew out of a feeling that composition could become a kind of confinement. The restriction was not necessarily external; it came from the accumulation of expectation, self-consciousness, habit, and the persistent awareness of what a piece might be supposed to become. What should have been an act of freedom could instead begin to feel like moving within invisible walls.\n\nThe work began with four closely spaced notes found at the piano. Their compressed sonority suggested something physically enclosed: dense, tense, and unable to fully open. These four notes became the central image of the piece — a small harmonic space from which the music continually attempts to escape.\n\nAcross the work, this material is stretched, displaced, fragmented, and pushed toward different registers and timbres. At times the music seems to widen the boundaries of its enclosure; at others, it contracts into near-stillness. Moments of delicacy and suspension coexist with sudden pressure and accumulation, as if the same confined space were being experienced from different psychological distances.\n\nThe title does not refer to a literal prison, but to a state in which freedom and limitation become difficult to separate. The music searches for release, yet each attempt at escape remains shaped by the structure it is trying to leave behind.",
+    "ja": "*The Fourfold Prison* は、作曲という行為が次第に「閉じ込められた状態」へ変わっていく感覚から生まれた。その制約は外から与えられるものではなく、期待、自意識、習慣、そして作品が「こうあるべきだ」という感覚の積み重ねによって生じる。本来は自由であるはずの創作が、いつの間にか見えない壁の内側を動き続けるように感じられる。\n\n作品の出発点となったのは、ピアノ上で偶然見つけた密集した4つの音。その圧縮された響きに、緊張と閉塞の感覚を見出した。この4音は作品全体を貫く核となり、引き伸ばされ、ずらされ、断片化されながら、さまざまな音域や音色へ姿を変えていく。\n\n音楽はその閉じられた空間から抜け出そうとし続ける。しかし、その「逃れようとする動き」さえ、出発点となった構造によって形づくられている。\n\nタイトルの「Prison」は文字通りの監獄ではなく、自由と制約の境界が曖昧になった状態を示している。"
+  },
+  "scores": [
+    {
+      "id": "s-yh5",
+      "kind": "full",
+      "file": "s/05_full-score.pdf",
+      "pages": 16,
+      "download": true,
+      "visibility": "public"
+    }
+  ],
+  "source": "Programme note and ca. 7′ from the published score (s/05_full-score.pdf). The old site said 6 min and had an older note.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

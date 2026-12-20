@@ -1,0 +1,29 @@
+{
+  "_about": "Instruments the catalogue knows. 'aliases' are what a visitor might type in the ensemble search (any language). 'transposition' is informational only. Instruments are never treated as interchangeable unless listed in 'substitutes' explicitly.",
+  "instruments": [
+    {"id": "flute", "family": "woodwind", "order": 10, "name": {"en": "flute", "ja": "フルート", "zh": "长笛"}, "aliases": ["fl", "fl.", "flute", "flutes", "flauto", "flöte", "フルート", "长笛"]},
+    {"id": "piccolo", "family": "woodwind", "order": 11, "name": {"en": "piccolo", "ja": "ピッコロ", "zh": "短笛"}, "aliases": ["picc", "picc.", "piccolo", "ピッコロ", "短笛"]},
+    {"id": "alto-flute", "family": "woodwind", "order": 12, "name": {"en": "alto flute", "ja": "アルト・フルート", "zh": "中音长笛"}, "aliases": ["afl", "alto flute", "アルトフルート", "中音长笛"], "transposition": "G"},
+    {"id": "oboe", "family": "woodwind", "order": 20, "name": {"en": "oboe", "ja": "オーボエ", "zh": "双簧管"}, "aliases": ["ob", "ob.", "oboe", "オーボエ", "双簧管"]},
+    {"id": "english-horn", "family": "woodwind", "order": 21, "name": {"en": "cor anglais", "ja": "コーラングレ", "zh": "英国管"}, "aliases": ["eh", "ca", "cor anglais", "english horn", "イングリッシュホルン", "コーラングレ", "英国管"], "transposition": "F"},
+    {"id": "clarinet", "family": "woodwind", "order": 30, "name": {"en": "clarinet", "ja": "クラリネット", "zh": "单簧管"}, "aliases": ["cl", "cl.", "clarinet", "clarinet in b-flat", "b-flat clarinet", "bb clarinet", "clarinette", "クラリネット", "单簧管"], "transposition": "B♭"},
+    {"id": "bass-clarinet", "family": "woodwind", "order": 32, "name": {"en": "bass clarinet", "ja": "バス・クラリネット", "zh": "低音单簧管"}, "aliases": ["bcl", "b. cl.", "bass clarinet", "バスクラリネット", "低音单簧管"], "transposition": "B♭"},
+    {"id": "bassoon", "family": "woodwind", "order": 40, "name": {"en": "bassoon", "ja": "ファゴット", "zh": "大管"}, "aliases": ["bsn", "bn", "bassoon", "fagott", "fagotto", "ファゴット", "バスーン", "大管", "巴松"]},
+    {"id": "contrabassoon", "family": "woodwind", "order": 41, "name": {"en": "contrabassoon", "ja": "コントラファゴット", "zh": "低音大管"}, "aliases": ["cbsn", "contrabassoon", "コントラファゴット", "低音大管"]},
+    {"id": "saxophone", "family": "woodwind", "order": 45, "name": {"en": "saxophone", "ja": "サクソフォン", "zh": "萨克斯管"}, "aliases": ["sax", "saxophone", "サックス", "サクソフォン", "萨克斯"]},
+    {"id": "horn", "family": "brass", "order": 50, "name": {"en": "horn", "ja": "ホルン", "zh": "圆号"}, "aliases": ["hn", "hn.", "horn", "french horn", "horn in f", "ホルン", "圆号"], "transposition": "F"},
+    {"id": "trumpet", "family": "brass", "order": 51, "name": {"en": "trumpet", "ja": "トランペット", "zh": "小号"}, "aliases": ["tpt", "trumpet", "トランペット", "小号"]},
+    {"id": "trombone", "family": "brass", "order": 52, "name": {"en": "trombone", "ja": "トロンボーン", "zh": "长号"}, "aliases": ["tbn", "trombone", "トロンボーン", "长号"]},
+    {"id": "tuba", "family": "brass", "order": 53, "name": {"en": "tuba", "ja": "テューバ", "zh": "大号"}, "aliases": ["tba", "tuba", "チューバ", "テューバ", "大号"]},
+    {"id": "percussion", "family": "percussion", "order": 60, "name": {"en": "percussion", "ja": "打楽器", "zh": "打击乐"}, "aliases": ["perc", "percussion", "打楽器", "パーカッション", "打击乐"]},
+    {"id": "piano", "family": "keyboard", "order": 70, "name": {"en": "piano", "ja": "ピアノ", "zh": "钢琴"}, "aliases": ["pf", "pno", "piano", "klavier", "ピアノ", "钢琴"]},
+    {"id": "guitar", "family": "plucked", "order": 75, "name": {"en": "guitar", "ja": "ギター", "zh": "吉他"}, "aliases": ["gtr", "guitar", "classical guitar", "ギター", "吉他"]},
+    {"id": "voice", "family": "voice", "order": 78, "name": {"en": "voice", "ja": "声", "zh": "人声"}, "aliases": ["voice", "soprano", "mezzo", "alto", "tenor", "baritone", "bass voice", "声", "人声"]},
+    {"id": "violin", "family": "strings", "order": 80, "name": {"en": "violin", "ja": "ヴァイオリン", "zh": "小提琴"}, "aliases": ["vn", "vln", "vl", "violin", "violins", "violine", "ヴァイオリン", "バイオリン", "小提琴"]},
+    {"id": "viola", "family": "strings", "order": 81, "name": {"en": "viola", "ja": "ヴィオラ", "zh": "中提琴"}, "aliases": ["va", "vla", "viola", "bratsche", "ヴィオラ", "ビオラ", "中提琴"]},
+    {"id": "cello", "family": "strings", "order": 82, "name": {"en": "cello", "ja": "チェロ", "zh": "大提琴"}, "aliases": ["vc", "vc.", "cello", "violoncello", "チェロ", "大提琴"]},
+    {"id": "double-bass", "family": "strings", "order": 83, "name": {"en": "double bass", "ja": "コントラバス", "zh": "低音提琴"}, "aliases": ["db", "cb", "kb", "double bass", "contrabass", "bass", "kontrabass", "コントラバス", "低音提琴"]},
+    {"id": "electronics", "family": "electronic", "order": 90, "name": {"en": "electronics", "ja": "エレクトロニクス", "zh": "电子"}, "aliases": ["electronics", "live electronics", "max/msp", "エレクトロニクス", "电子"]},
+    {"id": "orchestra", "family": "ensemble", "order": 100, "name": {"en": "orchestra", "ja": "オーケストラ", "zh": "管弦乐队"}, "aliases": ["orchestra", "orch", "オーケストラ", "管弦楽", "管弦乐", "管弦乐队"], "ensemble": true}
+  ]
+}

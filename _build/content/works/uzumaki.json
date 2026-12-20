@@ -1,0 +1,41 @@
+{
+  "slug": "uzumaki",
+  "id": "w-uzumaki",
+  "title": {
+    "original": "Uzumaki",
+    "alt": {
+      "text": "渦巻",
+      "lang": "ja"
+    }
+  },
+  "year": null,
+  "duration": {
+    "seconds": 240,
+    "approx": true
+  },
+  "players": [
+    {
+      "instrument": "violin",
+      "count": 2
+    },
+    {
+      "instrument": "viola"
+    },
+    {
+      "instrument": "cello"
+    }
+  ],
+  "categories": [
+    "chamber"
+  ],
+  "level": "A",
+  "visibility": "public",
+  "featured": 2,
+  "module": {
+    "id": "uzumaki",
+    "status": "prototype"
+  },
+  "source": "Brief §33: string quartet, approximately 4 minutes. Year not supplied.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

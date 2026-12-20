@@ -1,0 +1,126 @@
+{
+  "_about": "About page. Every block has 'review': only 'approved' blocks appear in production builds. Nothing here is published until the owner approves it.",
+  "portrait": {
+    "file": "media/img/hero.jpg",
+    "alt": {
+      "en": "Yufei Huang seated at a piano",
+      "ja": "ピアノの前に座る黄昱斐",
+      "zh": "坐在钢琴前的黄昱斐"
+    },
+    "credit": null,
+    "review": "approved"
+  },
+  "intro": {
+    "review": "draft",
+    "text": {
+      "en": "Hi, I’m Yufei.\n\nI’m from China and currently studying composition in Tokyo. I previously studied psychology and music at Cornell University.\n\nMost of the music I write is for acoustic instruments. I also occasionally work on arrangements, electronic music and music for animation.\n\nOutside of music, I like film photography, old mechanical things and video games.",
+      "ja": "こんにちは、黄昱斐（コウ・イクヒ）です。\n\n中国出身で、いまは東京で作曲を勉強しています。以前はコーネル大学で心理学と音楽を学びました。\n\n書いている曲の多くはアコースティック楽器のためのものです。ときどき編曲や電子音楽、アニメーションの音楽にも取り組んでいます。\n\n音楽以外では、フィルム写真、古い機械もの、ゲームが好きです。",
+      "zh": "你好，我是黄昱斐。\n\n我来自中国，现在在东京学习作曲。之前在康奈尔大学学习心理学和音乐。\n\n我写的音乐大多是为原声乐器而作，偶尔也做编曲、电子音乐和动画配乐。\n\n音乐之外，我喜欢胶片摄影、老式机械物件和电子游戏。"
+    }
+  },
+  "education": {
+    "review": "draft",
+    "items": [
+      {
+        "years": "2023",
+        "text": {
+          "en": "Cornell University, B.A. — psychology major, music minor",
+          "ja": "コーネル大学 学士課程修了（心理学専攻、音楽副専攻）",
+          "zh": "康奈尔大学 文学学士（心理学主修，音乐辅修）"
+        }
+      },
+      {
+        "years": null,
+        "text": {
+          "en": "Composition studies, Showa University of Music",
+          "ja": "昭和音楽大学にて作曲を学ぶ",
+          "zh": "于昭和音乐大学学习作曲"
+        }
+      },
+      {
+        "years": null,
+        "text": {
+          "en": "Graduate composition studies, Toho Gakuen School of Music (current)",
+          "ja": "桐朋学園大学大学院 作曲専攻（在学中）",
+          "zh": "桐朋学园大学 研究生 作曲专业（在读）"
+        }
+      }
+    ]
+  },
+  "teachers": {
+    "review": "draft",
+    "items": []
+  },
+  "awards": {
+    "review": "draft",
+    "items": [
+      {
+        "year": 2026,
+        "kind": "selection",
+        "text": {
+          "en": "Visceral Mechanics selected for the composition workshop of the Suntory Hall Summer Festival 2026 (Suntory Hall International Composition Commission Series No. 48)",
+          "ja": "《Visceral Mechanics》サントリーホール サマーフェスティバル 2026 作曲ワークショップ（サントリーホール国際作曲委嘱シリーズ No.48）選出",
+          "zh": "《Visceral Mechanics》入选 三得利音乐厅夏季音乐节 2026 作曲工作坊"
+        },
+        "concert": "c-2026-08-25-suntory"
+      },
+      {
+        "year": 2026,
+        "kind": "finalist",
+        "text": {
+          "en": "Nocturnal Misalignment // 03:47 AM, finalist, 43rd JSCM Composer Award (現音作曲新人賞)",
+          "ja": "《Nocturnal Misalignment // 03:47 AM》第43回現音作曲新人賞 本選入選",
+          "zh": "《Nocturnal Misalignment // 03:47 AM》第43届日本现代音乐协会作曲新人奖 决赛入围"
+        },
+        "concert": "c-2026-12-02-jscm"
+      }
+    ]
+  },
+  "collaborations": {
+    "review": "draft",
+    "items": []
+  },
+  "materials": {
+    "biographies": [
+      {
+        "id": "bio-short",
+        "label": {
+          "en": "Short biography",
+          "ja": "略歴（短）",
+          "zh": "简介（短）"
+        },
+        "text": null,
+        "review": "draft"
+      },
+      {
+        "id": "bio-full",
+        "label": {
+          "en": "Full biography",
+          "ja": "略歴（長）",
+          "zh": "简介（长）"
+        },
+        "text": null,
+        "review": "draft"
+      }
+    ],
+    "photos": [
+      {
+        "file": "media/img/hero.jpg",
+        "label": {
+          "en": "Portrait (landscape)"
+        },
+        "credit": null,
+        "review": "approved"
+      }
+    ],
+    "pronunciation": {
+      "en": "Yufei Huang. In Chinese 黄昱斐 (Huáng Yùfěi); in Japanese read コウ・イクヒ.",
+      "ja": "黄昱斐（コウ・イクヒ）。中国語では Huáng Yùfěi、英語表記は Yufei Huang。",
+      "zh": "黄昱斐（Huáng Yùfěi），英文 Yufei Huang，日文读音 コウ・イクヒ。",
+      "_draft": [
+        "ja",
+        "zh"
+      ]
+    }
+  }
+}

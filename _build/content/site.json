@@ -1,0 +1,172 @@
+{
+  "_about": "Site-wide settings. Text in {en, ja, zh} objects; '_draft' lists languages whose text is an unapproved draft (shown in preview builds only; production falls back to English).",
+  "name": {
+    "en": "Yufei Huang",
+    "zh": "黄昱斐",
+    "jaReading": "コウ・イクヒ",
+    "pinyin": "Huáng Yùfěi"
+  },
+  "url": "https://www.yufeihuang.art",
+  "email": "info@yufeihuang.art",
+  "languages": [
+    "en",
+    "ja",
+    "zh"
+  ],
+  "defaultLanguage": "en",
+  "timeZone": "Asia/Tokyo",
+  "social": [
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/yufei.huang_composer/"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@yufeihuang.composer"
+    }
+  ],
+  "home": {
+    "intro": {
+      "en": "I’m a composition student currently living in Tokyo. Here are some of the things I’ve been working on.",
+      "ja": "東京で作曲を勉強している学生です。最近取り組んでいるものを、ここにまとめています。",
+      "zh": "我是一名在东京学习作曲的学生。这里是我最近在做的一些东西。",
+      "_draft": [
+        "ja",
+        "zh"
+      ]
+    },
+    "visual": {
+      "kind": "fragment",
+      "work": "w-yh6"
+    },
+    "featuredConcert": null,
+    "featuredWorks": "by-work-field",
+    "newsCount": 4
+  },
+  "description": {
+    "en": "Yufei Huang (黄昱斐), composition student in Tokyo. Works, recordings, scores and concert dates.",
+    "ja": "黄昱斐（コウ・イクヒ）。東京で作曲を学んでいます。作品、録音、楽譜、演奏会の情報。",
+    "zh": "黄昱斐，在东京学习作曲。作品、录音、乐谱与音乐会信息。",
+    "_draft": [
+      "ja",
+      "zh"
+    ]
+  },
+  "categories": [
+    {
+      "id": "solo",
+      "label": {
+        "en": "Solo",
+        "ja": "独奏",
+        "zh": "独奏"
+      }
+    },
+    {
+      "id": "duo",
+      "label": {
+        "en": "Duo",
+        "ja": "二重奏",
+        "zh": "二重奏"
+      }
+    },
+    {
+      "id": "chamber",
+      "label": {
+        "en": "Chamber",
+        "ja": "室内楽",
+        "zh": "室内乐"
+      }
+    },
+    {
+      "id": "large-ensemble",
+      "label": {
+        "en": "Large ensemble",
+        "ja": "大編成アンサンブル",
+        "zh": "大型合奏"
+      }
+    },
+    {
+      "id": "orchestra",
+      "label": {
+        "en": "Orchestra",
+        "ja": "管弦楽",
+        "zh": "管弦乐"
+      }
+    },
+    {
+      "id": "vocal",
+      "label": {
+        "en": "Vocal",
+        "ja": "声楽",
+        "zh": "声乐"
+      }
+    },
+    {
+      "id": "electronic",
+      "label": {
+        "en": "Electronic",
+        "ja": "電子音楽",
+        "zh": "电子音乐"
+      }
+    },
+    {
+      "id": "audiovisual",
+      "label": {
+        "en": "Audiovisual",
+        "ja": "映像と音楽",
+        "zh": "视听"
+      }
+    },
+    {
+      "id": "popular",
+      "label": {
+        "en": "Popular music",
+        "ja": "ポピュラー",
+        "zh": "流行音乐"
+      }
+    },
+    {
+      "id": "arrangements",
+      "label": {
+        "en": "Arrangements",
+        "ja": "編曲",
+        "zh": "编曲"
+      },
+      "note": {
+        "en": "I made these arrangements while practising orchestration. You’re welcome to download them and use them for study, performance, or anything else.",
+        "ja": "オーケストレーションの練習として作った編曲です。勉強や演奏など、自由にダウンロードしてお使いください。",
+        "zh": "这些是我练习配器时做的编曲，欢迎下载，用于学习、演出或其他用途。",
+        "_draft": [
+          "ja",
+          "zh"
+        ]
+      }
+    },
+    {
+      "id": "other",
+      "label": {
+        "en": "Other",
+        "ja": "その他",
+        "zh": "其他"
+      }
+    }
+  ],
+  "elsewhere": [
+    {
+      "category": "arrangements",
+      "label": {
+        "en": "Pop and soundtrack arrangements for acoustic guitar",
+        "ja": "アコースティック・ギター編曲（ポップス・サウンドトラック）",
+        "zh": "原声吉他编曲（流行与原声音乐）",
+        "_draft": [
+          "ja",
+          "zh"
+        ]
+      },
+      "href": "https://www.mymusicsheet.com/yufeiyyy",
+      "site": "MyMusicSheet"
+    }
+  ]
+}

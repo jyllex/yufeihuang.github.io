@@ -1,0 +1,27 @@
+{
+  "slug": "2026-12-02-jscm-composer-award-final",
+  "id": "c-2026-12-02-jscm",
+  "title": {
+    "original": "第43回 現音作曲新人賞 本選会",
+    "originalLang": "ja"
+  },
+  "start": {
+    "date": "2026-12-02",
+    "time": null
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "v-tokyo-opera-city-recital-hall",
+  "eventType": [
+    "competition"
+  ],
+  "performances": [
+    {
+      "work": "w-yh7"
+    }
+  ],
+  "status": "confirmed",
+  "visibility": "public",
+  "review": "draft",
+  "source": "From earlier chats: finalist, final concert 2 Dec 2026 at Tokyo Opera City Recital Hall. Official title, times and performers NOT verified — kept as a draft until confirmed.",
+  "updated": "2026-12-20"
+}

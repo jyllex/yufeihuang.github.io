@@ -1,0 +1,26 @@
+<header class="masthead">
+  <div class="masthead-inner wrap">
+    <a class="wordmark" href="{{ p.href('/') }}"{% if p.kind == 'home' %} aria-current="page"{% endif %}><span lang="en">Yufei Huang</span>{% if p.lang != 'en' %} <span class="wordmark-cjk" lang="{{ p.html_lang }}">黄昱斐</span>{% endif %}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-open-label">{{ p.t('nav.menu') }}</span><span class="menu-close-label">{{ p.t('nav.close') }}</span></button>
+    <div class="site-menu" id="site-menu">
+      <nav class="nav" aria-label="{{ p.t('nav.main') }}">
+        <ul>
+          {% for key, route in [('works', '/works/'), ('concerts', '/concerts/'), ('about', '/about/'), ('contact', '/contact/')] %}
+          <li><a href="{{ p.href(route) }}"{% if p.section == key %} aria-current="{{ 'page' if p.route == route else 'true' }}"{% endif %}>{{ p.t('nav.' ~ key) }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="utilities">
+        <ul class="lang-switch" aria-label="{{ p.t('lang.label') }}">
+          {% for l in p.lang_links() %}
+          <li><a href="{{ l.href }}" lang="{{ l.html_lang }}" hreflang="{{ l.html_lang }}" data-lang-switch="{{ l.lang }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a></li>
+          {% endfor %}
+        </ul>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="{{ p.t('theme.label') }}: {{ p.t('theme.auto') }}" data-labels='{{ p.json({"auto": p.t("theme.auto"), "light": p.t("theme.light"), "dark": p.t("theme.dark"), "label": p.t("theme.label")}) }}'>
+          <svg class="theme-glyph" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+          <span class="theme-label">{{ p.t('theme.auto') }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,95 @@
+{
+  "_about": "Demonstration recordings: synthesized test signals so the player can be tried. They are NOT recordings of any work and never appear in production builds.",
+  "recordings": [
+    {
+      "id": "demo-r1",
+      "work": "w-uzumaki",
+      "audio": "media/audio/demo/test-signal-a.mp3",
+      "durationSeconds": 48,
+      "label": {
+        "en": "Player test signal A (not a recording of this work)",
+        "ja": "プレーヤー試験信号 A（この作品の録音ではありません）",
+        "zh": "播放器测试信号 A（并非本作品录音）"
+      },
+      "credit": {
+        "en": "Synthesized sine tones for testing playback."
+      },
+      "sync": "demo-sync-uzumaki"
+    },
+    {
+      "id": "demo-r2",
+      "work": "w-yh5",
+      "audio": "media/audio/demo/test-signal-b.mp3",
+      "durationSeconds": 60,
+      "label": {
+        "en": "Player test signal B (not a recording of this work)",
+        "ja": "プレーヤー試験信号 B（この作品の録音ではありません）",
+        "zh": "播放器测试信号 B（并非本作品录音）"
+      },
+      "credit": {
+        "en": "Synthesized sine tones for testing playback and score page turns."
+      },
+      "sync": "demo-sync-yh5"
+    }
+  ],
+  "sync": {
+    "demo-sync-yh5": {
+      "recording": "demo-r2",
+      "score": "s-yh5",
+      "verified": false,
+      "note": "Demonstration only: page turns every 8 seconds to test the mechanism. Not derived from any performance.",
+      "points": [
+        {
+          "t": 0,
+          "page": 4,
+          "measure": "1"
+        },
+        {
+          "t": 8,
+          "page": 5,
+          "measure": "13"
+        },
+        {
+          "t": 16,
+          "page": 6,
+          "measure": "25"
+        },
+        {
+          "t": 24,
+          "page": 7,
+          "measure": "37"
+        },
+        {
+          "t": 32,
+          "page": 8,
+          "measure": "49"
+        },
+        {
+          "t": 40,
+          "page": 9,
+          "measure": "61"
+        },
+        {
+          "t": 48,
+          "page": 10,
+          "measure": "73"
+        }
+      ]
+    },
+    "demo-sync-uzumaki": {
+      "recording": "demo-r1",
+      "verified": false,
+      "note": "Demonstration only: maps playback time evenly onto the spiral.",
+      "points": [
+        {
+          "t": 0,
+          "section": "A"
+        },
+        {
+          "t": 48,
+          "section": "end"
+        }
+      ]
+    }
+  }
+}

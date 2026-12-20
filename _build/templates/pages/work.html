@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import concert_row, flags, placeholder, glyph with context %}
+{% block main %}
+{% set is_a = w._interactive %}
+{% set note_html, note_lang = p.md(w.notes, 'prose') %}
+
+{% macro recordings_block() %}
+  {% if w._audio %}
+  <ol class="recordings">
+    {% for r in w._audio %}
+    {% set sync = S.sync.get(r.sync) if r.sync else None %}
+    <li class="rec{{ ' is-demo' if r.demo else '' }}" data-track='{{ p.json({"id": r.id, "src": p.asset(r.audio), "title": w.title.original, "label": p.text(r.label) if r.label else "", "workUrl": p.work_url(w), "workId": w.id, "duration": r.durationSeconds, "sync": sync, "demo": r.demo|default(false)}) }}'>
+      <button class="rec-play" type="button" data-action="play-track" aria-label="{{ p.t('rec.play') }}: {{ p.text(r.label) if r.label else w.title.original }}">
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.75v10.5L13 8z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.75h2.6v10.5H4zM9.4 2.75H12v10.5H9.4z" fill="currentColor"/></svg>
+      </button>
+      <div class="rec-text">
+        <span class="rec-label">{{ p.L(r.label) if r.label else w.title.original }}{% if r.demo %} <span class="flag flag-demo">{{ p.t('misc.demoShort') }}</span>{% endif %}</span>
+        {% if r.credit %}<span class="rec-credit">{{ p.L(r.credit) }}</span>{% endif %}
+      </div>
+      <span class="rec-dur">{{ (r.durationSeconds // 60) ~ ':' ~ '%02d'|format(r.durationSeconds % 60) if r.durationSeconds else '' }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+  {% for r in w._recordings if not r.audio %}
+  <p class="rec-note"><span class="rec-note-head">{{ p.t('work.recordingCredit') }}</span> {{ p.L(r.credit) }}</p>
+  {% endfor %}
+  {% if w.links %}
+  <ul class="link-list">{% for l in w.links %}<li><a href="{{ l.href }}" rel="noopener">{{ p.L(l.label) }}</a></li>{% endfor %}</ul>
+  {% endif %}
+  {% if w._videos %}
+  <div class="videos">
+    {% for v in w._videos %}
+    <figure class="video" data-component="video" data-youtube="{{ v.youtube }}" data-title="{{ v.title }}">
+      <button type="button" class="video-facade" data-action="load-video">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.75v10.5L13 8z" fill="currentColor"/></svg>
+        <span class="video-title"{% if v.lang %} lang="{{ p.html_lang_of(v.lang) }}"{% endif %}>{{ v.title }}</span>
+        <span class="video-cta">{{ p.t('work.loadVideo') }}</span>
+      </button>
+      <figcaption>{{ p.t('work.videoConsent') }} <a href="https://www.youtube.com/watch?v={{ v.youtube }}" rel="noopener">youtube.com</a></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if not w._has_recording %}<p class="quiet">{{ p.t('work.noRecordingYet') }}</p>{% endif %}
+{% endmacro %}
+
+{% macro score_block() %}
+  {% for s in w._scores %}
+  <div class="score-viewer" data-component="score-viewer" data-src="{{ p.asset(s.file) }}" data-pages="{{ s.pages or '' }}" data-download="{{ 1 if s.download else 0 }}" data-score-id="{{ s.id }}" data-work-id="{{ w.id }}" data-title="{{ w.title.original }}">
+    <div class="sv-intro">
+      {% if b.score_covers.get(s.id) %}<button type="button" class="sv-cover" data-sv="open" aria-label="{{ p.t('score.open') }}">{{ p.picture(b.score_covers[s.id], '', sizes='180px', widths=(360,), ratio=True) }}</button>{% endif %}
+      <div class="sv-intro-text">
+        <p class="sv-kind">{{ p.t('work.score') }}{% if s.pages %} <span class="quiet">— {{ p.t('score.pages', n=s.pages) }}</span>{% endif %}</p>
+        <p class="actions">
+          <button type="button" class="action action-primary" data-sv="open">{{ p.t('score.open') }}</button>
+          {% if s.download %}<a class="action" href="{{ p.asset(s.file) }}" download>{{ p.t('score.download') }}</a>{% else %}<a class="action" href="{{ p.asset(s.file) }}">{{ p.t('score.openFile') }}</a>{% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="quiet">{{ p.t('score.restricted') }} <a href="{{ p.mailto(p.t('work.requestSubject', title=w.title.original)) }}">{{ S.site.email }}</a></p>
+  {% endfor %}
+{% endmacro %}
+
+<article class="work{{ ' work-a' if is_a else '' }}{{ ' work-c' if w.level == 'C' else '' }}" data-work-id="{{ w.id }}">
+  <header class="wrap work-head">
+    <p class="running-head"><a href="{{ p.href('/works/') }}">{{ p.t('nav.works') }}</a>{% if w.catalogue %}<span class="rh-cat">{{ w.catalogue }}</span>{% endif %}</p>
+    <h1 class="work-title">{{ p.work_title(w) }}{{ flags(p, w) }}</h1>
+    {% if w.subtitle %}<p class="work-subtitle">{{ p.name_of(w.subtitle) }}</p>{% endif %}
+    {% if w.arrangement %}<p class="work-arr">{{ w.arrangement.composer }}</p>{% endif %}
+    <p class="work-for">{{ p.for_text(w) }}</p>
+    <p class="work-meta">{% if w.year %}<span>{{ w.year }}</span>{% endif %}{% if p.dur(w) %}<span>{{ p.dur(w) }}</span>{% endif %}</p>
+  </header>
+
+  {% if w.fragment and not is_a %}
+  <figure class="wrap work-plate plate">
+    {{ p.picture(w.fragment.file, p.text(w.fragment.caption), sizes='(min-width: 1200px) 1100px, 94vw', widths=(800, 1400, 2000), keep_png=True, lazy=False, cls='notation') }}
+    <figcaption>{{ p.L(w.fragment.caption) }}</figcaption>
+  </figure>
+  {% endif %}
+
+  {% if is_a %}
+  <div class="wrap modes" data-component="modes">
+    <div class="mode-tabs" role="tablist" aria-label="{{ w.title.original }}">
+      <a role="tab" id="tab-explore" href="#explore" aria-controls="explore" aria-selected="true">{{ p.t('work.explore') }}</a>
+      <a role="tab" id="tab-listen" href="#listen" aria-controls="listen" aria-selected="false">{{ p.t('work.listen') }}</a>
+      <a role="tab" id="tab-score" href="#score" aria-controls="score" aria-selected="false">{{ p.t('work.score') }}</a>
+    </div>
+    <section id="explore" class="mode-panel" role="tabpanel" aria-labelledby="tab-explore">
+      <div class="module-mount" data-component="module" data-module="{{ w.module.id }}"
+           data-src="{{ p.asset('modules/' ~ w.module.id ~ '/explore.js') }}?v=__V__" data-css="{{ p.asset('modules/' ~ w.module.id ~ '/explore.css') }}?v=__V__"
+           data-data="{{ p.asset('modules/' ~ w.module.id ~ '/data.json') }}?v=__V__" data-work-id="{{ w.id }}" data-lang="{{ p.lang }}">
+        <p class="module-fallback quiet">{{ {'en': 'The interactive edition needs JavaScript. The recording, score and notes below work without it.', 'ja': 'インタラクティブ版の表示にはJavaScriptが必要です。録音・楽譜・解説はこのページの下でご覧いただけます。', 'zh': '互动版需要 JavaScript。录音、乐谱和说明在本页下方可以直接查看。'}[p.lang] }}</p>
+      </div>
+    </section>
+    <section id="listen" class="mode-panel" role="tabpanel" aria-labelledby="tab-listen">
+      <h2 class="vh">{{ p.t('work.listen') }}</h2>
+      {{ recordings_block() }}
+    </section>
+    <section id="score" class="mode-panel" role="tabpanel" aria-labelledby="tab-score">
+      <h2 class="vh">{{ p.t('work.score') }}</h2>
+      {{ score_block() }}
+    </section>
+  </div>
+  {% endif %}
+
+  <div class="wrap work-body">
+    <aside class="work-facts" aria-label="{{ p.t('work.instrumentation') }}">
+      {% if w.cover %}<div class="work-cover">{{ p.picture(w.cover.file, p.text(w.cover.alt), sizes='(min-width: 900px) 300px, 60vw', widths=(400, 800)) }}</div>{% endif %}
+      <dl class="facts">
+        {% if w.year %}<dt>{{ p.t('work.composed') }}</dt><dd>{{ w.year }}{% if w.revised %}, {{ p.t('work.revised') }} {{ w.revised }}{% endif %}</dd>{% endif %}
+        {% if not w.arrangement %}<dt>{{ p.t('work.instrumentation') }}</dt><dd>{% for x in p.players_list(w) %}<span class="cap">{{ x }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>{% endif %}
+        {% if w.arrangement %}<dt>{{ p.t('work.arrangedFrom') }}</dt><dd>{{ w.arrangement.composer }}</dd>{% endif %}
+        {% if p.dur(w) %}<dt>{{ p.t('work.duration') }}</dt><dd class="num">{{ p.dur(w) }}</dd>{% endif %}
+        {% if w.movements %}<dt>{{ p.t('work.tracks') if w.form else p.t('work.movements') }}</dt><dd><ol class="movements">{% for m in w.movements %}<li{% if m.lang %} lang="{{ p.html_lang_of(m.lang) }}"{% endif %}><span>{{ m.title }}</span>{% if m.seconds %}<span class="num">{{ p.dur_seconds(m.seconds) }}</span>{% endif %}</li>{% endfor %}</ol></dd>{% endif %}
+        {% if w._premiere %}{% set pc = w._premiere[0] %}<dt>{{ p.t('work.premiere') }}</dt><dd>{{ p.date_long(pc._t.start_date, False) }}<br><a href="{{ p.concert_url(pc) }}">{{ p.name_of(pc.title) }}</a></dd>{% endif %}
+        {% if w.dedication %}<dt>{{ p.t('work.dedication') }}</dt><dd>{{ p.L(w.dedication) }}</dd>{% endif %}
+        {% if w.commission %}<dt>{{ p.t('work.commission') }}</dt><dd>{{ p.L(w.commission) }}</dd>{% endif %}
+        {% if w.catalogue %}<dt>{{ p.t('work.catalogue') }}</dt><dd class="num">{{ w.catalogue }}</dd>{% endif %}
+      </dl>
+      {% if not w.arrangement and w.level != 'C' %}
+      <p class="facts-action"><a href="{{ p.mailto(p.t('work.requestSubject', title=w.title.original)) }}">{{ p.t('work.request') }}</a></p>
+      {% endif %}
+    </aside>
+
+    <div class="work-main">
+      {% if not is_a and (w._has_recording or w._recordings) %}
+      <section class="work-section" aria-labelledby="h-listen">
+        <h2 id="h-listen" class="section-head">{{ p.t('work.listen') }}</h2>
+        {{ recordings_block() }}
+      </section>
+      {% elif not is_a and w.level != 'C' %}
+      {{ placeholder(p, 'Recording — none supplied yet. Add one in content/works/' ~ w.slug ~ '.json (recordings).') }}
+      {% endif %}
+
+      {% if note_html %}
+      <section class="work-section" aria-labelledby="h-notes" id="notes">
+        <h2 id="h-notes" class="section-head">{{ p.t('work.notes') }}</h2>
+        {% if note_lang != p.lang %}<p class="quiet small">{{ p.t('work.noteFallback', language=p.lang_name(note_lang)) }}</p>{% endif %}
+        {{ note_html }}
+        {% set others = [] %}{% for l in ['en', 'ja', 'zh'] if l != p.lang and w.notes and w.notes.get(l) and l != note_lang %}{% set _ = others.append(l) %}{% endfor %}
+        {% if others %}<p class="quiet small">{{ p.t('work.noteIn') }} {% for l in others %}<a href="{{ p.href('/works/' ~ w.slug ~ '/', l, 'notes') }}" lang="{{ p.html_lang_of(l) }}" hreflang="{{ p.html_lang_of(l) }}">{{ {'en': 'English', 'ja': '日本語', 'zh': '中文'}[l] }}</a>{{ ' ' if not loop.last }}{% endfor %}</p>{% endif %}
+      </section>
+      {% elif w.level != 'C' %}
+      {{ placeholder(p, 'Programme note — not supplied yet.') }}
+      {% endif %}
+
+      {% if not is_a and w._scores %}
+      <section class="work-section" aria-labelledby="h-score" id="score">
+        <h2 id="h-score" class="section-head">{{ p.t('work.score') }}</h2>
+        {{ score_block() }}
+      </section>
+      {% elif not is_a and w.level != 'C' and not w.arrangement %}
+      {{ placeholder(p, 'Score — no PDF supplied yet; the page offers a score request link meanwhile.') }}
+      {% endif %}
+
+      {% if w._upcoming or w._history %}
+      <section class="work-section" aria-labelledby="h-perf">
+        <h2 id="h-perf" class="section-head">{{ p.t('work.performances') }}</h2>
+        {% if w._upcoming %}
+        <h3 class="sub-head">{{ p.t('work.nextPerformance') }}</h3>
+        <ol class="concert-rows">{% for c, perf in w._upcoming %}{{ concert_row(p, c) }}{% endfor %}</ol>
+        {% endif %}
+        {% if w._history %}
+        <h3 class="sub-head">{{ p.t('work.history') }}</h3>
+        <ol class="concert-rows is-history">{% for c, perf in w._history|reverse %}{{ concert_row(p, c) }}{% endfor %}</ol>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      {% if w._texts %}
+      <section class="work-section" aria-labelledby="h-writing">
+        <h2 id="h-writing" class="section-head">{{ p.t('work.writing') }}</h2>
+        <ul class="link-list">{% for t in w._texts %}<li><a href="{{ p.text_url(t) }}" lang="{{ p.html_lang_of(t.lang) }}">{{ t.title.en }}</a> <span class="quiet">{{ p.date_short(t.date) }}</span></li>{% endfor %}</ul>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if w.level != 'C' %}
+  {% set rel = S.related(w) %}
+  {% if rel %}
+  <nav class="wrap related" aria-labelledby="h-related">
+    <h2 id="h-related" class="small-head">{{ p.t('work.related') }}</h2>
+    <ul class="related-list">
+      {% for o in rel %}<li><a href="{{ p.work_url(o) }}">{{ p.work_title(o) }}</a><span class="e-for">{{ p.instrumentation(o) }}</span></li>{% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+  {% endif %}
+  <p class="wrap back"><a href="{{ p.href('/works/') }}">{{ p.t('work.back') }}</a></p>
+</article>
+{% endblock %}

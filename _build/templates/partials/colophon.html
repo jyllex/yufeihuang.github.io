@@ -1,0 +1,26 @@
+<footer class="colophon">
+  <div class="wrap colophon-grid">
+    <div class="colophon-name">
+      <p class="colophon-wordmark"><span lang="en">Yufei Huang</span> <span lang="{{ 'ja' if p.lang == 'ja' else 'zh-Hans' }}">黄昱斐</span></p>
+      <p class="colophon-small">© {{ S.now.year }} Yufei Huang</p>
+    </div>
+    <ul class="colophon-links">
+      <li><a href="mailto:{{ S.site.email }}">{{ S.site.email }}</a></li>
+      {% for s in S.site.social %}<li><a href="{{ s.href }}" rel="me noopener">{{ s.label }}</a></li>
+      {% endfor %}
+      <li><a href="{{ p.href('/concerts/subscribe/') }}">{{ p.t('footer.subscribe') }}</a></li>
+    </ul>
+    <div class="colophon-prefs">
+      <ul class="lang-switch" aria-label="{{ p.t('lang.label') }}">
+        {% for l in p.lang_links() %}
+        <li><a href="{{ l.href }}" lang="{{ l.html_lang }}" hreflang="{{ l.html_lang }}" data-lang-switch="{{ l.lang }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a></li>
+        {% endfor %}
+      </ul>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="{{ p.t('theme.label') }}: {{ p.t('theme.auto') }}" data-labels='{{ p.json({"auto": p.t("theme.auto"), "light": p.t("theme.light"), "dark": p.t("theme.dark"), "label": p.t("theme.label")}) }}'>
+        <svg class="theme-glyph" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+        <span class="theme-label">{{ p.t('theme.auto') }}</span>
+      </button>
+    </div>
+    <p class="colophon-privacy">{{ p.t('footer.privacy') }}</p>
+  </div>
+</footer>

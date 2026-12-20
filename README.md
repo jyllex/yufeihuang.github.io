@@ -1,51 +1,53 @@
 # yufeihuang.art
 
-Personal website of Yufei Huang (composer). Plain static files, published with GitHub Pages
-from the root of the `main` branch. Rebuilt from the former Squarespace site in December 2026;
-page addresses are the same as before (`/works`, `/blog`, `/yh5`, `/s/<score>.pdf`, …).
+Personal website of Yufei Huang (黄昱斐), composition student in Tokyo. Static files on GitHub
+Pages, built from structured content with a small Python generator. Read **AGENTS.md** first.
 
-## How it is organised
+## Build
 
-| Where | What |
+```sh
+pip install -r _build/requirements.txt          # Jinja2, Pillow, fontTools, brotli, segno
+python3 _build/build.py --check                 # validate the content
+python3 _build/build.py --preview /tmp/preview  # private preview: drafts + demo data
+python3 _build/build.py                         # production build into this folder
+```
+
+Fonts are downloaded once from pinned Google Fonts / Steinberg sources into `_build/.cache/`
+and subset during the build (Japanese and Chinese faces contain only the characters the site
+uses). `pdftoppm` (poppler) is used for score cover thumbnails if present.
+
+To look at a build locally: `cd /tmp/preview && python3 -m http.server`.
+
+## Layout
+
+| Path | What |
 |---|---|
-| `_build/site.json` | Site title, navigation, social links, contact email, the **Events** list, and the list of images and PDFs |
-| `_build/pages/*.html` | One file per page: a short header (`path`, `title`, `section`) and the page body |
-| `_build/diary/*.html` | One file per Diary post, named `YYYY-MM-DD-slug.html`; the Diary index is generated from these |
-| `_build/build.py` | Turns the above into the published pages (Python 3 standard library only) |
-| `assets/css/site.css` | The one stylesheet |
-| `assets/img/`, `s/` | Images and score PDFs |
-| everything else at the root | **Generated** — do not edit by hand; edit `_build/` and rebuild |
+| `_build/content/` | All content as JSON: `site.json`, `works/*.json`, `concerts/*.json`, `venues.json`, `people.json`, `instruments.json`, `news.json`, `about.json`, `texts/`, `i18n.json`, `demo/` |
+| `_build/templates/` | Jinja2 page templates |
+| `_build/static/` | CSS (design tokens in `01-tokens.css`), JavaScript, vendored PDF.js |
+| `_build/modules/` | Interactive composition modules, one folder per piece |
+| `_build/tools/` | `score_fragment.py` — cut real notation out of a score PDF |
+| `_build/state/` | Calendar sequence numbers and the list of generated files (commit both) |
+| `media/` | Images, notation fragments, audio, score covers (served as they are) |
+| `s/` | Score PDFs (addresses kept from the old site) |
+| `docs/` | Editing guides, module guide, missing material, status report |
+| everything else | **Generated** by the build — do not edit |
 
-## Updating
+## Publishing
 
-1. Edit the content in `_build/` (and add any new image to `assets/img/` or PDF to `s/`, with an entry under `assets` in `site.json`).
-2. Run `python3 _build/build.py`.
-3. Commit everything and push to `main`. GitHub Pages publishes within a minute or two.
+GitHub Pages serves the root of `main` at `https://www.yufeihuang.art` (`CNAME`). Work happens
+on branches; merging into `main` publishes. DNS is at Squarespace Domains (`www` CNAME →
+`jyllex.github.io`, apex → GitHub's A records). **The MX records belong to Google Workspace
+(info@yufeihuang.art) and must not be changed.**
 
-Common jobs:
+## Guides
 
-- **New event** — add an entry at the top of `events` in `site.json`.
-- **New Diary post** — add `_build/diary/YYYY-MM-DD-slug.html` (copy the header of an existing post).
-- **New work** — add `_build/pages/<name>.html` and link it from `_build/pages/works.html`.
+- [docs/content-guide.md](docs/content-guide.md) — adding works, concerts, news, translations
+- [docs/interactive-modules.md](docs/interactive-modules.md) — building a new interactive edition
+- [docs/missing-material.md](docs/missing-material.md) — what the owner still needs to supply
+- [docs/status.md](docs/status.md) — what is done, partly done, and not done
 
-In page bodies, `{{asset:key}}` gives the address of an image or PDF from `site.json`,
-`{{img:key|alt text}}` a complete image tag.
+## Licences
 
-## Images and PDFs
-
-Every image and PDF the site uses is in this repository (`assets/img/`, `s/`); nothing loads from Squarespace any more.
-`python3 _build/build.py --strict` fails if a file listed in `site.json` is missing. Source material for the site
-(photos, scores) is kept by the owner in `~/Documents/personal site` on their Mac.
-
-## Domain
-
-- The site is served at `https://www.yufeihuang.art` (the `CNAME` file sets this; the bare domain redirects to it).
-- DNS for the domain is managed at Squarespace Domains: `www` is a CNAME to `jyllex.github.io`, and the bare
-  domain has GitHub Pages' four A records (185.199.108–111.153).
-- The domain's **MX records belong to Google Workspace (info@yufeihuang.art) and must not be changed.**
-- `base` in `site.json` is empty for the real domain. To preview at `jyllex.github.io/yufeihuang.github.io/`
-  instead, remove `CNAME` and set `base` to `/yufeihuang.github.io`.
-
-## Fonts
-
-Barlow Semi Condensed and Work Sans, self-hosted under the SIL Open Font License (licences in `assets/fonts/`).
+Fonts: SIL Open Font License (copies in `assets/fonts/`). PDF.js: Apache 2.0
+(`assets/vendor/pdfjs/LICENSE.txt`). Site content © Yufei Huang.

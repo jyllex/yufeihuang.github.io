@@ -1,0 +1,79 @@
+{
+  "slug": "lullabies-for-nini",
+  "id": "w-lullabies",
+  "legacy": [
+    "/lullabiesfornini/"
+  ],
+  "title": {
+    "original": "Lullabies for Nini"
+  },
+  "form": {
+    "en": "EP for solo piano",
+    "ja": "ピアノ・ソロEP",
+    "zh": "钢琴独奏EP"
+  },
+  "year": 2025,
+  "duration": null,
+  "players": [
+    {
+      "instrument": "piano"
+    }
+  ],
+  "categories": [
+    "popular",
+    "solo"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "cover": {
+    "file": "media/img/lullabies-cover.jpg",
+    "alt": {
+      "en": "Lullabies for Nini album cover",
+      "ja": "「Lullabies for Nini」のジャケット",
+      "zh": "《Lullabies for Nini》封面"
+    }
+  },
+  "movements": [
+    {
+      "title": "The Hourglass"
+    },
+    {
+      "title": "Amber"
+    },
+    {
+      "title": "Twilight Lullaby"
+    },
+    {
+      "title": "Candlelight"
+    },
+    {
+      "title": "Moonlight Lullaby"
+    },
+    {
+      "title": "Starlight Lullaby"
+    }
+  ],
+  "links": [
+    {
+      "label": {
+        "en": "Listen on Apple Music",
+        "ja": "Apple Music で聴く",
+        "zh": "在 Apple Music 收听"
+      },
+      "href": "https://music.apple.com/fr/album/lullabies-for-nini-ep/1843324639",
+      "kind": "listen"
+    },
+    {
+      "label": {
+        "en": "Other streaming services",
+        "ja": "その他の配信サービス",
+        "zh": "其他流媒体平台"
+      },
+      "href": "https://share.amuse.io/album/yufei-huang-lullabies-for-nini",
+      "kind": "listen"
+    }
+  ],
+  "source": "Old site /lullabiesfornini/.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

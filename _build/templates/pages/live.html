@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import concert_time, concert_place, flags with context %}
+{% block main %}
+{% set up = S.upcoming()|rejectattr('status', 'equalto', 'cancelled')|list %}
+<div class="live">
+  <header class="live-head">
+    <p class="live-name"><a href="{{ p.href('/') }}"><span lang="en">Yufei Huang</span></a> <span lang="{{ 'ja' if p.lang == 'ja' else 'zh-Hans' }}">黄昱斐</span></p>
+    <p class="live-intro">{{ p.L(S.site.home.intro) }}</p>
+  </header>
+  <section aria-labelledby="h-live-next">
+    <h1 id="h-live-next" class="live-head-2">{{ p.t('live.next') }}</h1>
+    {% if up %}
+    <ol class="live-concerts">
+      {% for c in up[:4] %}
+      <li>
+        <a class="live-concert" href="{{ p.concert_url(c) }}">
+          <span class="lc-date">{{ p.date_range(c._t.start_date, c._t.end_date) }}</span>
+          <span class="lc-title">{{ p.name_of(c.title) }}</span>{{ flags(p, c) }}
+          <span class="lc-place">{{ concert_place(p, c) }}</span>
+        </a>
+        {% if c.ticketUrl and c.status not in ('postponed',) %}<a class="lc-tix" href="{{ c.ticketUrl }}" rel="noopener">{{ p.t('event.tickets') }}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="quiet">{{ p.t('concerts.none') }}</p>
+    {% endif %}
+  </section>
+  <ul class="live-links">
+    {% set listen = S.listed_works()|selectattr('_audio')|list %}
+    {% if listen %}<li><a href="{{ p.work_url(listen[0]) }}#listen">{{ p.t('live.listen') }}: {{ listen[0].title.original }}</a></li>{% endif %}
+    <li><a href="{{ p.href('/concerts/') }}">{{ p.t('home.allConcerts') }}</a></li>
+    <li><a href="{{ p.href('/works/') }}">{{ p.t('live.works') }}</a></li>
+    <li><a href="{{ p.href('/concerts/subscribe/') }}">{{ p.t('concerts.subscribe') }}</a></li>
+    <li><a href="{{ p.href('/contact/') }}">{{ p.t('nav.contact') }}</a></li>
+    <li><a href="{{ p.href('/') }}">{{ p.t('live.site') }}</a></li>
+  </ul>
+  <ul class="lang-switch live-lang" aria-label="{{ p.t('lang.label') }}">
+    {% for l in p.lang_links() %}<li><a href="{{ l.href }}" lang="{{ l.html_lang }}" hreflang="{{ l.html_lang }}" data-lang-switch="{{ l.lang }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a></li>{% endfor %}
+  </ul>
+</div>
+{% endblock %}

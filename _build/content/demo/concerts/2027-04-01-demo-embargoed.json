@@ -1,0 +1,25 @@
+{
+  "slug": "2027-04-01-demo-embargoed",
+  "id": "demo-c7",
+  "title": {
+    "original": "Demo concert G — embargoed (must not appear anywhere)"
+  },
+  "start": {
+    "date": "2027-04-01",
+    "time": "19:00"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "demo-v1",
+  "eventType": [],
+  "performances": [
+    {
+      "work": "w-ringdown"
+    }
+  ],
+  "status": "confirmed",
+  "visibility": "public",
+  "announceAt": "2027-03-01T10:00:00+09:00",
+  "demo": true,
+  "review": "approved",
+  "updated": "2026-12-20"
+}

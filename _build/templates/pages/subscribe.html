@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block main %}
+{% set feed = b.base_url ~ '/concerts.ics' %}
+{% set webcal = feed|replace('https://', 'webcal://') %}
+<div class="wrap page-head">
+  <p class="running-head"><a href="{{ p.href('/concerts/') }}">{{ p.t('nav.concerts') }}</a></p>
+  <h1 class="page-title">{{ p.t('sub.title') }}</h1>
+  <p class="lede">{{ p.t('sub.intro') }}</p>
+</div>
+<div class="wrap narrow subscribe">
+  <div class="copy-field" data-component="copy">
+    <label for="feed-url" class="field-label">{{ p.t('sub.address') }}</label>
+    <div class="copy-row"><input id="feed-url" type="text" readonly value="{{ feed }}"><button type="button" class="action" data-copy="#feed-url" data-done="{{ p.t('event.copied') }}">{{ p.t('sub.copy') }}</button></div>
+  </div>
+  <section class="sub-app">
+    <h2 class="section-head">{{ p.t('sub.apple') }}</h2>
+    <p>{{ p.t('sub.appleHow') }}</p>
+    <p><a class="action action-primary" href="{{ webcal }}">{{ p.t('sub.appleButton') }}</a></p>
+  </section>
+  <section class="sub-app">
+    <h2 class="section-head">{{ p.t('sub.google') }}</h2>
+    <p>{{ p.t('sub.googleHow') }}</p>
+    <p><a class="action" href="https://calendar.google.com/calendar/render?cid={{ webcal|urlencode }}" rel="noopener">{{ p.t('sub.googleButton') }}</a></p>
+  </section>
+  <section class="sub-app">
+    <h2 class="section-head">{{ p.t('sub.outlook') }}</h2>
+    <p>{{ p.t('sub.outlookHow') }}</p>
+    <p><a class="action" href="https://outlook.live.com/calendar/0/addfromweb?url={{ feed|urlencode }}&amp;name={{ 'Yufei Huang — concerts'|urlencode }}" rel="noopener">{{ p.t('sub.outlookButton') }}</a></p>
+  </section>
+  <p class="quiet small">{{ p.t('sub.delay') }} {{ p.t('sub.private') }}</p>
+</div>
+{% endblock %}

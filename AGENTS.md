@@ -1,0 +1,104 @@
+# AGENTS.md — yufeihuang.art
+
+Guidance for anyone (person or AI session) continuing work on this site. Read it before
+changing anything. The owner is Yufei Huang (黄昱斐, コウ・イクヒ), a composition student in
+Tokyo. The site is maintained mostly through chat: the owner puts material in
+`~/Documents/personal site` on their Mac and asks for changes.
+
+## 1. What the site is for
+
+1. People can easily listen to and discover the music.
+2. People can easily find and attend upcoming concerts.
+3. Individual compositions get room for their own carefully designed interactive editions.
+
+Someone looking for tickets, a score or a recording must reach it in one or two steps,
+without understanding any experimental interaction.
+
+## 2. Tone of the writing (very important)
+
+- The owner is "a normal composition student doing something they enjoy". No カッコつけ.
+- Short, plain, modest, human sentences. First person on the home and About pages.
+- Never write: "exploring the boundaries between sound and silence", "a unique voice",
+  "at the intersection of tradition and innovation", "internationally acclaimed",
+  "discover my artistic universe", "experience sound like never before", manifestos,
+  slogans, mission statements. No self-deprecation either.
+- Never invent achievements, qualifications, motivations, affiliations, programme notes,
+  durations, dates, venues, performers, ticket prices or reviews. Never interpret a title
+  philosophically. Programme notes come from the owner or the published score only.
+- Selected ≠ finalist ≠ prize. Keep official award and concert names exactly as issued.
+- Text you draft yourself goes in with `"review": "draft"` (or a `_draft` language list)
+  so it only appears in preview builds until the owner approves it.
+
+## 3. Visual identity (keep it; do not redesign when adding content)
+
+A carefully typeset printed music publication that happens to contain interactive music.
+90 % quiet, 10 % surprising. Expensive through precision and restraint.
+
+- Colours (tokens in `_build/static/css/01-tokens.css`): paper #F5F1E8, paper-2 #EDE7DA,
+  ink #252420, ink-2 #6F6A61, ink-3 #827D73, burgundy #783B38 / #5D2929, rule #CBC4B6.
+  Dark: #1C1D1B, #252624, #ECE6D9, #B4ADA0, accent #C89083, rule #454640.
+  Burgundy is for small things only (active nav, playhead, selected filters, upcoming marks).
+- Type: Libre Bodoni (names, headings, titles), EB Garamond (reading), IBM Plex Mono
+  (durations, dates in lists, timecodes, technical figures), Shippori Mincho (Japanese),
+  Noto Serif SC (Chinese), Bravura Text (♭ ♯ ♮ only). All self-hosted and subset by the
+  build. Components set `--latin` (text/display/mono), never `font-family`, so CJK falls
+  back per element language. Japanese and Chinese are never slanted.
+- Durations always with true primes: `6′10″`, `ca. 4′00″` (ja `約4′00″`, zh `约4′00″`).
+- Layout: 1320 px wrap, a 3/9 "margin label" grid for sections, fine 1 px rules,
+  generous white space, contents-page lists with dot leaders. Square corners.
+- Avoid: rounded card grids, pill buttons, shadows, glassmorphism, gradients, emoji,
+  decorative icons, gears, vinyl, cassette players, 3D rooms, fake paper damage, stock
+  photos, AI illustrations, generic audio visualisers, particles, scroll hijacking,
+  splash screens, autoplay, ALL-CAPS label rows.
+- Real material only: engraved scores (cut with `_build/tools/score_fragment.py`), the
+  owner's photographs, official flyers. Never draw imitation notation. If nothing real is
+  available, use type and white space.
+
+## 4. How the site is built
+
+- Static site on GitHub Pages, published from the root of `main` (custom domain
+  `www.yufeihuang.art`, `CNAME`). The repository is **public**.
+- Source: `_build/` — `build.py`, `lib/`, `templates/` (Jinja2), `static/` (CSS, JS,
+  vendored PDF.js), `modules/` (one folder per interactive piece), `content/` (JSON).
+- Media served in place: `media/` (images, fragments, audio, score covers) and `s/` (score
+  PDFs; the `/s/` addresses are kept from the old site).
+- Everything else at the root is generated: never edit it by hand.
+- `python3 _build/build.py` — production build into the root (needs
+  `pip install -r _build/requirements.txt`; fonts are fetched once into `_build/.cache`).
+- `python3 _build/build.py --preview /tmp/yh-preview` — private preview with drafts and
+  the demo dataset; links point at `index.html` files so it works from any folder.
+- `python3 _build/build.py --check` — validate content (ids, references, files, dates).
+- Languages: English at `/`, Japanese at `/ja/`, Chinese at `/zh/`. Old addresses
+  (`/yh1/`…`/yh6/`, `/higurashi/`, `/blog/`, `/home/`, `/classicalarr/`) are redirects.
+
+## 5. Content integrity rules enforced by the build
+
+- `visibility`: public, unlisted (built, never listed), private/draft (never built),
+  scheduled (`publishAt`), archived, revision. Each score and recording has its own.
+- Concerts: `status` (tentative/confirmed/postponed/cancelled), `ticketStatus`,
+  `visibility` and `announceAt` are independent. Nothing about an embargoed concert is
+  built before `announceAt` — but **the JSON file itself is readable on GitHub**, so
+  never commit embargoed or private material to this repository. (Plan: a separate
+  private source repository; see docs/status.md.)
+- Demo data lives only in `_build/content/demo/` and is only used by `--preview`.
+- Calendar: UID = concert id, SEQUENCE bumps automatically on change
+  (`_build/state/calendar.json`, commit it). Unknown times → all-day; unknown end → none.
+- Never alter supplied recordings (no normalising, compressing, trimming).
+
+## 6. Interactive composition pages
+
+One module per piece in `_build/modules/<id>/` (`explore.js`, `explore.css`, `data.json`),
+loaded only on its own page. Before building one: study the score, recording and the
+owner's explanation; find one characteristic thing; build the simplest interaction that
+lets a visitor experience it. Prototype geometry or timings stay labelled
+"prototype / not verified" until checked against the score. No sound before a click; never
+interrupt a playing recording; keyboard, touch, reduced motion and a no-sound path are
+required. See docs/interactive-modules.md.
+
+## 7. Working agreements
+
+- Never deploy, buy services or publish private information without the owner's approval.
+  Work on a branch; the owner approves merging into `main`.
+- Preserve existing URLs, content and earlier work. Small, reversible changes.
+- After any change: `--check`, a preview build, and a look at phone and desktop widths.
+- Keep docs/status.md and docs/missing-material.md current.

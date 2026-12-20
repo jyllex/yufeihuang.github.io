@@ -1,0 +1,35 @@
+{
+  "slug": "2027-05-03-demo-festival",
+  "id": "demo-c5",
+  "title": {
+    "original": "Demo festival E — three days"
+  },
+  "start": {
+    "date": "2027-05-03",
+    "time": null
+  },
+  "end": {
+    "date": "2027-05-05",
+    "time": null
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "demo-v2",
+  "eventType": [
+    "festival"
+  ],
+  "performances": [
+    {
+      "work": "w-shin-no-mihashira",
+      "performers": [
+        "demo-p5"
+      ],
+      "date": "2027-05-04"
+    }
+  ],
+  "ticketStatus": "forthcoming",
+  "status": "confirmed",
+  "visibility": "public",
+  "demo": true,
+  "review": "approved",
+  "updated": "2026-12-20"
+}

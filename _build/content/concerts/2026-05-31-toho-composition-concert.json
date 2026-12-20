@@ -1,0 +1,38 @@
+{
+  "slug": "2026-05-31-toho-composition-concert",
+  "id": "c-2026-05-31-toho",
+  "title": {
+    "original": "桐朋作曲科前期試演会",
+    "originalLang": "ja"
+  },
+  "start": {
+    "date": "2026-05-31",
+    "time": "16:00"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "v-toho-munetsugu-hall",
+  "eventType": [
+    "university"
+  ],
+  "performances": [
+    {
+      "work": "w-yh5"
+    }
+  ],
+  "status": "confirmed",
+  "visibility": "public",
+  "flyer": {
+    "file": "media/img/event-toho-2026.jpg",
+    "description": {
+      "en": "Flyer: Toho composition department spring concert (桐朋作曲科前期試演会), Sunday 31 May 2026, doors 15:30, starts 16:00, Munetsugu Hall, Toho Gakuen. Fourteen pieces, including The Fourfold Prison by Huang Yufei. Entry by application; open to people connected with the performers and composers, and alumni."
+    }
+  },
+  "source": "Old site, plus the official flyer (media/img/event-toho-2026.jpg): official title, times, entry conditions. The flyer gives ‘about 19:00’ as a planned end, so no end time is stored.",
+  "review": "approved",
+  "updated": "2026-12-20",
+  "doors": "15:30",
+  "reservation": {
+    "en": "Entry by application through the QR code on the flyer; the concert was for people connected with the performers and composers, and alumni.",
+    "ja": "チラシのQRコードから申込。出演・出品者の関係者、卒業生以外の方の入場はご遠慮いただいておりました。"
+  }
+}

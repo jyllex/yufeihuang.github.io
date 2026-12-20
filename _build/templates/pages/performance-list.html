@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap print-sheet">
+  <p class="running-head"><a href="{{ p.href('/about/') }}">{{ p.t('nav.about') }}</a></p>
+  <h1 class="page-title">{{ p.t('about.performanceList') }}</h1>
+  <p class="print-who"><span lang="en">Yufei Huang</span> <span lang="zh-Hans">黄昱斐</span> — {{ p.date_long(S.now.date(), False) }}</p>
+  <table class="print-table">
+    <thead><tr><th scope="col">{{ p.t('event.date') }}</th><th scope="col">{{ p.t('col.title') }}</th><th scope="col">{{ p.t('nav.concerts') }}</th><th scope="col">{{ p.t('event.venue') }}</th></tr></thead>
+    <tbody>
+    {% for c in S.past() if c.status != 'cancelled' %}
+      {% set v = S.venues.get(c.venue) if c.venue else None %}
+      {% for perf in c.performances if perf.work in S.work_by_id %}
+      {% set w = S.work_by_id[perf.work] %}
+      <tr><td class="num">{{ p.date_short(c._t.start_date) }}</td>
+        <td><strong>{{ p.work_title(w, False) }}</strong>{% if perf.premiere %} <span class="quiet">({{ p.t('event.premiere.' ~ perf.premiere) }})</span>{% endif %}{% set ps = S.performers_of(perf) %}{% if ps %}<br><span class="quiet">{% for x in ps %}{{ p.name_of(x.name) }}{{ ', ' if not loop.last }}{% endfor %}</span>{% endif %}</td>
+        <td>{{ p.name_of(c.title) }}</td>
+        <td>{% if v %}{{ p.name_of(v.name) }}{% if v.city %}, {{ p.L(v.city) }}{% endif %}{% endif %}</td></tr>
+      {% endfor %}
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="print-actions"><button type="button" class="action" data-print>{{ p.t('misc.print') }}</button></p>
+</div>
+{% endblock %}

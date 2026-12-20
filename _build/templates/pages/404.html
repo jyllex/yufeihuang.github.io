@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap page-head not-found">
+  <h1 class="page-title">{{ p.t('misc.notFound') }}</h1>
+  <p class="lede">{{ p.t('misc.notFoundText') }} <a href="{{ b.base_url }}/">{{ p.t('misc.backHome') }}</a></p>
+  <p lang="ja">ページが見つかりません。<a href="{{ b.base_url }}/ja/">ホームへ</a></p>
+  <p lang="zh-Hans">页面不存在。<a href="{{ b.base_url }}/zh/">返回首页</a></p>
+</div>
+<script>
+/* /en/… was never a real address: send it to the same page without the prefix. */
+(function(){var p=location.pathname;if(/^\/en(\/|$)/.test(p)){location.replace(p.replace(/^\/en/,'')||'/');}})();
+</script>
+{% endblock %}

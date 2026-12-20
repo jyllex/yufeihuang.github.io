@@ -1,0 +1,56 @@
+{
+  "slug": "2025-11-06-showa-composition-competition",
+  "id": "c-2025-11-06-showa-competition",
+  "title": {
+    "original": "昭和音楽大学 第3回作曲コンクール",
+    "originalLang": "ja",
+    "en": "Showa Academia Musicae Composition Department — The 3rd Composition Competition"
+  },
+  "start": {
+    "date": "2025-11-06",
+    "time": "18:30"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "v-showa-yuri-hall",
+  "eventType": [
+    "competition",
+    "university"
+  ],
+  "performances": [
+    {
+      "work": "w-yh5",
+      "premiere": "world",
+      "performers": [
+        "p-yui-endo",
+        "p-yuko-sasaki"
+      ]
+    }
+  ],
+  "officialUrl": "https://www.tosei-showa-music.ac.jp/calendar/20251106_003089.html",
+  "ticketUrl": "https://teket.jp/12682/58642",
+  "status": "confirmed",
+  "visibility": "public",
+  "flyer": {
+    "file": "media/img/event-showa-2025.jpg",
+    "description": {
+      "en": "Flyer: Showa University of Music, The 3rd Composition Competition. Works that passed the first round (duos for woodwind and piano): Elem (Shiro Abe), The Fourfold Prison (Yufei Huang; flute Yui Endo, piano Yuko Sasaki), and two others. Thursday 6 November 2025, 18:30 (doors 18:10), Yuri Hall, South Building 5F. Unreserved seating, free admission, booking required. Organised by the Showa University of Music composition department."
+    }
+  },
+  "source": "Old site, plus the official flyer (media/img/event-showa-2025.jpg): time, venue, performers, admission.",
+  "review": "approved",
+  "updated": "2026-12-20",
+  "doors": "18:10",
+  "organizer": {
+    "name": {
+      "original": "昭和音楽大学作曲部会",
+      "originalLang": "ja"
+    }
+  },
+  "ticketStatus": "free",
+  "seating": "unreserved",
+  "reservation": {
+    "en": "Free admission; booking in advance through teket was required. Children below school age were asked not to attend.",
+    "ja": "入場無料・要事前申込（teket）。未就学児の入場はご遠慮ください。",
+    "_draft": []
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "2027-03-25-demo-featured",
+  "id": "demo-c4",
+  "title": {
+    "original": "Demo concert A — featured layout"
+  },
+  "start": {
+    "date": "2027-03-25",
+    "time": "19:00"
+  },
+  "doors": "18:30",
+  "end": {
+    "date": "2027-03-25",
+    "time": "21:00"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "demo-v2",
+  "eventType": [
+    "festival"
+  ],
+  "performances": [
+    {
+      "work": "w-uzumaki",
+      "performers": [
+        "demo-p4"
+      ],
+      "premiere": "world"
+    },
+    {
+      "work": "w-yh3",
+      "performers": [
+        "demo-p4"
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "label": {
+        "en": "General",
+        "ja": "一般"
+      },
+      "price": 3500,
+      "currency": "JPY",
+      "advance": true
+    },
+    {
+      "label": {
+        "en": "Students",
+        "ja": "学生"
+      },
+      "price": 1500,
+      "currency": "JPY"
+    }
+  ],
+  "seating": "unreserved",
+  "sameDay": true,
+  "ticketStatus": "on-sale",
+  "status": "confirmed",
+  "visibility": "public",
+  "featured": true,
+  "ticketUrl": "https://example.com/demo-tickets",
+  "officialUrl": "https://example.com/demo-event",
+  "demo": true,
+  "review": "approved",
+  "updated": "2026-12-20"
+}

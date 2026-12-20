@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap print-sheet">
+  <p class="running-head"><a href="{{ p.href('/about/') }}">{{ p.t('nav.about') }}</a></p>
+  <h1 class="page-title">{{ p.t('about.worksList') }}</h1>
+  <p class="print-who"><span lang="en">Yufei Huang</span> <span lang="zh-Hans">黄昱斐</span> — {{ p.date_long(S.now.date(), False) }}</p>
+  <table class="print-table">
+    <thead><tr><th scope="col">{{ p.t('col.year') }}</th><th scope="col">{{ p.t('col.title') }}</th><th scope="col">{{ p.t('col.instrumentation') }}</th><th scope="col">{{ p.t('col.duration') }}</th><th scope="col">{{ p.t('work.premiere') }}</th></tr></thead>
+    <tbody>
+    {% for w in S.listed_works() if not w.arrangement and 'popular' not in w.categories %}
+      <tr><td class="num">{{ w.year or '' }}</td><td><strong>{{ p.work_title(w) }}</strong>{% if w.subtitle %} {{ p.name_of(w.subtitle) }}{% endif %}{% if w.catalogue %} <span class="quiet">{{ w.catalogue }}</span>{% endif %}</td>
+        <td>{{ p.instrumentation(w) }}</td><td class="num">{{ p.dur(w) or '' }}</td>
+        <td>{% if w._premiere %}{% set pc = w._premiere[0] %}{{ p.date_short(pc._t.start_date) }}, {{ p.name_of(pc.title) }}{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="print-actions"><button type="button" class="action" data-print>{{ p.t('misc.print') }}</button></p>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//yufeihuang.art//Concerts//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+BEGIN:STANDARD
+DTSTART:20250101T000000
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:c-2026-08-25-suntory@yufeihuang.art
+DTSTAMP:20261220T013633Z
+LAST-MODIFIED:20261220T013633Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Tokyo:20260825T190000
+SUMMARY:Music Composition Workshop and Talk Session
+LOCATION:Blue Rose (Small Hall)\, Suntory Hall\, Tokyo
+DESCRIPTION:Yufei Huang: Visceral Mechanics (for violin\, viola and cello) 
+ — World première\nMaiko Matsuoka\, Sachiko Suda\, Aki Kitajima
+URL:https://www.yufeihuang.art/concerts/2026-08-25-suntory-hall-composition
+ -workshop/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

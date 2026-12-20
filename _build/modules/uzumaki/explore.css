@@ -1,0 +1,50 @@
+/* Uzumaki — ivory ground, a thin black spiral, four quiet markers, one burgundy reading mark. */
+.uz { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--col-gap); align-items: start; }
+.uz-stage { position: relative; }
+.uz-svg { width: 100%; max-width: 680px; aspect-ratio: 1; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.uz-svg:active { cursor: grabbing; }
+.uz-svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 50%; }
+.uz-ring { fill: none; stroke: var(--rule); stroke-width: 1; }
+.uz-tick { stroke: var(--ink-3); stroke-width: 1; }
+.uz-mark { fill: var(--accent); }
+.uz-ray { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 2 5; }
+.uz-ray.is-top { stroke: var(--accent); stroke-dasharray: none; }
+.uz-spiral { fill: none; stroke: var(--ink); stroke-width: 1.15; vector-effect: non-scaling-stroke; }
+.uz-octave { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.uz-chain { fill: none; stroke: var(--accent); stroke-width: 1.2; opacity: 0; transition: opacity var(--dur) var(--ease); vector-effect: non-scaling-stroke; }
+.uz-chain.is-shown { opacity: .85; }
+.uz-chain-vn2 { stroke-dasharray: 5 4; }
+.uz-dot { cursor: pointer; outline: none; }
+.uz-hit { fill: transparent; }
+.uz-dot-c { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; transition: fill var(--dur) var(--ease); vector-effect: non-scaling-stroke; }
+.uz-dot.is-chosen .uz-dot-c { fill: var(--ink); }
+.uz-dot.is-top .uz-dot-c, .uz-dot.is-sounding .uz-dot-c { fill: var(--accent); stroke: var(--accent); }
+.uz-dot:focus-visible .uz-dot-c { stroke: var(--accent); stroke-width: 3; }
+.uz-pc { --latin: var(--latin-display); font-size: 30px; fill: var(--ink-2); }
+.uz-pc.is-top { fill: var(--accent); }
+.uz-marker { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+
+.uz-panel { display: flex; flex-direction: column; gap: 1rem; padding-top: .5rem; }
+.uz-flag { margin: 0; }
+.uz-flag .flag { margin-left: 0; }
+.uz-note { --latin: var(--latin-display); font-size: clamp(3.5rem, 7vw, 5.5rem); line-height: .9; margin: 0 0 .5rem; color: var(--accent); }
+.uz-label { margin: 0 0 .35rem; font-size: var(--t-small); font-style: italic; color: var(--ink-2); }
+.uz-none { margin: 0; color: var(--ink-2); }
+.uz-list li { display: grid; grid-template-columns: minmax(0, 1fr) 3rem 5.5rem 3.5rem; gap: .5rem; padding: .3rem 0; border-bottom: 1px solid var(--rule); font-size: var(--t-small); align-items: baseline; }
+.uz-list li:first-child { border-top: 1px solid var(--rule); }
+.uz-num { --latin: var(--latin-mono); font-size: .75rem; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.uz-instruments { display: flex; flex-wrap: wrap; gap: .4rem .5rem; align-items: center; }
+.uz-instruments .uz-label { width: 100%; }
+.uz-inst { background: none; border: 1px solid var(--rule); min-height: 40px; padding: .3rem .75rem; font-size: var(--t-small); }
+.uz-inst[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.uz-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.uz-controls .action { font-size: var(--t-small); min-height: 40px; padding: .35rem .8rem; }
+.uz-msg { margin: 0; font-size: var(--t-small); color: var(--accent); min-height: 1.4em; }
+.uz-how summary { cursor: pointer; font-size: var(--t-small); color: var(--ink-2); }
+.uz-how p { font-size: var(--t-small); margin: .5rem 0 0; max-width: 34em; }
+.uz-proto { margin: 0; font-size: .8125rem; color: var(--ink-2); border-top: 1px solid var(--rule); padding-top: .75rem; max-width: 34em; }
+@media (max-width: 860px) {
+  .uz { grid-template-columns: minmax(0, 1fr); }
+  .uz-svg { max-width: 520px; margin: 0 auto; }
+}
+.uz-foot { margin: .4rem 0 0; font-size: .8125rem; color: var(--ink-2); }

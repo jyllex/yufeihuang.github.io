@@ -1,0 +1,62 @@
+{
+  "slug": "visceral-mechanics",
+  "id": "w-yh6",
+  "catalogue": "YH.6",
+  "legacy": [
+    "/yh6/"
+  ],
+  "title": {
+    "original": "Visceral Mechanics"
+  },
+  "year": 2026,
+  "duration": {
+    "seconds": 525,
+    "approx": true
+  },
+  "players": [
+    {
+      "instrument": "violin"
+    },
+    {
+      "instrument": "viola"
+    },
+    {
+      "instrument": "cello"
+    }
+  ],
+  "categories": [
+    "chamber"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "featured": 1,
+  "fragment": {
+    "file": "media/fragments/visceral-mechanics-bars-13-14.png",
+    "caption": {
+      "en": "Visceral Mechanics, bars 13–14",
+      "ja": "Visceral Mechanics 第13–14小節",
+      "zh": "Visceral Mechanics 第13–14小节"
+    }
+  },
+  "notes": {
+    "en": "*Visceral Mechanics* explores tension as a condition felt before it is understood. It is present in the body as pressure, resistance, and the anticipation of release; in the music, it emerges through restrained motion, unstable repetition, and the friction between physical gesture and sounding result.\n\nThe work unfolds at a measured pace, with each section growing from traces of the one before it. Materials are extended, compressed, and displaced, causing seemingly continuous processes to become gradually unsettled. Rather than moving directly toward a conventional climax, the music accumulates pressure beneath its surface.\n\nNear the end, this restraint gives way to a sudden, relentless outburst. The rupture does not resolve the tension so much as expose what has been active throughout: an inward force continually shaping the music from within.",
+    "ja": "『Visceral Mechanics』は、理解されるより先に身体で感じられる「緊張」を扱っている。それは圧力や抵抗、解放への予感として身体に現れ、音楽の中では、抑制された運動、不安定な反復、身体的な身振りとそこから生じる響きとの摩擦として姿を現す。\n\n全曲は抑制された速度の中で進み、各セクションは直前の部分に残された素材から成長していく。素材は引き伸ばされ、圧縮され、ずらされることで、連続しているように見えた過程が少しずつ不安定になっていく。音楽は通常のクライマックスへ直線的に向かうのではなく、表面下に圧力を蓄積し続ける。\n\n終盤、その抑制は突然、容赦のない爆発へと転じる。しかしこの断裂は緊張を解消するのではなく、全曲を通して働き続けていたもの——音楽を内側から形づくる力——を露出させる。"
+  },
+  "scores": [
+    {
+      "id": "s-yh6",
+      "kind": "full",
+      "file": "s/00_yh6_publish.pdf",
+      "pages": 21,
+      "download": true,
+      "visibility": "public"
+    }
+  ],
+  "texts": [
+    "visceral-mechanics-premiere-thoughts"
+  ],
+  "source": "Programme note and ca. 8′45″ from the published score (s/00_yh6_publish.pdf). The old site said 8 min.",
+  "moduleIdea": "Three interconnected geometric structures; moving one causes a related change in another (brief §12.5). Not started.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

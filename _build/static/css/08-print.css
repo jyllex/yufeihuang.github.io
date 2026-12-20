@@ -1,0 +1,12 @@
+/* ---------------------------------------------------------------- print */
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root { --paper: #fff; --ink: #000; --ink-2: #444; --rule: #bbb; --texture-opacity: 0; --player-h: 0px; }
+  body::before { display: none; }
+  .masthead, .colophon, .player, .preview-bar, .skip, .actions, .action-bar, .print-actions, .cat-controls, .view-switch, .menu, .back, .related { display: none !important; }
+  a { text-decoration: none; }
+  .print-sheet { padding: 0; }
+  .print-table { font-size: 9.5pt; }
+  .print-table tr { break-inside: avoid; }
+  .band, .work-section { break-inside: avoid-page; }
+}

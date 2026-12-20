@@ -1,0 +1,31 @@
+{
+  "slug": "shin-no-mihashira",
+  "id": "w-shin-no-mihashira",
+  "title": {
+    "original": "Shin-No-Mihashira",
+    "alt": {
+      "text": "心御柱",
+      "lang": "ja"
+    }
+  },
+  "year": 2026,
+  "duration": {
+    "seconds": 370,
+    "approx": true
+  },
+  "players": [
+    {
+      "instrument": "orchestra"
+    }
+  ],
+  "categories": [
+    "orchestra"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "featured": 5,
+  "source": "Brief §33: orchestra, 2026, approximately 6′10″.",
+  "moduleIdea": "Exchange elements between two structures step by step (brief §12.4). Not started.",
+  "review": "approved",
+  "updated": "2026-12-20"
+}

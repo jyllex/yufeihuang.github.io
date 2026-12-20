@@ -1,0 +1,56 @@
+{
+  "slug": "2027-02-14-demo-afternoon",
+  "id": "demo-c2",
+  "title": {
+    "original": "Demo concert B — afternoon"
+  },
+  "start": {
+    "date": "2027-02-14",
+    "time": "14:00"
+  },
+  "doors": "13:30",
+  "end": {
+    "date": "2027-02-14",
+    "time": "15:30"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "demo-v1",
+  "eventType": [
+    "university"
+  ],
+  "performances": [
+    {
+      "work": "w-yh6",
+      "performers": [
+        "demo-p1"
+      ]
+    }
+  ],
+  "tickets": [
+    {
+      "label": {
+        "en": "General",
+        "ja": "一般"
+      },
+      "price": 2000,
+      "currency": "JPY"
+    },
+    {
+      "label": {
+        "en": "Students",
+        "ja": "学生"
+      },
+      "price": 1000,
+      "currency": "JPY"
+    }
+  ],
+  "seating": "unreserved",
+  "sameDay": true,
+  "ticketStatus": "sold-out",
+  "status": "confirmed",
+  "visibility": "public",
+  "ticketUrl": "https://example.com/demo-tickets",
+  "demo": true,
+  "review": "approved",
+  "updated": "2026-12-20"
+}

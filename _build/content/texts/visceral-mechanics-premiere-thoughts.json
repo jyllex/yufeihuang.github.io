@@ -1,0 +1,20 @@
+{
+  "id": "t-vm-premiere",
+  "slug": "visceral-mechanics-premiere-thoughts",
+  "route": "/blog/visceral-mechanics-premiere-thoughts/",
+  "title": {
+    "en": "Visceral Mechanics premiere / thoughts"
+  },
+  "date": "2026-08-27",
+  "lang": "en",
+  "work": "w-yh6",
+  "image": {
+    "file": "media/img/diary-visceral-mechanics.jpg",
+    "alt": {
+      "en": "Photograph from the Visceral Mechanics premiere"
+    }
+  },
+  "review": "approved",
+  "body": "visceral-mechanics-premiere-thoughts.html",
+  "source": "Diary post from the old site, kept at its original address."
+}

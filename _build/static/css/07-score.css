@@ -1,0 +1,62 @@
+/* ---------------------------------------------------------------- score viewer
+   The engraved PDF is the authority: pages are rendered as they are, never re-set. */
+.score-viewer { margin-top: .5rem; }
+.sv-intro { display: flex; gap: 1.5rem; align-items: flex-end; }
+.sv-cover { padding: 0; border: 1px solid var(--rule); background: #fff; width: 132px; flex: none; transition: border-color var(--dur) var(--ease); }
+.sv-cover:hover { border-color: var(--ink); }
+.sv-cover img { mix-blend-mode: normal; }
+.sv-kind { margin: 0; font-size: var(--t-meta); }
+.sv-intro .actions { margin-top: .75rem; }
+.score-viewer.is-open .sv-intro { display: none; }
+
+.sv-shell { border: 1px solid var(--ink); background: var(--paper); }
+.sv-shell:fullscreen { display: flex; flex-direction: column; width: 100vw; height: 100vh; border: 0; }
+.sv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .6rem;
+  padding: .35rem .5rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t-small);
+  background: var(--paper);
+}
+.sv-bar button, .sv-bar a {
+  min-width: 40px; min-height: 40px;
+  padding: 0 .55rem;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  font-size: var(--t-small);
+}
+.sv-bar button:hover, .sv-bar a:hover { border-color: var(--rule); color: var(--accent); }
+.sv-bar button[aria-pressed="true"] { border-color: var(--ink); }
+.sv-bar button:disabled { opacity: .35; cursor: default; }
+.sv-page { display: inline-flex; align-items: center; gap: .35rem; --latin: var(--latin-mono); font-size: .8125rem; }
+.sv-page input { width: 3.2em; text-align: center; border: 0; border-bottom: 1px solid var(--ink-3); background: transparent; font-size: 16px; padding: .2rem 0; --latin: var(--latin-mono); }
+.sv-zoom { --latin: var(--latin-mono); font-size: .8125rem; min-width: 3.5em; text-align: center; color: var(--ink-2); }
+.sv-sep { width: 1px; height: 22px; background: var(--rule); }
+.sv-grow { flex: 1; }
+.sv-follow { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--t-small); }
+.sv-follow[hidden] { display: none; }
+.sv-stage {
+  position: relative;
+  overflow: auto;
+  height: min(82vh, 920px);
+  background: var(--paper-2);
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
+}
+.sv-shell:fullscreen .sv-stage { height: auto; flex: 1; }
+.sv-pages { display: flex; gap: 14px; padding: 18px; width: max-content; min-width: 100%; justify-content: center; align-items: flex-start; transform-origin: 0 0; }
+.sv-sheet { position: relative; background: #fff; border: 1px solid var(--rule); flex: none; }
+.sv-sheet canvas { display: block; }
+.sv-mark { position: absolute; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); pointer-events: none; }
+.sv-status { padding: 2rem; color: var(--ink-2); }
+.sv-status a { margin-left: .5em; }
+@media (max-width: 640px) {
+  .sv-stage { height: 72vh; }
+  .sv-hide-sm { display: none !important; }
+}

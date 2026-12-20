@@ -1,0 +1,58 @@
+{
+  "slug": "2027-02-14-demo-evening",
+  "id": "demo-c3",
+  "title": {
+    "original": "デモ公演 C — 夜の部（同日2公演の表示テスト）",
+    "originalLang": "ja"
+  },
+  "start": {
+    "date": "2027-02-14",
+    "time": "19:00"
+  },
+  "doors": "18:30",
+  "timeZone": "Asia/Tokyo",
+  "venue": "demo-v2",
+  "eventType": [
+    "competition"
+  ],
+  "performances": [
+    {
+      "work": "w-yh7",
+      "performers": [
+        "demo-p3"
+      ],
+      "premiere": "japan"
+    }
+  ],
+  "tickets": [
+    {
+      "label": {
+        "en": "General",
+        "ja": "一般"
+      },
+      "price": 3000,
+      "currency": "JPY",
+      "advance": true
+    },
+    {
+      "label": {
+        "en": "Students",
+        "ja": "学生"
+      },
+      "price": 1500,
+      "currency": "JPY"
+    }
+  ],
+  "seating": "reserved",
+  "reservation": {
+    "en": "Reservations through the organiser (demo text).",
+    "ja": "主催者にて要予約（デモ文）"
+  },
+  "ticketStatus": "reservations-open",
+  "status": "confirmed",
+  "visibility": "public",
+  "ticketUrl": "https://example.com/demo-reservations",
+  "demo": true,
+  "review": "approved",
+  "updated": "2026-12-20"
+}
