@@ -251,6 +251,11 @@ class Page:
         c = f' class="{cls}"' if cls else ""
         return Markup(f'<picture{c}><source type="image/webp" srcset="{webp}" sizes="{sizes}"><img {attrs}{style}></picture>')
 
+    def image_is_wide(self, rel, widths=(360, 720, 1080)):
+        """True for a landscape image (wider than tall): poster cards show it whole on a mat."""
+        info = self.b.images.get(rel, widths)
+        return info["w"] > info["h"]
+
     def full_image(self, rel):
         info = self.b.images.get(rel, (480, 960, 1600))
         return self.asset(info["fallback"])

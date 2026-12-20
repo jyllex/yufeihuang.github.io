@@ -13,9 +13,14 @@ The live site on `main` is unchanged until the owner approves merging.
   from Guitar Pro.
 - The file named 阿馏之歌 is listed and engraved under its own title, 温情的遥忆 (A Memorable
   Fancy); 游步欣愉 keeps its name.
-- The Fourfold Prison and Visceral Mechanics: "Selected, 41st All Japan Composers
-  Competition (Tokyo International Association of Artists), 2026" on their pages, and in
-  the draft awards list.
+- 41st All Japan Composers Competition (Tokyo International Association of Artists):
+  The Fourfold Prison, Jury Prize (審査員賞); Visceral Mechanics, Second Prize (第2位). On
+  their pages and in the draft awards list.
+- 诗人的工作 (Bard's Adventure) and 退后 (A Step Back) added: the owner's own arrangements,
+  reworked in Guitar Pro like the rest, credited to Yufei Huang, linked to MyMusicSheet.
+- Concert poster cards all use one A-series frame. The JSCM card uses the cover of the
+  official 現音 Music of Our Time 2026 flyer (`poster` in the concert file); a landscape
+  image would sit whole on a mat.
 
 ## Changes of 20 December 2026, second round
 

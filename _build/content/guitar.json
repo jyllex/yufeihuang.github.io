@@ -457,6 +457,23 @@
       "file": "genshin impact_mondstadt_饰金的夜色.gp"
     },
     {
+      "id": "g-bards-adventure",
+      "group": "genshin",
+      "title": {
+        "original": "诗人的工作",
+        "originalLang": "zh",
+        "en": "Bard’s Adventure"
+      },
+      "by": {
+        "en": "Genshin Impact (HOYO-MiX)",
+        "ja": "原神（HOYO-MiX）",
+        "zh": "原神（HOYO-MiX）"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/65444",
+      "file": "genshin impact_pv_诗人的的工作.gp"
+    },
+    {
       "id": "g-a-dandelions-promise",
       "group": "jay",
       "title": {
@@ -622,6 +639,23 @@
         "pages": 9
       },
       "file": "jay chou_困兽之斗_伴奏.gp"
+    },
+    {
+      "id": "g-tui-hou",
+      "group": "jay",
+      "title": {
+        "original": "退后",
+        "originalLang": "zh",
+        "en": "A Step Back"
+      },
+      "by": {
+        "en": "Jay Chou",
+        "ja": "ジェイ・チョウ",
+        "zh": "周杰伦"
+      },
+      "players": 1,
+      "href": "https://www.mymusicsheet.com/yufeiyyy/128388",
+      "file": "jay chou_退后.gp"
     },
     {
       "id": "g-ghost-of-a-smile",

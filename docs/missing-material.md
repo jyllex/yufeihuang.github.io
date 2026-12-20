@@ -8,21 +8,17 @@ the public pages (and shown as marked placeholders in previews).
 
 Updated 20 Dec 2026, third round.
 
-1. **TIAA level** — The Fourfold Prison and Visceral Mechanics are listed as "selected"
-   (入選). If either won a prize (入賞, with a place), say which and the wording changes.
-2. **Guitar files credited to others** — five files in `00 完成` name another arranger and
-   are left off: 诗人的工作 and 退后 (玩吉他的Kevin; you sell "Bard's Adventure" and "A Step
-   Back" on MyMusicSheet), 兰亭序 (theia), 風を食む (弦花), Release My Soul (Kevin). Add any
-   that are yours?
-3. **Guitar Pro "Force stylesheet"** — your Guitar Pro forces the "default" stylesheet on
+1. **Guitar files credited to others** — three files in `00 完成` name another arranger and
+   are left off: 兰亭序 (theia), 風を食む (弦花), Release My Soul (Kevin). Add any that are yours?
+2. **Guitar Pro "Force stylesheet"** — your Guitar Pro forces the "default" stylesheet on
    every file it opens, so the reworked files show your old style when opened. Change it to
    `yh_guitar_arrangement` (or turn it off) to see the new layout.
-4. **Upcoming premieres** — STUMME SCHWESTER (ECα, spring 2027) and The Pipes of Heaven and
+3. **Upcoming premieres** — STUMME SCHWESTER (ECα, spring 2027) and The Pipes of Heaven and
    Earth (Kei Kondo, March 2027): concert details once announced.
-5. **Not converted** — 永远的花火 (Lingering Blossom) and 海螺里的回音 exist only as MuseScore
+4. **Not converted** — 永远的花火 (Lingering Blossom) and 海螺里的回音 exist only as MuseScore
    files, and 15 loose .gp files sit outside `00 完成`. Add any of them?
-6. **Approve drafts** — "awards and selections" wording and the news entries.
-7. **Photographer credits** for the two portraits (home: at the piano; About: concrete wall).
+5. **Approve drafts** — "awards and selections" wording and the news entries.
+6. **Photographer credits** for the two portraits (home: at the piano; About: concrete wall).
 
 ## 2. For each composition (the six in the brief first)
 

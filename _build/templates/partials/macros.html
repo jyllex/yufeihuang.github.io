@@ -135,9 +135,11 @@
 {% macro concert_card(p, c, heading='h3') -%}
 {%- set t = c._t -%}
 <li class="ccard{{ ' is-cancelled' if c.status == 'cancelled' else '' }}{{ ' is-past' if c._past else '' }}" data-end="{{ t.last.isoformat() }}" data-works="{{ c.performances|map(attribute='work')|join(' ') }}">
-  <a class="ccard-poster{{ ' is-type' if not c.flyer else '' }}" href="{{ p.concert_url(c) }}" tabindex="-1" aria-hidden="true">
-    {%- if c.flyer -%}
-    {{ p.picture(c.flyer.file, '', sizes='(min-width: 1100px) 330px, (min-width: 640px) 30vw, 86vw', widths=(360, 720, 1080)) }}
+  {#- Every card has the same A-series frame: portrait flyers fill it, a landscape flyer sits whole on a mat. -#}
+  {%- set pimg = (c.poster or c.flyer).file if (c.poster or c.flyer) else None %}
+  <a class="ccard-poster{{ ' is-type' if not pimg else (' is-wide' if p.image_is_wide(pimg) else '') }}" href="{{ p.concert_url(c) }}" tabindex="-1" aria-hidden="true">
+    {%- if pimg -%}
+    {{ p.picture(pimg, '', sizes='(min-width: 1100px) 330px, (min-width: 640px) 30vw, 86vw', widths=(360, 720, 1080), ratio=False) }}
     {%- else -%}
     <span class="poster-type">
       <span class="pt-date">{{ p.date_long(t.start_date, False) }}</span>
