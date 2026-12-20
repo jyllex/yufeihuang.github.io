@@ -1560,6 +1560,21 @@
       "en": "Songs",
       "ja": "歌もの",
       "zh": "歌曲"
+    },
+    "guitar.group.game": {
+      "en": "Game music",
+      "ja": "ゲーム音楽",
+      "zh": "游戏音乐"
+    },
+    "guitar.video": {
+      "en": "Video",
+      "ja": "動画",
+      "zh": "视频"
+    },
+    "guitar.videoOf": {
+      "en": "Performance video on YouTube",
+      "ja": "YouTube の演奏動画",
+      "zh": "YouTube 演奏视频"
     }
   }
 }

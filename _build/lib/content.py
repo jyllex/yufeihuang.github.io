@@ -98,7 +98,7 @@ class Store:
         # public site only once guitar.json says "scoresPublic": true (the files stay out of git until then).
         self.guitar_scores_public = bool(raw["guitar_scores_public"])
         self.guitar_scores_linked = self.guitar_scores_public or self.preview
-        self.guitar_groups = [(k, [g for g in self.guitar if g.get("group", "pop") == k]) for k in ("genshin", "jay", "pop")]
+        self.guitar_groups = [(k, [g for g in self.guitar if g.get("group", "pop") == k]) for k in ("genshin", "game", "jay", "pop")]
         self.guitar_groups = [(k, gs) for k, gs in self.guitar_groups if gs]
         self._attach_demo_recordings(raw["recordings"])
         self._derive()

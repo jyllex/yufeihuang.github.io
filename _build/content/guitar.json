@@ -1,967 +1,1069 @@
 {
-  "_about": "All guitar arrangements in the owner's ‘00 完成’ (finished) folder, except ones credited to someone else. Each was re-engraved in Guitar Pro 8 with one stylesheet (notation + TAB) and exported to PDF by Guitar Pro; every one is credited to Yufei Huang. Public listing rule (owner, Dec 2026): an arrangement sold on MyMusicSheet shows only its MyMusicSheet link (‘href’); every other one links its free PDF. The PDFs of the MyMusicSheet ones stay out of git (see .gitignore). ‘players’ counts the parts shown in the file's own full-score view. Grouped by ‘group’: genshin, jay, pop.",
-  "scoresPublic": true,
-  "arrangements": [
-    {
-      "id": "g-lustrous-stars",
-      "group": "genshin",
-      "title": {
-        "original": "寒星遥遥",
-        "originalLang": "zh",
-        "en": "Lustrous Stars"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/139385",
-      "file": "genshin impact_fontaine_寒星遥遥 Lustrous Stars.gp"
-    },
-    {
-      "id": "g-across-the-meadows",
-      "group": "genshin",
-      "title": {
-        "original": "漫徊繁荫之原",
-        "originalLang": "zh",
-        "en": "Across the Meadows"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/139390",
-      "file": "genshin impact_fontaine_漫徊繁荫之原 Across the Meadows.gp"
-    },
-    {
-      "id": "g-anns-quiescent-residence",
-      "group": "genshin",
-      "title": {
-        "original": "安逸的静水",
-        "originalLang": "zh",
-        "en": "Ann's Quiescent Residence"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/anns-quiescent-residence.pdf",
-        "pages": 3
-      },
-      "file": "genshin impact_fontaine_安逸的静水 Ann's Quiescent Residence.gp"
-    },
-    {
-      "id": "g-le-souvenir-avec-le-crepuscule",
-      "group": "genshin",
-      "title": {
-        "original": "时暮的思眷",
-        "originalLang": "zh",
-        "en": "Le Souvenir avec le crépuscule"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "file": "genshin impact_fontaine_时暮的思眷 Le Souvenir avec le crepuscule.gp",
-      "href": "https://www.mymusicsheet.com/yufeiyyy/140522"
-    },
-    {
-      "id": "g-langage-des-fleurs",
-      "group": "genshin",
-      "title": {
-        "original": "昔时的花语",
-        "originalLang": "zh",
-        "en": "Langage des fleurs"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/langage-des-fleurs.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_fontaine_昔时的花语 Langage des fleurs.gp"
-    },
-    {
-      "id": "g-quand-la-lumiere-resplendira",
-      "group": "genshin",
-      "title": {
-        "original": "晨光初映时",
-        "originalLang": "zh",
-        "en": "Quand la lumière resplendira"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "file": "genshin impact_fontaine_晨光初映时 Quand la lumiere resplendira.gp",
-      "href": "https://www.mymusicsheet.com/yufeiyyy/139389"
-    },
-    {
-      "id": "g-tagelied-naechtlicher-gedanken",
-      "group": "genshin",
-      "title": {
-        "original": "挽夜的晓歌",
-        "originalLang": "zh",
-        "en": "Tagelied nächtlicher Gedanken"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/tagelied-naechtlicher-gedanken.pdf",
-        "pages": 3
-      },
-      "file": "genshin imapct_event_Tagelied nächtlicher Gedanken.gp"
-    },
-    {
-      "id": "g-lullaby-of-the-new-moon",
-      "group": "genshin",
-      "title": {
-        "original": "新月的摇篮曲（其一）：伴月同眠",
-        "originalLang": "zh",
-        "en": "Lullaby of the New Moon (I): Somnias a Luna"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/358553",
-      "file": "genshin impact_nodkrai_新月的摇篮曲.gp"
-    },
-    {
-      "id": "g-you-bu-xin-yu",
-      "group": "genshin",
-      "title": {
-        "original": "游步欣愉",
-        "originalLang": "zh"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "file": "genshin impact_nodkrai_游步欣愉.gp",
-      "href": "https://www.mymusicsheet.com/yufeiyyy/319201"
-    },
-    {
-      "id": "g-a-memorable-fancy",
-      "group": "genshin",
-      "title": {
-        "original": "温情的遥忆",
-        "originalLang": "zh",
-        "en": "A Memorable Fancy"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/65898",
-      "file": "genshin impact_inazuma_阿馏之歌.gp"
-    },
-    {
-      "id": "g-hua-san-zhi-yuan",
-      "group": "genshin",
-      "title": {
-        "original": "华散之缘",
-        "originalLang": "zh",
-        "en": "Hanachirusato"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/hua-san-zhi-yuan.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_inazuma_华散之缘.gp"
-    },
-    {
-      "id": "g-shen-hu-de-zhu-fu",
-      "group": "genshin",
-      "title": {
-        "original": "神狐的祝福",
-        "originalLang": "zh",
-        "en": "Hakushin's Lullaby"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/shen-hu-de-zhu-fu.pdf",
-        "pages": 3
-      },
-      "file": "genshin impact_inazuma_神狐的祝福.gp"
-    },
-    {
-      "id": "g-wei-yi-lv-shui-chang",
-      "group": "genshin",
-      "title": {
-        "original": "逶迤绿水长",
-        "originalLang": "zh",
-        "en": "Winding River"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/wei-yi-lv-shui-chang.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_liyue_逶迤绿水长.gp"
-    },
-    {
-      "id": "g-eternal-anamnesis",
-      "group": "genshin",
-      "title": {
-        "original": "Eternal Anamnesis",
-        "originalLang": "en"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/eternal-anamnesis.pdf",
-        "pages": 4
-      },
-      "file": "genshin impact_mondstadt_eternal anamnesis.gp"
-    },
-    {
-      "id": "g-tender-strength",
-      "group": "genshin",
-      "title": {
-        "original": "同伴的力量",
-        "originalLang": "zh",
-        "en": "Tender Strength"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/tender-strength.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_mondstadt_同伴的力量.gp"
-    },
-    {
-      "id": "g-angels-share",
-      "group": "genshin",
-      "title": {
-        "original": "天使的馈赠",
-        "originalLang": "zh",
-        "en": "Angel's Share"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/angels-share.pdf",
-        "pages": 6
-      },
-      "file": "genshin impact_mondstadt_天使的馈赠.gp"
-    },
-    {
-      "id": "g-xi-wang-de-xin-yi-tian",
-      "group": "genshin",
-      "title": {
-        "original": "希望的新一天",
-        "originalLang": "zh",
-        "en": "A New Day with Hope"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/xi-wang-de-xin-yi-tian.pdf",
-        "pages": 3
-      },
-      "file": "genshin impact_mondstadt_希望的新一天.gp"
-    },
-    {
-      "id": "g-yue-liang-chu-dao-lai-de-ge",
-      "group": "genshin",
-      "title": {
-        "original": "月亮处盗来的歌",
-        "originalLang": "zh",
-        "en": "Stealing Words of the Moon"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/yue-liang-chu-dao-lai-de-ge.pdf",
-        "pages": 1
-      },
-      "file": "genshin impact_mondstadt_月亮处盗来的歌.gp"
-    },
-    {
-      "id": "g-yue-zhao-de-huang-ye",
-      "group": "genshin",
-      "title": {
-        "original": "月照的荒野",
-        "originalLang": "zh",
-        "en": "Moonlit Wilderness"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/yue-zhao-de-huang-ye.pdf",
-        "pages": 3
-      },
-      "file": "genshin impact_mondstadt_月照的荒野.gp"
-    },
-    {
-      "id": "g-jiao-jie-de-xiao-yan",
-      "group": "genshin",
-      "title": {
-        "original": "皎洁的笑颜",
-        "originalLang": "zh",
-        "en": "Moonlike Smile"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/jiao-jie-de-xiao-yan.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_mondstadt_皎洁的笑颜.gp"
-    },
-    {
-      "id": "g-po-xiao-qian-de-liu-guang",
-      "group": "genshin",
-      "title": {
-        "original": "破晓前的流光",
-        "originalLang": "zh",
-        "en": "Before Dawn, at the Winery"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "file": "genshin impact_mondstadt_破晓前的流光.gp",
-      "href": "https://www.mymusicsheet.com/yufeiyyy/68160"
-    },
-    {
-      "id": "g-another-day-in-mondstadt",
-      "group": "genshin",
-      "title": {
-        "original": "蒙德的又一天",
-        "originalLang": "zh",
-        "en": "Another Day in Mondstadt"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/another-day-in-mondstadt.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_mondstadt_蒙德的又一天.gp"
-    },
-    {
-      "id": "g-yin-bai-de-xi-wang",
-      "group": "genshin",
-      "title": {
-        "original": "银白的希望",
-        "originalLang": "zh",
-        "en": "Fragile Fantasy"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/yin-bai-de-xi-wang.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_mondstadt_银白的希望.gp"
-    },
-    {
-      "id": "g-shi-jin-de-ye-se",
-      "group": "genshin",
-      "title": {
-        "original": "饰金的夜色",
-        "originalLang": "zh",
-        "en": "Cold Night"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/shi-jin-de-ye-se.pdf",
-        "pages": 2
-      },
-      "file": "genshin impact_mondstadt_饰金的夜色.gp"
-    },
-    {
-      "id": "g-bards-adventure",
-      "group": "genshin",
-      "title": {
-        "original": "诗人的工作",
-        "originalLang": "zh",
-        "en": "Bard’s Adventure"
-      },
-      "by": {
-        "en": "Genshin Impact (HOYO-MiX)",
-        "ja": "原神（HOYO-MiX）",
-        "zh": "原神（HOYO-MiX）"
-      },
-      "players": 1,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/65444",
-      "file": "genshin impact_pv_诗人的的工作.gp"
-    },
-    {
-      "id": "g-a-dandelions-promise",
-      "group": "jay",
-      "title": {
-        "original": "蒲公英的约定",
-        "originalLang": "zh",
-        "en": "A Dandelion's Promise"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 1,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/65434",
-      "file": "jay chou_蒲公英的约定.gp"
-    },
-    {
-      "id": "g-i-truly-believe",
-      "group": "jay",
-      "title": {
-        "original": "我是如此相信",
-        "originalLang": "zh",
-        "en": "I Truly Believe"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 1,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/65451",
-      "file": "jay chou_我是如此相信.gp"
-    },
-    {
-      "id": "g-xin-yu",
-      "group": "jay",
-      "title": {
-        "original": "心雨",
-        "originalLang": "zh"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/xin-yu.pdf",
-        "pages": 3
-      },
-      "file": "jay chou_心雨.gp"
-    },
-    {
-      "id": "g-feng",
-      "group": "jay",
-      "title": {
-        "original": "枫",
-        "originalLang": "zh"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/feng.pdf",
-        "pages": 5
-      },
-      "file": "jay chou_枫.gp"
-    },
-    {
-      "id": "g-white-windmill",
-      "group": "jay",
-      "title": {
-        "original": "白色风车",
-        "originalLang": "zh"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/white-windmill.pdf",
-        "pages": 3
-      },
-      "file": "jay chou_白色风车.gp"
-    },
-    {
-      "id": "g-shuo-hao-de-xing-fu-ne",
-      "group": "jay",
-      "title": {
-        "original": "说好的幸福呢",
-        "originalLang": "zh"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/shuo-hao-de-xing-fu-ne.pdf",
-        "pages": 5
-      },
-      "file": "jay chou_说好的幸福呢.gp"
-    },
-    {
-      "id": "g-lan-ting-xu",
-      "group": "jay",
-      "title": {
-        "original": "兰亭序",
-        "originalLang": "zh"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/lan-ting-xu.pdf",
-        "pages": 5
-      },
-      "file": "jay chou_兰亭序.gp"
-    },
-    {
-      "id": "g-fen-lie",
-      "group": "jay",
-      "title": {
-        "original": "分裂",
-        "originalLang": "zh"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/fen-lie.pdf",
-        "pages": 10
-      },
-      "file": "jay chou_分裂_duo guitar.gp"
-    },
-    {
-      "id": "g-kun-shou-zhi-dou",
-      "group": "jay",
-      "title": {
-        "original": "困兽之斗",
-        "originalLang": "zh"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/kun-shou-zhi-dou.pdf",
-        "pages": 9
-      },
-      "file": "jay chou_困兽之斗_伴奏.gp"
-    },
-    {
-      "id": "g-tui-hou",
-      "group": "jay",
-      "title": {
-        "original": "退后",
-        "originalLang": "zh",
-        "en": "A Step Back"
-      },
-      "by": {
-        "en": "Jay Chou",
-        "ja": "ジェイ・チョウ",
-        "zh": "周杰伦"
-      },
-      "players": 1,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/128388",
-      "file": "jay chou_退后.gp"
-    },
-    {
-      "id": "g-ghost-of-a-smile",
-      "group": "pop",
-      "title": {
-        "original": "Ghost of a Smile",
-        "originalLang": "en"
-      },
-      "by": {
-        "en": "EGOIST"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/ghost-of-a-smile.pdf",
-        "pages": 12
-      },
-      "file": "egoist_ghost of a smile_duo guitar.gp"
-    },
-    {
-      "id": "g-omoi-wo-megurasu",
-      "group": "pop",
-      "title": {
-        "original": "想いを巡らす100の事象",
-        "originalLang": "ja"
-      },
-      "by": {
-        "en": "EGOIST"
-      },
-      "players": 2,
-      "href": "https://www.mymusicsheet.com/yufeiyyy/319246",
-      "file": "egoist_想いを巡らす100の事象.gp"
-    },
-    {
-      "id": "g-kataomoi",
-      "group": "pop",
-      "title": {
-        "original": "カタオモイ",
-        "originalLang": "ja"
-      },
-      "by": {
-        "en": "Aimer"
-      },
-      "players": 3,
-      "score": {
-        "href": "media/scores/guitar/kataomoi.pdf",
-        "pages": 11
-      },
-      "file": "aimer_カタオモイ.gp"
-    },
-    {
-      "id": "g-shirushi",
-      "group": "pop",
-      "title": {
-        "original": "シルシ",
-        "originalLang": "ja"
-      },
-      "by": {
-        "en": "LiSA"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/shirushi.pdf",
-        "pages": 2
-      },
-      "file": "LiSA_シルシ.gp"
-    },
-    {
-      "id": "g-sanshin-no-hana",
-      "group": "pop",
-      "title": {
-        "original": "三線の花",
-        "originalLang": "ja"
-      },
-      "by": {
-        "en": "BEGIN"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/sanshin-no-hana.pdf",
-        "pages": 4
-      },
-      "file": "BEGIN_三線の花.gp"
-    },
-    {
-      "id": "g-dried-flower",
-      "group": "pop",
-      "title": {
-        "original": "ドライフラワー",
-        "originalLang": "ja",
-        "en": "Dried Flower"
-      },
-      "by": {
-        "en": "Yuuri",
-        "ja": "優里",
-        "zh": "优里"
-      },
-      "players": 4,
-      "score": {
-        "href": "media/scores/guitar/dried-flower.pdf",
-        "pages": 13
-      },
-      "file": "優里_ドライフラワー_trio guitar.gp"
-    },
-    {
-      "id": "g-galileo-wa-koi-wo-suru",
-      "group": "pop",
-      "title": {
-        "original": "ガリレオは恋をする",
-        "originalLang": "ja"
-      },
-      "by": {
-        "en": "Yuuri",
-        "ja": "優里",
-        "zh": "优里"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/galileo-wa-koi-wo-suru.pdf",
-        "pages": 7
-      },
-      "file": "優里_ガリレオは恋をする_duo guitar.gp"
-    },
-    {
-      "id": "g-betelgeuse",
-      "group": "pop",
-      "title": {
-        "original": "ベテルギウス",
-        "originalLang": "ja",
-        "en": "Betelgeuse"
-      },
-      "by": {
-        "en": "Yuuri",
-        "ja": "優里",
-        "zh": "优里"
-      },
-      "players": 3,
-      "score": {
-        "href": "media/scores/guitar/betelgeuse.pdf",
-        "pages": 11
-      },
-      "file": "優里_ベテルギウス.gp"
-    },
-    {
-      "id": "g-hana",
-      "group": "pop",
-      "title": {
-        "original": "花",
-        "originalLang": "ja",
-        "en": "Hana"
-      },
-      "by": {
-        "en": "Fujii Kaze",
-        "ja": "藤井風",
-        "zh": "藤井风"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/hana.pdf",
-        "pages": 11
-      },
-      "file": "藤井風_花_duo guitar.gp"
-    },
-    {
-      "id": "g-suki-dakara",
-      "group": "pop",
-      "title": {
-        "original": "好きだから。",
-        "originalLang": "ja"
-      },
-      "by": {
-        "en": "Yuika",
-        "ja": "ユイカ"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/suki-dakara.pdf",
-        "pages": 9
-      },
-      "file": "ユイカ_好きだから.gp"
-    },
-    {
-      "id": "g-shitsuren-song",
-      "group": "pop",
-      "title": {
-        "original": "失恋ソング沢山聴いて 泣いてばかりの私はもう。",
-        "originalLang": "ja"
-      },
-      "by": {
-        "en": "Riria.",
-        "ja": "りりあ。"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/shitsuren-song.pdf",
-        "pages": 10
-      },
-      "file": "りりあ_失恋ソング.gp"
-    },
-    {
-      "id": "g-specialz",
-      "group": "pop",
-      "title": {
-        "original": "SPECIALZ",
-        "originalLang": "en"
-      },
-      "by": {
-        "en": "King Gnu"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/specialz.pdf",
-        "pages": 5
-      },
-      "file": "king gnu_specialz.gp"
-    },
-    {
-      "id": "g-hanabi",
-      "group": "pop",
-      "title": {
-        "original": "HANABI",
-        "originalLang": "en"
-      },
-      "by": {
-        "en": "Mr.Children"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/hanabi.pdf",
-        "pages": 6
-      },
-      "file": "mrchildren_hanabi.gp"
-    },
-    {
-      "id": "g-hibana",
-      "group": "pop",
-      "title": {
-        "original": "ヒバナ",
-        "originalLang": "ja",
-        "en": "Hibana"
-      },
-      "by": {
-        "en": "DECO*27 feat. Hatsune Miku",
-        "ja": "DECO*27 feat. 初音ミク",
-        "zh": "DECO*27 feat. 初音未来"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/hibana.pdf",
-        "pages": 14
-      },
-      "file": "初音ミク_hibana.gp"
-    },
-    {
-      "id": "g-hello-again",
-      "group": "pop",
-      "title": {
-        "original": "Hello, Again ～昔からある場所～",
-        "originalLang": "ja"
-      },
-      "by": {
-        "en": "Ayaka (Tales of Arise)",
-        "ja": "絢香（テイルズ オブ アライズ）",
-        "zh": "绚香（《破晓传奇》）"
-      },
-      "players": 1,
-      "file": "tales of arise_Hello, Again ～昔からある場所～.gp",
-      "href": "https://www.mymusicsheet.com/yufeiyyy/198075"
-    },
-    {
-      "id": "g-itsuka",
-      "group": "pop",
-      "title": {
-        "original": "Itsuka",
-        "originalLang": "en"
-      },
-      "by": {
-        "en": "Hiroyuki Sawano",
-        "ja": "澤野弘之",
-        "zh": "泽野弘之"
-      },
-      "players": 2,
-      "score": {
-        "href": "media/scores/guitar/itsuka.pdf",
-        "pages": 10
-      },
-      "file": "泽野弘之_itsuka.gp"
-    },
-    {
-      "id": "g-hui-liu",
-      "group": "pop",
-      "title": {
-        "original": "回留",
-        "originalLang": "zh",
-        "en": "Revisited"
-      },
-      "by": {
-        "en": "Khalil Fong",
-        "ja": "方大同",
-        "zh": "方大同"
-      },
-      "players": 1,
-      "score": {
-        "href": "media/scores/guitar/hui-liu.pdf",
-        "pages": 2
-      },
-      "file": "khalil fong_回留.gp"
-    }
-  ]
+ "_about": "All guitar arrangements in the owner's ‘00 完成’ (finished) folder, except ones credited to someone else. Each was refined and re-engraved in Guitar Pro 8 (Dec 2026: two voices — melody and chords stems up, held bass stems down — left- and right-hand fingering, barré and position marks, string numbers, rhythm under the TAB, performance notes; same tuning and arrangement) with one stylesheet and exported to PDF by Guitar Pro; every one is credited to Yufei Huang. Public listing rule (owner, Dec 2026): an arrangement sold on MyMusicSheet shows only its MyMusicSheet link (‘href’); every other one links its free PDF. The PDFs of the MyMusicSheet ones stay out of git (see .gitignore). ‘players’ counts the parts shown in the file's own full-score view. Grouped by ‘group’: genshin, jay, pop. 'video' is the arrangement's own performance on the owner's YouTube channel, where one exists. Groups: genshin, game, jay, pop.",
+ "scoresPublic": true,
+ "arrangements": [
+  {
+   "id": "g-lustrous-stars",
+   "group": "genshin",
+   "title": {
+    "original": "寒星遥遥",
+    "originalLang": "zh",
+    "en": "Lustrous Stars"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/139385",
+   "file": "genshin impact_fontaine_寒星遥遥 Lustrous Stars.gp",
+   "video": "https://www.youtube.com/watch?v=67yFAik9Wrk"
+  },
+  {
+   "id": "g-across-the-meadows",
+   "group": "genshin",
+   "title": {
+    "original": "漫徊繁荫之原",
+    "originalLang": "zh",
+    "en": "Across the Meadows"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/139390",
+   "file": "genshin impact_fontaine_漫徊繁荫之原 Across the Meadows.gp",
+   "video": "https://www.youtube.com/watch?v=6kjcB-IX3bE"
+  },
+  {
+   "id": "g-anns-quiescent-residence",
+   "group": "genshin",
+   "title": {
+    "original": "安逸的静水",
+    "originalLang": "zh",
+    "en": "Ann's Quiescent Residence"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/anns-quiescent-residence.pdf",
+    "pages": 4
+   },
+   "file": "genshin impact_fontaine_安逸的静水 Ann's Quiescent Residence.gp"
+  },
+  {
+   "id": "g-le-souvenir-avec-le-crepuscule",
+   "group": "genshin",
+   "title": {
+    "original": "时暮的思眷",
+    "originalLang": "zh",
+    "en": "Le Souvenir avec le crépuscule"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "file": "genshin impact_fontaine_时暮的思眷 Le Souvenir avec le crepuscule.gp",
+   "href": "https://www.mymusicsheet.com/yufeiyyy/140522",
+   "video": "https://www.youtube.com/watch?v=IgAAo2ThRsE"
+  },
+  {
+   "id": "g-langage-des-fleurs",
+   "group": "genshin",
+   "title": {
+    "original": "昔时的花语",
+    "originalLang": "zh",
+    "en": "Langage des fleurs"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/langage-des-fleurs.pdf",
+    "pages": 2
+   },
+   "file": "genshin impact_fontaine_昔时的花语 Langage des fleurs.gp"
+  },
+  {
+   "id": "g-quand-la-lumiere-resplendira",
+   "group": "genshin",
+   "title": {
+    "original": "晨光初映时",
+    "originalLang": "zh",
+    "en": "Quand la lumière resplendira"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "file": "genshin impact_fontaine_晨光初映时 Quand la lumiere resplendira.gp",
+   "href": "https://www.mymusicsheet.com/yufeiyyy/139389",
+   "video": "https://www.youtube.com/watch?v=CRNvXLJdpMM"
+  },
+  {
+   "id": "g-tagelied-naechtlicher-gedanken",
+   "group": "genshin",
+   "title": {
+    "original": "挽夜的晓歌",
+    "originalLang": "zh",
+    "en": "Tagelied nächtlicher Gedanken"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/tagelied-naechtlicher-gedanken.pdf",
+    "pages": 4
+   },
+   "file": "genshin imapct_event_Tagelied nächtlicher Gedanken.gp"
+  },
+  {
+   "id": "g-lullaby-of-the-new-moon",
+   "group": "genshin",
+   "title": {
+    "original": "新月的摇篮曲（其一）：伴月同眠",
+    "originalLang": "zh",
+    "en": "Lullaby of the New Moon (I): Somnias a Luna"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/358553",
+   "file": "genshin impact_nodkrai_新月的摇篮曲.gp",
+   "video": "https://www.youtube.com/watch?v=ufVTVVJJG_k"
+  },
+  {
+   "id": "g-you-bu-xin-yu",
+   "group": "genshin",
+   "title": {
+    "original": "游步欣愉",
+    "originalLang": "zh"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "file": "genshin impact_nodkrai_游步欣愉.gp",
+   "href": "https://www.mymusicsheet.com/yufeiyyy/319201",
+   "video": "https://www.youtube.com/watch?v=a_6E3ZYGBM4"
+  },
+  {
+   "id": "g-a-memorable-fancy",
+   "group": "genshin",
+   "title": {
+    "original": "温情的遥忆",
+    "originalLang": "zh",
+    "en": "A Memorable Fancy"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/65898",
+   "file": "genshin impact_inazuma_阿馏之歌.gp",
+   "video": "https://www.youtube.com/watch?v=-dXlEjbTHyc"
+  },
+  {
+   "id": "g-hua-san-zhi-yuan",
+   "group": "genshin",
+   "title": {
+    "original": "华散之缘",
+    "originalLang": "zh",
+    "en": "Hanachirusato"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/hua-san-zhi-yuan.pdf",
+    "pages": 3
+   },
+   "file": "genshin impact_inazuma_华散之缘.gp"
+  },
+  {
+   "id": "g-shen-hu-de-zhu-fu",
+   "group": "genshin",
+   "title": {
+    "original": "神狐的祝福",
+    "originalLang": "zh",
+    "en": "Hakushin's Lullaby"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/shen-hu-de-zhu-fu.pdf",
+    "pages": 3
+   },
+   "file": "genshin impact_inazuma_神狐的祝福.gp"
+  },
+  {
+   "id": "g-wei-yi-lv-shui-chang",
+   "group": "genshin",
+   "title": {
+    "original": "逶迤绿水长",
+    "originalLang": "zh",
+    "en": "Winding River"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/wei-yi-lv-shui-chang.pdf",
+    "pages": 2
+   },
+   "file": "genshin impact_liyue_逶迤绿水长.gp"
+  },
+  {
+   "id": "g-eternal-anamnesis",
+   "group": "genshin",
+   "title": {
+    "original": "Eternal Anamnesis",
+    "originalLang": "en"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/eternal-anamnesis.pdf",
+    "pages": 5
+   },
+   "file": "genshin impact_mondstadt_eternal anamnesis.gp"
+  },
+  {
+   "id": "g-tender-strength",
+   "group": "genshin",
+   "title": {
+    "original": "同伴的力量",
+    "originalLang": "zh",
+    "en": "Tender Strength"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/tender-strength.pdf",
+    "pages": 3
+   },
+   "file": "genshin impact_mondstadt_同伴的力量.gp",
+   "video": "https://www.youtube.com/watch?v=rJ3ccLgw8cM"
+  },
+  {
+   "id": "g-angels-share",
+   "group": "genshin",
+   "title": {
+    "original": "天使的馈赠",
+    "originalLang": "zh",
+    "en": "Angel's Share"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/angels-share.pdf",
+    "pages": 7
+   },
+   "file": "genshin impact_mondstadt_天使的馈赠.gp"
+  },
+  {
+   "id": "g-xi-wang-de-xin-yi-tian",
+   "group": "genshin",
+   "title": {
+    "original": "希望的新一天",
+    "originalLang": "zh",
+    "en": "A New Day with Hope"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/xi-wang-de-xin-yi-tian.pdf",
+    "pages": 3
+   },
+   "file": "genshin impact_mondstadt_希望的新一天.gp",
+   "video": "https://www.youtube.com/watch?v=Nat2jr-pjb0"
+  },
+  {
+   "id": "g-yue-liang-chu-dao-lai-de-ge",
+   "group": "genshin",
+   "title": {
+    "original": "月亮处盗来的歌",
+    "originalLang": "zh",
+    "en": "Stealing Words of the Moon"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/yue-liang-chu-dao-lai-de-ge.pdf",
+    "pages": 2
+   },
+   "file": "genshin impact_mondstadt_月亮处盗来的歌.gp"
+  },
+  {
+   "id": "g-yue-zhao-de-huang-ye",
+   "group": "genshin",
+   "title": {
+    "original": "月照的荒野",
+    "originalLang": "zh",
+    "en": "Moonlit Wilderness"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/yue-zhao-de-huang-ye.pdf",
+    "pages": 3
+   },
+   "file": "genshin impact_mondstadt_月照的荒野.gp"
+  },
+  {
+   "id": "g-jiao-jie-de-xiao-yan",
+   "group": "genshin",
+   "title": {
+    "original": "皎洁的笑颜",
+    "originalLang": "zh",
+    "en": "Moonlike Smile"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/jiao-jie-de-xiao-yan.pdf",
+    "pages": 3
+   },
+   "file": "genshin impact_mondstadt_皎洁的笑颜.gp"
+  },
+  {
+   "id": "g-po-xiao-qian-de-liu-guang",
+   "group": "genshin",
+   "title": {
+    "original": "破晓前的流光",
+    "originalLang": "zh",
+    "en": "Before Dawn, at the Winery"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "file": "genshin impact_mondstadt_破晓前的流光.gp",
+   "href": "https://www.mymusicsheet.com/yufeiyyy/68160",
+   "video": "https://www.youtube.com/watch?v=v5TA6T-j4Ws"
+  },
+  {
+   "id": "g-another-day-in-mondstadt",
+   "group": "genshin",
+   "title": {
+    "original": "蒙德的又一天",
+    "originalLang": "zh",
+    "en": "Another Day in Mondstadt"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/another-day-in-mondstadt.pdf",
+    "pages": 3
+   },
+   "file": "genshin impact_mondstadt_蒙德的又一天.gp"
+  },
+  {
+   "id": "g-yin-bai-de-xi-wang",
+   "group": "genshin",
+   "title": {
+    "original": "银白的希望",
+    "originalLang": "zh",
+    "en": "Fragile Fantasy"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/yin-bai-de-xi-wang.pdf",
+    "pages": 3
+   },
+   "file": "genshin impact_mondstadt_银白的希望.gp"
+  },
+  {
+   "id": "g-shi-jin-de-ye-se",
+   "group": "genshin",
+   "title": {
+    "original": "饰金的夜色",
+    "originalLang": "zh",
+    "en": "Cold Night"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/shi-jin-de-ye-se.pdf",
+    "pages": 2
+   },
+   "file": "genshin impact_mondstadt_饰金的夜色.gp"
+  },
+  {
+   "id": "g-bards-adventure",
+   "group": "genshin",
+   "title": {
+    "original": "诗人的工作",
+    "originalLang": "zh",
+    "en": "Bard’s Adventure"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/65444",
+   "file": "genshin impact_pv_诗人的的工作.gp",
+   "video": "https://www.youtube.com/watch?v=kiY0znF4Q6Y"
+  },
+  {
+   "id": "g-a-dandelions-promise",
+   "group": "jay",
+   "title": {
+    "original": "蒲公英的约定",
+    "originalLang": "zh",
+    "en": "A Dandelion's Promise"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 1,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/65434",
+   "file": "jay chou_蒲公英的约定.gp",
+   "video": "https://www.youtube.com/watch?v=SzsASgdpruw"
+  },
+  {
+   "id": "g-i-truly-believe",
+   "group": "jay",
+   "title": {
+    "original": "我是如此相信",
+    "originalLang": "zh",
+    "en": "I Truly Believe"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 1,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/65451",
+   "file": "jay chou_我是如此相信.gp",
+   "video": "https://www.youtube.com/watch?v=5TIfRbaquL0"
+  },
+  {
+   "id": "g-xin-yu",
+   "group": "jay",
+   "title": {
+    "original": "心雨",
+    "originalLang": "zh"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/xin-yu.pdf",
+    "pages": 6
+   },
+   "file": "jay chou_心雨.gp"
+  },
+  {
+   "id": "g-feng",
+   "group": "jay",
+   "title": {
+    "original": "枫",
+    "originalLang": "zh"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/feng.pdf",
+    "pages": 7
+   },
+   "file": "jay chou_枫.gp",
+   "video": "https://www.youtube.com/watch?v=wtjhlAVk5lk"
+  },
+  {
+   "id": "g-white-windmill",
+   "group": "jay",
+   "title": {
+    "original": "白色风车",
+    "originalLang": "zh"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/white-windmill.pdf",
+    "pages": 6
+   },
+   "file": "jay chou_白色风车.gp"
+  },
+  {
+   "id": "g-shuo-hao-de-xing-fu-ne",
+   "group": "jay",
+   "title": {
+    "original": "说好的幸福呢",
+    "originalLang": "zh"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/shuo-hao-de-xing-fu-ne.pdf",
+    "pages": 7
+   },
+   "file": "jay chou_说好的幸福呢.gp"
+  },
+  {
+   "id": "g-lan-ting-xu",
+   "group": "jay",
+   "title": {
+    "original": "兰亭序",
+    "originalLang": "zh"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/lan-ting-xu.pdf",
+    "pages": 5
+   },
+   "file": "jay chou_兰亭序.gp"
+  },
+  {
+   "id": "g-fen-lie",
+   "group": "jay",
+   "title": {
+    "original": "分裂",
+    "originalLang": "zh"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/fen-lie.pdf",
+    "pages": 11
+   },
+   "file": "jay chou_分裂_duo guitar.gp"
+  },
+  {
+   "id": "g-kun-shou-zhi-dou",
+   "group": "jay",
+   "title": {
+    "original": "困兽之斗",
+    "originalLang": "zh"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/kun-shou-zhi-dou.pdf",
+    "pages": 11
+   },
+   "file": "jay chou_困兽之斗_伴奏.gp"
+  },
+  {
+   "id": "g-tui-hou",
+   "group": "jay",
+   "title": {
+    "original": "退后",
+    "originalLang": "zh",
+    "en": "A Step Back"
+   },
+   "by": {
+    "en": "Jay Chou",
+    "ja": "ジェイ・チョウ",
+    "zh": "周杰伦"
+   },
+   "players": 1,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/128388",
+   "file": "jay chou_退后.gp",
+   "video": "https://www.youtube.com/watch?v=JqmA4YWBpAM"
+  },
+  {
+   "id": "g-ghost-of-a-smile",
+   "group": "pop",
+   "title": {
+    "original": "Ghost of a Smile",
+    "originalLang": "en"
+   },
+   "by": {
+    "en": "EGOIST"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/ghost-of-a-smile.pdf",
+    "pages": 12
+   },
+   "file": "egoist_ghost of a smile_duo guitar.gp"
+  },
+  {
+   "id": "g-omoi-wo-megurasu",
+   "group": "pop",
+   "title": {
+    "original": "想いを巡らす100の事象",
+    "originalLang": "ja"
+   },
+   "by": {
+    "en": "EGOIST"
+   },
+   "players": 2,
+   "href": "https://www.mymusicsheet.com/yufeiyyy/319246",
+   "file": "egoist_想いを巡らす100の事象.gp",
+   "video": "https://www.youtube.com/watch?v=8WQlAlr7N98"
+  },
+  {
+   "id": "g-kataomoi",
+   "group": "pop",
+   "title": {
+    "original": "カタオモイ",
+    "originalLang": "ja"
+   },
+   "by": {
+    "en": "Aimer"
+   },
+   "players": 3,
+   "score": {
+    "href": "media/scores/guitar/kataomoi.pdf",
+    "pages": 13
+   },
+   "file": "aimer_カタオモイ.gp"
+  },
+  {
+   "id": "g-shirushi",
+   "group": "pop",
+   "title": {
+    "original": "シルシ",
+    "originalLang": "ja"
+   },
+   "by": {
+    "en": "LiSA"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/shirushi.pdf",
+    "pages": 3
+   },
+   "file": "LiSA_シルシ.gp"
+  },
+  {
+   "id": "g-sanshin-no-hana",
+   "group": "pop",
+   "title": {
+    "original": "三線の花",
+    "originalLang": "ja"
+   },
+   "by": {
+    "en": "BEGIN"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/sanshin-no-hana.pdf",
+    "pages": 7
+   },
+   "file": "BEGIN_三線の花.gp"
+  },
+  {
+   "id": "g-dried-flower",
+   "group": "pop",
+   "title": {
+    "original": "ドライフラワー",
+    "originalLang": "ja",
+    "en": "Dried Flower"
+   },
+   "by": {
+    "en": "Yuuri",
+    "ja": "優里",
+    "zh": "优里"
+   },
+   "players": 4,
+   "score": {
+    "href": "media/scores/guitar/dried-flower.pdf",
+    "pages": 22
+   },
+   "file": "優里_ドライフラワー_trio guitar.gp",
+   "video": "https://www.youtube.com/watch?v=dCOCso0eFqc"
+  },
+  {
+   "id": "g-galileo-wa-koi-wo-suru",
+   "group": "pop",
+   "title": {
+    "original": "ガリレオは恋をする",
+    "originalLang": "ja"
+   },
+   "by": {
+    "en": "Yuuri",
+    "ja": "優里",
+    "zh": "优里"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/galileo-wa-koi-wo-suru.pdf",
+    "pages": 8
+   },
+   "file": "優里_ガリレオは恋をする_duo guitar.gp"
+  },
+  {
+   "id": "g-betelgeuse",
+   "group": "pop",
+   "title": {
+    "original": "ベテルギウス",
+    "originalLang": "ja",
+    "en": "Betelgeuse"
+   },
+   "by": {
+    "en": "Yuuri",
+    "ja": "優里",
+    "zh": "优里"
+   },
+   "players": 3,
+   "score": {
+    "href": "media/scores/guitar/betelgeuse.pdf",
+    "pages": 12
+   },
+   "file": "優里_ベテルギウス.gp"
+  },
+  {
+   "id": "g-hana",
+   "group": "pop",
+   "title": {
+    "original": "花",
+    "originalLang": "ja",
+    "en": "Hana"
+   },
+   "by": {
+    "en": "Fujii Kaze",
+    "ja": "藤井風",
+    "zh": "藤井风"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/hana.pdf",
+    "pages": 12
+   },
+   "file": "藤井風_花_duo guitar.gp",
+   "video": "https://www.youtube.com/watch?v=roVvaomvjfA"
+  },
+  {
+   "id": "g-suki-dakara",
+   "group": "pop",
+   "title": {
+    "original": "好きだから。",
+    "originalLang": "ja"
+   },
+   "by": {
+    "en": "Yuika",
+    "ja": "ユイカ"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/suki-dakara.pdf",
+    "pages": 10
+   },
+   "file": "ユイカ_好きだから.gp",
+   "video": "https://www.youtube.com/watch?v=RTe3YMUgzKM"
+  },
+  {
+   "id": "g-shitsuren-song",
+   "group": "pop",
+   "title": {
+    "original": "失恋ソング沢山聴いて 泣いてばかりの私はもう。",
+    "originalLang": "ja"
+   },
+   "by": {
+    "en": "Riria.",
+    "ja": "りりあ。"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/shitsuren-song.pdf",
+    "pages": 11
+   },
+   "file": "りりあ_失恋ソング.gp",
+   "video": "https://www.youtube.com/watch?v=SulvDmFZPWg"
+  },
+  {
+   "id": "g-specialz",
+   "group": "pop",
+   "title": {
+    "original": "SPECIALZ",
+    "originalLang": "en"
+   },
+   "by": {
+    "en": "King Gnu"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/specialz.pdf",
+    "pages": 6
+   },
+   "file": "king gnu_specialz.gp"
+  },
+  {
+   "id": "g-hanabi",
+   "group": "pop",
+   "title": {
+    "original": "HANABI",
+    "originalLang": "en"
+   },
+   "by": {
+    "en": "Mr.Children"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/hanabi.pdf",
+    "pages": 6
+   },
+   "file": "mrchildren_hanabi.gp"
+  },
+  {
+   "id": "g-hibana",
+   "group": "pop",
+   "title": {
+    "original": "ヒバナ",
+    "originalLang": "ja",
+    "en": "Hibana"
+   },
+   "by": {
+    "en": "DECO*27 feat. Hatsune Miku",
+    "ja": "DECO*27 feat. 初音ミク",
+    "zh": "DECO*27 feat. 初音未来"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/hibana.pdf",
+    "pages": 19
+   },
+   "file": "初音ミク_hibana.gp"
+  },
+  {
+   "id": "g-hello-again",
+   "group": "pop",
+   "title": {
+    "original": "Hello, Again ～昔からある場所～",
+    "originalLang": "ja"
+   },
+   "by": {
+    "en": "Ayaka (Tales of Arise)",
+    "ja": "絢香（テイルズ オブ アライズ）",
+    "zh": "绚香（《破晓传奇》）"
+   },
+   "players": 1,
+   "file": "tales of arise_Hello, Again ～昔からある場所～.gp",
+   "href": "https://www.mymusicsheet.com/yufeiyyy/198075"
+  },
+  {
+   "id": "g-itsuka",
+   "group": "pop",
+   "title": {
+    "original": "Itsuka",
+    "originalLang": "en"
+   },
+   "by": {
+    "en": "Hiroyuki Sawano",
+    "ja": "澤野弘之",
+    "zh": "泽野弘之"
+   },
+   "players": 2,
+   "score": {
+    "href": "media/scores/guitar/itsuka.pdf",
+    "pages": 11
+   },
+   "file": "泽野弘之_itsuka.gp"
+  },
+  {
+   "id": "g-hui-liu",
+   "group": "pop",
+   "title": {
+    "original": "回留",
+    "originalLang": "zh",
+    "en": "Revisited"
+   },
+   "by": {
+    "en": "Khalil Fong",
+    "ja": "方大同",
+    "zh": "方大同"
+   },
+   "players": 1,
+   "score": {
+    "href": "media/scores/guitar/hui-liu.pdf",
+    "pages": 4
+   },
+   "file": "khalil fong_回留.gp"
+  },
+  {
+   "id": "g-hana-solo",
+   "group": "pop",
+   "title": {
+    "original": "花",
+    "originalLang": "ja",
+    "en": "Hana (solo version, 2025)"
+   },
+   "by": {
+    "en": "Fujii Kaze",
+    "ja": "藤井風",
+    "zh": "藤井风"
+   },
+   "players": 1,
+   "file": "花 tab by 小黑白.gp",
+   "score": {
+    "href": "media/scores/guitar/hana-solo.pdf",
+    "pages": 6
+   }
+  },
+  {
+   "id": "g-silent-voices-of-the-night",
+   "group": "genshin",
+   "title": {
+    "original": "静夜的轻语",
+    "originalLang": "zh",
+    "en": "Silent Voices of the Night"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "file": "静夜的轻语silent voices of the night.gp",
+   "score": {
+    "href": "media/scores/guitar/silent-voices-of-the-night.pdf",
+    "pages": 3
+   }
+  },
+  {
+   "id": "g-the-ladys-final-answer",
+   "group": "genshin",
+   "title": {
+    "original": "淑女最后的答案",
+    "originalLang": "zh",
+    "en": "The Lady’s Final Answer"
+   },
+   "by": {
+    "en": "Genshin Impact (HOYO-MiX)",
+    "ja": "原神（HOYO-MiX）",
+    "zh": "原神（HOYO-MiX）"
+   },
+   "players": 1,
+   "file": "genshin impact_淑女最后的答案.gp",
+   "video": "https://www.youtube.com/watch?v=BHflW-mfMO0",
+   "score": {
+    "href": "media/scores/guitar/the-ladys-final-answer.pdf",
+    "pages": 3
+   }
+  },
+  {
+   "id": "g-priceless",
+   "group": "game",
+   "title": {
+    "original": "Priceless",
+    "originalLang": "en",
+    "en": "Jill’s theme"
+   },
+   "by": {
+    "en": "Final Fantasy XVI (Masayoshi Soken)",
+    "ja": "ファイナルファンタジーXVI（祖堅正慶）",
+    "zh": "最终幻想XVI（祖坚正庆）"
+   },
+   "players": 1,
+   "file": "priceless.gp",
+   "video": "https://www.youtube.com/watch?v=UsgcnwjRmkA",
+   "score": {
+    "href": "media/scores/guitar/priceless.pdf",
+    "pages": 4
+   }
+  }
+ ]
 }

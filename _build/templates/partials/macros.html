@@ -187,6 +187,7 @@
   <span class="grow-link">
     {%- if g.href %}<a href="{{ g.href }}" rel="noopener" aria-label="{{ p.t('guitar.scoreAt') }}: {{ g.title.en or g.title.original }}">{{ p.t('guitar.mms') }}</a>
     {%- elif pdf %}<a href="{{ p.asset(pdf) }}" aria-label="{{ p.t('guitar.pdfOf') }}: {{ g.title.en or g.title.original }}">{{ p.t('guitar.pdf') }}</a>{% endif -%}
+    {%- if g.video %}<a class="grow-video" href="{{ g.video }}" rel="noopener" aria-label="{{ p.t('guitar.videoOf') }}: {{ g.title.en or g.title.original }}">{{ p.t('guitar.video') }}</a>{% endif -%}
   </span>
 </li>
 {%- endmacro %}

@@ -133,3 +133,10 @@ The live site on `main` is unchanged until the owner approves merging.
 Further interactive editions; Verovio / MusicXML features; promotional graphic generator;
 printable CV; regional calendar feeds; email notifications; Google Calendar / Drive import
 with a private review step; privacy-respecting analytics (optional).
+
+## Guitar arrangements refined (Dec 2026, fourth round)
+
+- Every arrangement was refined in Guitar Pro 8 and re-exported to PDF by Guitar Pro: two voices (melody and chords stems up, held bass stems down), left- and right-hand fingering, barré lines and position numerals, string numbers, rhythm stems under the TAB, flat beams, tempo words, and performance notes at the head of page 1. Notes, tuning and arrangements are unchanged (checked note by note against the originals).
+- New on the list: 花 (solo version, 2025), 静夜的轻语, 淑女最后的答案, Priceless (new "Game music" group).
+- Each arrangement with a performance on the owner's guitar YouTube channel links it ('video' in guitar.json).
+- Originals before this round are kept on the owner's computer in `_gp before refine 2026-12-21` and `_pdf before refine 2026-12-21`.
