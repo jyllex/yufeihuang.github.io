@@ -50,11 +50,13 @@
     },
     "visual": {
       "kind": "photo",
-      "file": "media/img/portrait-piano.jpg",
+      "layout": "wide",
+      "file": "media/img/portrait-harbour.jpg",
+      "focus": "44% 55%",
       "alt": {
-        "en": "Yufei Huang at a piano, chin resting on one hand",
-        "ja": "ピアノの前で頬杖をつく黄昱斐",
-        "zh": "坐在钢琴前托着下巴的黄昱斐"
+        "en": "Yufei Huang on a bench in a harbour park, a white ship behind",
+        "ja": "港の公園のベンチに座る黄昱斐、背後に白い船",
+        "zh": "坐在港口公园长椅上的黄昱斐，身后是一艘白色的船"
       }
     },
     "featuredConcert": null,

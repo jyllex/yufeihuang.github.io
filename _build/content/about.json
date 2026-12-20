@@ -1,11 +1,11 @@
 {
   "_about": "About page. Every block has 'review': only 'approved' blocks appear in production builds. Nothing here is published until the owner approves it.",
   "portrait": {
-    "file": "media/img/portrait-wall.jpg",
+    "file": "media/img/portrait-piano.jpg",
     "alt": {
-      "en": "Yufei Huang seated against a concrete wall",
-      "ja": "コンクリートの壁の前に座る黄昱斐",
-      "zh": "靠着混凝土墙坐着的黄昱斐"
+      "en": "Yufei Huang at a piano, chin resting on one hand",
+      "ja": "ピアノの前で頬杖をつく黄昱斐",
+      "zh": "坐在钢琴前托着下巴的黄昱斐"
     },
     "credit": null,
     "review": "approved"

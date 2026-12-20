@@ -50,12 +50,27 @@
 :lang(ja) .intro, :lang(zh) .intro { --latin: var(--cjk); } /* CJK ellipsis sits mid-line */
 .hero-photo { position: relative; margin: 0; background: var(--paper-2); overflow: hidden; }
 .hero-photo picture, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-photo img { object-fit: cover; object-position: 50% 28%; }
+.hero-photo img { object-fit: cover; object-position: var(--focus, 50% 28%); }
 @media (max-width: 860px) {
   .hero-block { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero-photo { order: -1; aspect-ratio: 4 / 4.6; max-height: 78svh; }
   .hero-text { padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); padding-top: 2.25rem; }
   .display { font-size: clamp(3.5rem, 17vw, 5.5rem); }
+}
+
+/* wide hero: a landscape photo across the page, name and line beneath it */
+.hero-block.is-wide { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.hero-block.is-wide .hero-photo { order: -1; aspect-ratio: 16 / 9; max-height: calc(100svh - var(--header-h) - 2rem); width: 100%; }
+.hero-block.is-wide .hero-text {
+  flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 1.5rem var(--col-gap);
+  padding-block: clamp(36px, 4.5vw, 72px) clamp(40px, 5vw, 80px);
+  padding-right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)), env(safe-area-inset-right));
+}
+.hero-block.is-wide .intro { max-width: 16em; }
+@media (max-width: 860px) {
+  .hero-block.is-wide .hero-photo { aspect-ratio: 4 / 3.6; max-height: 70svh; }
+  .hero-block.is-wide .hero-text { flex-direction: column; align-items: flex-start; }
 }
 
 /* the three groups of works, side by side like the old Works page */
