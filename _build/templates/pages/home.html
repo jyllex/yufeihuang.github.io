@@ -17,14 +17,16 @@
     </div>
 {%- endset %}
 <section class="hero-block{{ ' is-wide' if wide else '' }}" aria-labelledby="name">
+  {% if not wide %}
   <div class="hero-text">
-    {% if not wide %}{{ name_block }}{% endif %}
+    {{ name_block }}
     <p class="intro">{{ p.L(home.intro) }}</p>
   </div>
+  {% endif %}
   {% if home.visual.kind == 'photo' %}
   <figure class="hero-photo"{% if home.visual.focus %} style="--focus: {{ home.visual.focus }}"{% endif %}>
     {{ p.picture(home.visual.file, p.text(home.visual.alt), sizes=('100vw' if wide else '(min-width: 900px) 50vw, 100vw'), widths=((800, 1400, 2000, 2800) if wide else (600, 900, 1200, 1800)), lazy=False, fetch_high=True, ratio=False) }}
-    {% if wide %}<div class="hero-mark">{{ name_block }}</div>{% endif %}
+    {% if wide %}<div class="hero-mark">{{ name_block }}<p class="intro">{{ p.L(home.intro) }}</p></div>{% endif %}
   </figure>
   {% endif %}
 </section>

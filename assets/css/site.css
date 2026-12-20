@@ -1066,7 +1066,7 @@ main:has(> .block:last-child) + .colophon { margin-top: 0; }
   padding-block: clamp(22px, 2.8vw, 44px);
   padding-right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)), env(safe-area-inset-right));
 }
-.hero-block.is-wide .intro { max-width: none; }
+.hero-block.is-wide .intro { max-width: 12.5em; }
 /* the name set on the photo, over the dark leaves on the left, like a film title card */
 .hero-photo::after { content: none; }
 .is-wide .hero-photo::after {
@@ -1083,12 +1083,16 @@ main:has(> .block:last-child) + .colophon { margin-top: 0; }
 .hero-mark .display { color: inherit; text-shadow: 0 1px 18px rgb(0 0 0 / .25); }
 .hero-mark .name-vertical { color: inherit; opacity: .92; }
 .hero-mark .name-vertical rt { color: inherit; opacity: .75; }
+.hero-mark .intro { color: inherit; margin-top: clamp(1.1rem, 2vw, 1.8rem); max-width: 12.5em; font-size: clamp(1.15rem, 1.7vw, 1.6rem); text-shadow: 0 1px 12px rgb(0 0 0 / .3); }
+.is-wide .hero-photo { max-height: calc(100svh - var(--header-h)); }
 @media (max-width: 860px) {
   .hero-block.is-wide .hero-photo { aspect-ratio: 4 / 3.6; max-height: 70svh; }
   .hero-block.is-wide .hero-text { flex-direction: column; align-items: flex-start; }
   .hero-mark .display { font-size: clamp(2.6rem, 12vw, 4.25rem); }
   .hero-mark .hero-name { flex-direction: column; gap: .5rem; }
   .hero-mark .name-vertical { writing-mode: horizontal-tb; font-size: 1.05rem; letter-spacing: .35em; margin: 0 0 0 .1em; }
+  .hero-mark .intro { font-size: 1.05rem; max-width: 15em; margin-top: .8rem; }
+  .hero-block.is-wide .hero-photo { aspect-ratio: 4 / 4.4; max-height: 78svh; }
   .is-wide .hero-photo img { object-position: 28% 55%; }
   .is-wide .hero-photo::after { background: linear-gradient(0deg, rgb(12 14 10 / .62) 0%, rgb(12 14 10 / .2) 45%, rgb(12 14 10 / 0) 65%); }
 }
