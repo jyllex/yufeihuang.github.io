@@ -294,7 +294,10 @@ class Store:
             w["_audio"] = [r for r in w["_recordings"] if r.get("audio")]
             w["_scores"] = self.public_assets(w.get("scores"))
             w["_videos"] = w.get("videos", [])
-            w["_has_recording"] = bool(w["_audio"] or w["_videos"] or w.get("links"))
+            for st in w.get("streaming", []):
+                if st.get("service") not in ("apple", "spotify", "deezer", "netease") or not str(st.get("href", "")).startswith("https://"):
+                    self._err(f"works/{w.get('id')}", f"bad streaming entry: {st}")
+            w["_has_recording"] = bool(w["_audio"] or w["_videos"] or w.get("links") or w.get("streaming"))
             w["_has_score"] = any(s.get("kind") in ("full", "preview") for s in w["_scores"])
             w["_interactive"] = w.get("level") == "A" and bool(w.get("module"))
             perfs = []

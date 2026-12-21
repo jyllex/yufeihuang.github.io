@@ -158,8 +158,10 @@ Also 21 Dec: guitar arrangements show official titles in each language (Genshin 
 the official HOYO-MiX names via the Genshin Impact Wiki; Jay Chou's English titles as his label
 lists them on KKBOX); "Despair by Charm" (single, 1 Nov 2025, two of the Four Pieces) has its
 own page with the jellyfish cover, and Four Pieces no longer carries that name or cover;
-Higurashi has its new cover and is listed as a single. No streaming link for Despair by Charm
-yet — ask the owner for it.
+Higurashi has its new cover and is listed as a single. The three releases link to their
+album pages on Apple Music, Spotify and Deezer, and Despair by Charm and Higurashi also to
+NetEase Cloud Music (Lullabies for Nini is not on NetEase). The streaming services list
+Higurashi as 2025; NetEase's listing is dated 30 April 2023, matching the 2023 on the cover, so the site keeps 2023.
 
 ## Scores (21 Dec 2026)
 

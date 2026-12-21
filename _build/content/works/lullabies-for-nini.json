@@ -62,26 +62,6 @@
       "titleJa": "夢へ"
     }
   ],
-  "links": [
-    {
-      "label": {
-        "en": "Listen on Apple Music",
-        "ja": "Apple Music で聴く",
-        "zh": "在 Apple Music 收听"
-      },
-      "href": "https://music.apple.com/fr/album/lullabies-for-nini-ep/1843324639",
-      "kind": "listen"
-    },
-    {
-      "label": {
-        "en": "Other streaming services",
-        "ja": "その他の配信サービス",
-        "zh": "其他流媒体平台"
-      },
-      "href": "https://share.amuse.io/album/yufei-huang-lullabies-for-nini",
-      "kind": "listen"
-    }
-  ],
   "source": "Old site /lullabiesfornini/. Track list and recordings from the owner's EP folder (audio/*_played by maryna.wav). Duration = sum of the six tracks.",
   "review": "approved",
   "updated": "2026-12-20",
@@ -194,6 +174,20 @@
       },
       "visibility": "public",
       "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+    }
+  ],
+  "streaming": [
+    {
+      "service": "apple",
+      "href": "https://music.apple.com/album/1843324639"
+    },
+    {
+      "service": "spotify",
+      "href": "https://open.spotify.com/album/2HrJ2iv4W6TXjEuosX3KBa"
+    },
+    {
+      "service": "deezer",
+      "href": "https://www.deezer.com/album/830556171"
     }
   ],
   "interaction": {

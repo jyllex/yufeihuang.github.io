@@ -80,6 +80,24 @@
       "master": "240925_嵐の舞踏会/嵐の舞踏会 played by maryna.wav — encoded to MP3 (VBR ~190 kbps), level unchanged."
     }
   ],
+  "streaming": [
+    {
+      "service": "apple",
+      "href": "https://music.apple.com/album/1843416634"
+    },
+    {
+      "service": "spotify",
+      "href": "https://open.spotify.com/album/0gInbSWfDcDs0q7iuaRr6a"
+    },
+    {
+      "service": "deezer",
+      "href": "https://www.deezer.com/album/830795451"
+    },
+    {
+      "service": "netease",
+      "href": "https://music.163.com/album?id=287060709"
+    }
+  ],
   "related": [
     "w-four-pieces"
   ],

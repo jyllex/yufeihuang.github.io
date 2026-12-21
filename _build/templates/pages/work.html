@@ -26,6 +26,12 @@
   {% for r in w._recordings if not r.audio %}
   <p class="rec-note"><span class="rec-note-head">{{ p.t('work.recordingCredit') }}</span> {{ p.L(r.credit) }}</p>
   {% endfor %}
+  {% if w.streaming %}
+  <div class="stream">
+    <span class="stream-head">{{ p.t('stream.head') }}</span>
+    <ul class="stream-list">{% for s in w.streaming %}<li><a class="stream-link" href="{{ s.href }}" rel="noopener" data-service="{{ s.service }}">{{ p.t('stream.' ~ s.service) }}</a></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
   {% if w.links %}
   <ul class="link-list">{% for l in w.links %}<li><a href="{{ l.href }}" rel="noopener">{{ p.L(l.label) }}</a></li>{% endfor %}</ul>
   {% endif %}

@@ -36,6 +36,7 @@ hyphens; never change it once published — add the old address to `legacy` if y
                    "visibility": "public", "sync": null}],
   "scores": [{"id": "s-example", "kind": "full", "file": "s/example-score.pdf", "pages": 24, "download": true, "visibility": "public"}],
   "videos": [{"youtube": "VIDEO_ID", "title": "…"}],
+  "streaming": [{"service": "spotify", "href": "https://open.spotify.com/album/…"}],
   "fragment": {"file": "media/fragments/example.png", "caption": {"en": "Example Piece, bars 1–4"}},
   "module": null,
   "review": "approved",
@@ -56,6 +57,9 @@ hyphens; never change it once published — add the old address to `legacy` if y
 - Notation fragment: `python3 _build/tools/score_fragment.py s/score.pdf PAGE x0 y0 x1 y1 media/fragments/name.png`
   (fractions of the page). Only from the owner's own engraved scores.
 - Recordings are played exactly as supplied. Check permission before publishing.
+- `streaming`: release pages on streaming services, shown as "Listen on" buttons. `service`
+  is one of `apple`, `spotify`, `deezer`, `netease`; copy the address from the service's own
+  album page (Apple Music links without a country, e.g. `https://music.apple.com/album/ID`).
 
 ## Add a concert
 

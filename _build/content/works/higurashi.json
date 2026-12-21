@@ -73,5 +73,23 @@
   "genre": "popular",
   "interaction": {
     "kind": "vinyl"
-  }
+  },
+  "streaming": [
+    {
+      "service": "apple",
+      "href": "https://music.apple.com/album/1843562570"
+    },
+    {
+      "service": "spotify",
+      "href": "https://open.spotify.com/album/4ZiTmGa4zkoHli50llPBtp"
+    },
+    {
+      "service": "deezer",
+      "href": "https://www.deezer.com/album/831117691"
+    },
+    {
+      "service": "netease",
+      "href": "https://music.163.com/album?id=164815303"
+    }
+  ]
 }

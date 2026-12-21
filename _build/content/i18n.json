@@ -1655,6 +1655,31 @@
       "en": "Point at the record to slide it out; drag it or click it to spin it.",
       "ja": "レコードを指すと袋から出てきます。ドラッグかクリックで回ります。",
       "zh": "指向唱片，它会从封套里滑出；拖动或点击即可让它转动。"
+    },
+    "stream.head": {
+      "en": "Listen on",
+      "ja": "配信",
+      "zh": "流媒体平台"
+    },
+    "stream.apple": {
+      "en": "Apple Music",
+      "ja": "Apple Music",
+      "zh": "Apple Music"
+    },
+    "stream.spotify": {
+      "en": "Spotify",
+      "ja": "Spotify",
+      "zh": "Spotify"
+    },
+    "stream.deezer": {
+      "en": "Deezer",
+      "ja": "Deezer",
+      "zh": "Deezer"
+    },
+    "stream.netease": {
+      "en": "NetEase Cloud Music",
+      "ja": "NetEase Cloud Music",
+      "zh": "网易云音乐"
     }
   }
 }
