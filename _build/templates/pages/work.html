@@ -71,6 +71,7 @@
     <p class="work-for">{{ p.for_text(w) }}</p>
     <p class="work-meta">{% if w.year %}<span>{{ w.year }}</span>{% endif %}{% if p.dur(w) %}<span>{{ p.dur(w) }}</span>{% endif %}</p>
     {% if w.selection %}<p class="work-selection">{{ p.L(w.selection) }}</p>{% endif %}
+    {% if w.note %}<p class="work-note">{% set rw = S.related(w, 1)[0] if w.related else None %}{% if rw %}<a href="{{ p.work_url(rw) }}">{{ p.L(w.note) }}</a>{% else %}{{ p.L(w.note) }}{% endif %}</p>{% endif %}
   </header>
 
   {% set ix = w.interaction %}

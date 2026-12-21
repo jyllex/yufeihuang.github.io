@@ -321,3 +321,4 @@
 
 .draft-note { margin: 0 0 .5rem; }
 .draft-note .flag { margin-left: 0; }
+.work-note { margin: .6rem 0 0; font-size: var(--t-small); color: var(--ink-2); font-style: italic; } :lang(ja) .work-note, :lang(zh) .work-note { font-style: normal; } .work-note a { color: inherit; }

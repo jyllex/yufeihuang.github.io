@@ -7,9 +7,6 @@
   "title": {
     "original": "Four Pieces for Piano"
   },
-  "subtitle": {
-    "original": "“Despair by Charm”"
-  },
   "year": 2024,
   "duration": {
     "seconds": 675,
@@ -96,16 +93,8 @@
   ],
   "source": "Old site /yh2/. Total duration is the sum of the four movement timings given there.",
   "review": "approved",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "genre": "classical",
-  "cover": {
-    "file": "media/img/despair-by-charm-cover.jpg",
-    "alt": {
-      "en": "Cover of Despair by Charm",
-      "ja": "「Despair by Charm」のジャケット",
-      "zh": "《Despair by Charm》封面"
-    }
-  },
   "sortDate": "2024-11-16",
   "scores": [
     {
@@ -137,5 +126,13 @@
   },
   "interaction": {
     "kind": "hammers"
-  }
+  },
+  "note": {
+    "en": "Two of these pieces were also released as the single Despair by Charm (2025).",
+    "ja": "このうち2曲は、シングル「Despair by Charm」（2025）としても配信しています。",
+    "zh": "其中两首也以单曲《Despair by Charm》（2025）发行。"
+  },
+  "related": [
+    "w-despair-by-charm"
+  ]
 }

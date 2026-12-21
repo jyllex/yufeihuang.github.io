@@ -103,7 +103,7 @@ class Store:
         self.guitar_groups = [(k, gs) for k, gs in self.guitar_groups if gs]
         # Tags (owner, Dec 2026): the works page lists every arrangement alphabetically and
         # filters by game, composer or singer, genre and players.
-        self.guitar_sorted = sorted(self.guitar, key=lambda g: (g["title"]["original"] if g["title"].get("originalLang") == "en" else (g["title"].get("en") or g["title"]["original"])).casefold())
+        self.guitar_sorted = sorted(self.guitar, key=lambda g: (g["title"].get("en") or g["title"]["original"]).casefold())
         known = {t: (gk, gv["tags"][t]) for gk, gv in raw["guitar_tags"].items() for t in gv["tags"]}
         for g in self.guitar:
             for t in g.get("tags", []):
@@ -372,8 +372,10 @@ class Store:
     def related(self, w, n=3):
         cats = set(w.get("categories", []))
         others = [o for o in self.listed_works() if o["id"] != w["id"]]
-        scored = sorted(others, key=lambda o: (-len(cats & set(o.get("categories", []))), -(o.get("featured") is not None), abs((o.get("year") or 0) - (w.get("year") or 0))))
-        return scored[:n]
+        # works named in "related" (e.g. a single drawn from a concert work) come first
+        named = [o for rid in w.get("related", []) for o in others if o["id"] == rid]
+        others = named + sorted([o for o in others if o not in named], key=lambda o: (-len(cats & set(o.get("categories", []))), -(o.get("featured") is not None), abs((o.get("year") or 0) - (w.get("year") or 0))))
+        return others[:n]
 
     def parse_ensemble(self, text):
         found, unknown = [], []

@@ -178,10 +178,12 @@
 {% macro guitar_row(p, g) -%}
 {#- An arrangement sold on MyMusicSheet links there only; every other one links its free PDF. -#}
 {%- set pdf = g.score.href if (g.score and not g.href and S.guitar_scores_linked) else None -%}
-{%- set name = p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) -%}
-<li class="grow" data-tags="{{ (g.tags or [])|join(' ') }}" data-sort-en="{{ g.title.original if g.title.originalLang == 'en' else (g.title.en or g.title.original) }}" data-sort="{{ g.title.original }}">
+{#- the title in this page's language (official names only, from guitar.json); the original underneath -#}
+{%- set name = p.name_of(g.title) -%}
+{%- set shown = p.name_plain(g.title) -%}
+<li class="grow" data-tags="{{ (g.tags or [])|join(' ') }}" data-sort="{{ shown }}">
   <span class="grow-title">{% if g.href %}<a href="{{ g.href }}" rel="noopener">{{ name }}</a>{% elif pdf %}<a href="{{ p.asset(pdf) }}" data-score-pdf>{{ name }}</a>{% else %}{{ name }}{% endif %}
-    {%- if g.title.en and g.title.en != g.title.original %} <span class="grow-en">{{ g.title.en }}</span>{% endif %}</span>
+    {%- if shown != g.title.original %} <span class="grow-en" lang="{{ p.html_lang_of(g.title.originalLang) }}">{{ g.title.original }}</span>{% endif %}</span>
   <span class="grow-by">{{ p.L(g.by) }}</span>
   <span class="grow-for">{{ p.t('guitar.for.' ~ g.players) }}</span>
   <span class="grow-link">

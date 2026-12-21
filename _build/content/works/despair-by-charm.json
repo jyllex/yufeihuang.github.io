@@ -1,0 +1,98 @@
+{
+  "slug": "despair-by-charm",
+  "id": "w-despair-by-charm",
+  "title": {
+    "original": "Despair by Charm"
+  },
+  "form": {
+    "en": "Single for solo piano",
+    "ja": "ピアノ・ソロ・シングル",
+    "zh": "钢琴独奏单曲"
+  },
+  "year": 2025,
+  "sortDate": "2025-11-01",
+  "duration": {
+    "seconds": 350,
+    "approx": false
+  },
+  "players": [
+    {
+      "instrument": "piano"
+    }
+  ],
+  "categories": [
+    "popular",
+    "solo"
+  ],
+  "level": "B",
+  "visibility": "public",
+  "cover": {
+    "file": "media/img/despair-by-charm-cover.jpg",
+    "alt": {
+      "en": "Cover of Despair by Charm",
+      "ja": "「Despair by Charm」のジャケット",
+      "zh": "《Despair by Charm》封面"
+    }
+  },
+  "movements": [
+    {
+      "title": "Night-blooming Flowers"
+    },
+    {
+      "title": "Tempest"
+    }
+  ],
+  "recordings": [
+    {
+      "id": "r-despair-by-charm-1-buksha",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/four-pieces-for-piano/1-night-blooming-flowers.mp3",
+      "durationSeconds": 177,
+      "label": {
+        "en": "Night-blooming Flowers"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "241116_夜に燃ゆる花/夜に燃る花_played by maryna.wav — encoded to MP3 (VBR ~190 kbps), level unchanged."
+    },
+    {
+      "id": "r-despair-by-charm-3-buksha",
+      "performers": [
+        "p-maryna-buksha"
+      ],
+      "audio": "media/audio/four-pieces-for-piano/3-tempest.mp3",
+      "durationSeconds": 173,
+      "label": {
+        "en": "Tempest"
+      },
+      "credit": {
+        "en": "Maryna Buksha, piano",
+        "ja": "マリーナ・ブクシャ（ピアノ）",
+        "zh": "Maryna Buksha（钢琴）"
+      },
+      "visibility": "public",
+      "master": "240925_嵐の舞踏会/嵐の舞踏会 played by maryna.wav — encoded to MP3 (VBR ~190 kbps), level unchanged."
+    }
+  ],
+  "related": [
+    "w-four-pieces"
+  ],
+  "note": {
+    "en": "Two pieces from Four Pieces for Piano, released as a single on 1 November 2025.",
+    "ja": "「Four Pieces for Piano」から2曲を、2025年11月1日にシングルとして配信。",
+    "zh": "选自《Four Pieces for Piano》的两首，2025年11月1日作为单曲发行。"
+  },
+  "source": "Owner, 21 Dec 2026: two of the Four Pieces were released as the single 'Despair by Charm' (Apple Music: Nov 1, 2025, 2 songs). Recordings are the same files as on the Four Pieces page.",
+  "review": "approved",
+  "updated": "2026-12-21",
+  "genre": "popular",
+  "interaction": {
+    "kind": "vinyl"
+  }
+}

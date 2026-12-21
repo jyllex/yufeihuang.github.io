@@ -17,7 +17,7 @@ export function mount(el) {
 
   // alphabetical in the reader's language (pinyin for Chinese, gojūon for Japanese)
   const coll = new Intl.Collator(lang, { sensitivity: "base", numeric: true });
-  const key = (r) => (lang.startsWith("en") ? r.dataset.sortEn : r.dataset.sort) || r.textContent;
+  const key = (r) => r.dataset.sort || r.textContent;   // the title as this page shows it
   rows.sort((a, b) => coll.compare(key(a), key(b))).forEach((r) => list.append(r));
 
   function update() {

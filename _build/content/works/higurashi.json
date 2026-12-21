@@ -12,9 +12,9 @@
     }
   },
   "form": {
-    "en": "EP for solo guitar",
-    "ja": "ギター・ソロEP",
-    "zh": "吉他独奏EP"
+    "en": "Single for solo guitar",
+    "ja": "ギター・ソロ・シングル",
+    "zh": "吉他独奏单曲"
   },
   "year": 2023,
   "duration": null,
@@ -32,9 +32,9 @@
   "cover": {
     "file": "media/img/higurashi-cover.jpg",
     "alt": {
-      "en": "Higurashi EP cover",
-      "ja": "EP「ひぐらし」のジャケット",
-      "zh": "EP《ひぐらし》封面"
+      "en": "Higurashi single cover",
+      "ja": "シングル「ひぐらし」のジャケット",
+      "zh": "单曲《ひぐらし》封面"
     }
   },
   "movements": [
@@ -69,7 +69,7 @@
   ],
   "source": "Old site /higurashi/. No video for 星空 yet.",
   "review": "approved",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "genre": "popular",
   "interaction": {
     "kind": "vinyl"

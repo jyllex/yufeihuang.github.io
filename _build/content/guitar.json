@@ -8,7 +8,9 @@
       "title": {
         "original": "寒星遥遥",
         "originalLang": "zh",
-        "en": "Lustrous Stars"
+        "en": "Lustrous Stars",
+        "ja": "遥か彼方の寒星",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -35,7 +37,9 @@
       "title": {
         "original": "漫徊繁荫之原",
         "originalLang": "zh",
-        "en": "Across the Meadows"
+        "en": "Across the Meadows",
+        "ja": "生い茂る木陰の原を訪ねて",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -62,7 +66,9 @@
       "title": {
         "original": "安逸的静水",
         "originalLang": "zh",
-        "en": "Ann's Quiescent Residence"
+        "en": "Ann’s Quiescent Residence",
+        "ja": "穏やかな止水",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -88,7 +94,9 @@
       "title": {
         "original": "时暮的思眷",
         "originalLang": "zh",
-        "en": "Le Souvenir avec le crépuscule"
+        "en": "Le Souvenir avec le crepuscule",
+        "ja": "夕暮れの想い",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -115,7 +123,9 @@
       "title": {
         "original": "昔时的花语",
         "originalLang": "zh",
-        "en": "Langage des fleurs"
+        "en": "Langage des fleurs",
+        "ja": "かつての花言葉",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -141,7 +151,9 @@
       "title": {
         "original": "晨光初映时",
         "originalLang": "zh",
-        "en": "Quand la lumière resplendira"
+        "en": "Quand la lumiere resplendira",
+        "ja": "朝の光が初めて映る時",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -168,7 +180,9 @@
       "title": {
         "original": "挽夜的晓歌",
         "originalLang": "zh",
-        "en": "Tagelied nächtlicher Gedanken"
+        "en": "Tagelied nächtlicher Gedanken",
+        "ja": "黄昏の歌",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -194,7 +208,9 @@
       "title": {
         "original": "新月的摇篮曲（其一）：伴月同眠",
         "originalLang": "zh",
-        "en": "Lullaby of the New Moon (I): Somnias a Luna"
+        "en": "Lullaby of the New Moon (I): Somnias a Luna",
+        "ja": "新月の子守唄（第一章）：月と共に眠る",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -220,7 +236,10 @@
       "group": "genshin",
       "title": {
         "original": "游步欣愉",
-        "originalLang": "zh"
+        "originalLang": "zh",
+        "en": "Gladsome Ramble",
+        "ja": "散策の愉しみ",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -247,7 +266,9 @@
       "title": {
         "original": "温情的遥忆",
         "originalLang": "zh",
-        "en": "A Memorable Fancy"
+        "en": "A Memorable Fancy",
+        "ja": "温かき思い出",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -274,7 +295,9 @@
       "title": {
         "original": "华散之缘",
         "originalLang": "zh",
-        "en": "Hanachirusato"
+        "en": "Hanachirusato",
+        "ja": "華散る縁",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -300,7 +323,9 @@
       "title": {
         "original": "神狐的祝福",
         "originalLang": "zh",
-        "en": "Hakushin's Lullaby"
+        "en": "Hakushin’s Lullaby",
+        "ja": "神狐の祝福",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -326,7 +351,9 @@
       "title": {
         "original": "逶迤绿水长",
         "originalLang": "zh",
-        "en": "Winding River"
+        "en": "Winding River",
+        "ja": "委蛇たる緑水",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -350,8 +377,11 @@
       "id": "g-eternal-anamnesis",
       "group": "genshin",
       "title": {
-        "original": "Eternal Anamnesis",
-        "originalLang": "en"
+        "original": "永恒的回忆",
+        "originalLang": "zh",
+        "en": "Eternal Anamnesis",
+        "ja": "エターナル・アナムネーシス",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -377,7 +407,9 @@
       "title": {
         "original": "同伴的力量",
         "originalLang": "zh",
-        "en": "Tender Strength"
+        "en": "Tender Strength",
+        "ja": "仲間の力",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -404,7 +436,9 @@
       "title": {
         "original": "天使的馈赠",
         "originalLang": "zh",
-        "en": "Angel's Share"
+        "en": "Angel’s Share",
+        "ja": "エンジェルズシェア",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -430,7 +464,9 @@
       "title": {
         "original": "希望的新一天",
         "originalLang": "zh",
-        "en": "A New Day with Hope"
+        "en": "A New Day with Hope",
+        "ja": "希望に満ちるアナザーデイ",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -457,7 +493,9 @@
       "title": {
         "original": "月亮处盗来的歌",
         "originalLang": "zh",
-        "en": "Stealing Words of the Moon"
+        "en": "Stealing Words of the Moon",
+        "ja": "月から盗んだ歌",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -483,7 +521,9 @@
       "title": {
         "original": "月照的荒野",
         "originalLang": "zh",
-        "en": "Moonlit Wilderness"
+        "en": "Moonlit Wilderness",
+        "ja": "月光が照らす荒野",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -509,7 +549,9 @@
       "title": {
         "original": "皎洁的笑颜",
         "originalLang": "zh",
-        "en": "Moonlike Smile"
+        "en": "Moonlike Smile",
+        "ja": "清らかな笑顔",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -535,7 +577,9 @@
       "title": {
         "original": "破晓前的流光",
         "originalLang": "zh",
-        "en": "Before Dawn, at the Winery"
+        "en": "Before Dawn, at the Winery",
+        "ja": "夜明け前のワイナリー",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -560,9 +604,11 @@
       "id": "g-another-day-in-mondstadt",
       "group": "genshin",
       "title": {
-        "original": "蒙德的又一天",
+        "original": "蒙德的又一日",
         "originalLang": "zh",
-        "en": "Another Day in Mondstadt"
+        "en": "Another Day in Mondstadt",
+        "ja": "アナザーデイ・イン・モンド",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -588,7 +634,9 @@
       "title": {
         "original": "银白的希望",
         "originalLang": "zh",
-        "en": "Fragile Fantasy"
+        "en": "Fragile Fantasy",
+        "ja": "銀白の希望",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -614,7 +662,9 @@
       "title": {
         "original": "饰金的夜色",
         "originalLang": "zh",
-        "en": "Cold Night"
+        "en": "Cold Night",
+        "ja": "黄金色の夜",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -640,7 +690,9 @@
       "title": {
         "original": "诗人的工作",
         "originalLang": "zh",
-        "en": "Bard’s Adventure"
+        "en": "Bard’s Adventure",
+        "ja": "詩人の仕事",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -667,7 +719,7 @@
       "title": {
         "original": "蒲公英的约定",
         "originalLang": "zh",
-        "en": "A Dandelion's Promise"
+        "en": "A Dandelion’s Promise"
       },
       "by": {
         "en": "Jay Chou",
@@ -742,7 +794,8 @@
       "group": "jay",
       "title": {
         "original": "枫",
-        "originalLang": "zh"
+        "originalLang": "zh",
+        "en": "Maple Leaf"
       },
       "by": {
         "en": "Jay Chou",
@@ -767,7 +820,8 @@
       "group": "jay",
       "title": {
         "original": "白色风车",
-        "originalLang": "zh"
+        "originalLang": "zh",
+        "en": "White Windmill"
       },
       "by": {
         "en": "Jay Chou",
@@ -791,7 +845,8 @@
       "group": "jay",
       "title": {
         "original": "说好的幸福呢",
-        "originalLang": "zh"
+        "originalLang": "zh",
+        "en": "The Promised Love"
       },
       "by": {
         "en": "Jay Chou",
@@ -815,7 +870,8 @@
       "group": "jay",
       "title": {
         "original": "兰亭序",
-        "originalLang": "zh"
+        "originalLang": "zh",
+        "en": "Lan Ting Xu"
       },
       "by": {
         "en": "Jay Chou",
@@ -839,7 +895,8 @@
       "group": "jay",
       "title": {
         "original": "分裂",
-        "originalLang": "zh"
+        "originalLang": "zh",
+        "en": "Split"
       },
       "by": {
         "en": "Jay Chou",
@@ -1342,7 +1399,9 @@
       "title": {
         "original": "静夜的轻语",
         "originalLang": "zh",
-        "en": "Silent Voices of the Night"
+        "en": "Silent Voices of the Night",
+        "ja": "静かな夜のささやき",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -1368,7 +1427,9 @@
       "title": {
         "original": "淑女最后的答案",
         "originalLang": "zh",
-        "en": "The Lady’s Final Answer"
+        "en": "La derniere question, et sa reponse",
+        "ja": "淑女の最後の答え",
+        "source": "Genshin Impact Wiki, Other Languages (official names)"
       },
       "by": {
         "en": "Genshin Impact (HOYO-MiX)",
@@ -1600,5 +1661,6 @@
       }
     }
   },
-  "_aboutTags": "Each arrangement's 'tags' are ids from tagGroups (game, composer or singer, genre, players). The works page filters by them; with none selected the list is alphabetical. Only tag what the credit line says — never guess a genre or an anime/game tie-in."
+  "_aboutTags": "Each arrangement's 'tags' are ids from tagGroups (game, composer or singer, genre, players). The works page filters by them; with none selected the list is alphabetical. Only tag what the credit line says — never guess a genre or an anime/game tie-in.",
+  "_aboutTitles": "title.original is the title as first released; title.en / title.ja / title.zh are the official titles in each language (game soundtracks: the official HOYO-MiX names in each language; songs: the label's English title where one exists). The site shows the title in the page's language and the original underneath. Never translate a title yourself."
 }

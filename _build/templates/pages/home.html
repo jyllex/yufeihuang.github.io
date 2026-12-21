@@ -81,7 +81,7 @@
         <ol class="glist">
           {% for g in S.guitar[:6] %}
           {%- set pdf = g.score.href if (g.score and not g.href and S.guitar_scores_linked) else None %}
-          <li>{% if g.href %}<a href="{{ g.href }}" rel="noopener">{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}</a>{% elif pdf %}<a href="{{ p.asset(pdf) }}">{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}</a>{% else %}{{ p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) }}{% endif %} <span class="glist-for">{{ p.L(g.by) }}</span></li>
+          <li>{% if g.href %}<a href="{{ g.href }}" rel="noopener">{{ p.name_of(g.title) }}</a>{% elif pdf %}<a href="{{ p.asset(pdf) }}">{{ p.name_of(g.title) }}</a>{% else %}{{ p.name_of(g.title) }}{% endif %} <span class="glist-for">{{ p.L(g.by) }}</span></li>
           {% endfor %}
         </ol>
         <p class="glist-more"><a href="{{ p.href('/works/', frag='guitar') }}">{{ p.t('guitar.count', n=S.guitar|length) }}</a></p>

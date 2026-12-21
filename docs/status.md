@@ -154,6 +154,13 @@ Follow-up (21 Dec): softer Visceral Mechanics tremor, wider Fourfold Prison bars
 record for the two albums, nothing on 8 Variations, and guitar arrangements as one
 alphabetical list with tag filters.
 
+Also 21 Dec: guitar arrangements show official titles in each language (Genshin tracks from
+the official HOYO-MiX names via the Genshin Impact Wiki; Jay Chou's English titles as his label
+lists them on KKBOX); "Despair by Charm" (single, 1 Nov 2025, two of the Four Pieces) has its
+own page with the jellyfish cover, and Four Pieces no longer carries that name or cover;
+Higurashi has its new cover and is listed as a single. No streaming link for Despair by Charm
+yet — ask the owner for it.
+
 ## Scores (21 Dec 2026)
 
 - Every guitar arrangement is a free PDF; all MyMusicSheet links are gone from the site (the
