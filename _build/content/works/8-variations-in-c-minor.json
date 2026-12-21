@@ -41,11 +41,21 @@
   "scores": [
     {
       "id": "s-8-variations",
-      "kind": "full",
-      "file": "s/8-variations-in-c-minor.pdf",
+      "kind": "preview",
       "pages": 14,
-      "download": true,
-      "visibility": "public"
+      "visibility": "public",
+      "previewPages": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "images": [
+        "media/score-previews/8-variations-in-c-minor/p01.jpg",
+        "media/score-previews/8-variations-in-c-minor/p03.jpg",
+        "media/score-previews/8-variations-in-c-minor/p04.jpg",
+        "media/score-previews/8-variations-in-c-minor/p05.jpg"
+      ]
     }
   ],
   "source": "Text and details from the old yufeihuang.art page /yh1/. The score's cover reads “Variation in C minor — Lament”.",
@@ -60,5 +70,16 @@
       "zh": "《Variation in C minor》封面"
     }
   },
-  "sortDate": "2024-08-26"
+  "sortDate": "2024-08-26",
+  "fragment": {
+    "file": "media/fragments/8-variations-in-c-minor-piece.png",
+    "caption": {
+      "en": "8 Variations in C minor, from page 4 of the score",
+      "ja": "8 Variations in C minor 楽譜4ページより",
+      "zh": "8 Variations in C minor，选自乐谱第4页"
+    }
+  },
+  "interaction": {
+    "kind": "cylinder"
+  }
 }

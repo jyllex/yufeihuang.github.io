@@ -1,7 +1,8 @@
 /* ==========================================================================
    Mechanical motion (owner's request, Dec 2026: "a mechanical, analog feel").
-   Things move like printing and studio machines: they strike, step, roll, click
-   into place and settle — never float or fade for decoration. Every rule that
+   Nothing plays by itself: things answer scrolling, pointing and pressing, like
+   printing and studio machines — keys travel, switches click into detents, prints
+   develop, the deck's reels turn. Every rule that
    moves anything sits under .mech (set by mech.js only when the visitor has not
    asked for reduced motion) or inside a no-preference media query.
    ========================================================================== */
@@ -43,50 +44,53 @@
 @media (prefers-reduced-motion: no-preference) {
   .masthead { view-transition-name: masthead; }
   .player { view-transition-name: player; }
-  ::view-transition-old(root) { animation: feed-out 220ms steps(4, end) both; }
-  ::view-transition-new(root) { animation: feed-in 420ms steps(8, end) 160ms both; }
+  ::view-transition-old(root) { animation: feed-out 200ms var(--ease-in-out-cubic) both; }
+  ::view-transition-new(root) { animation: feed-in 360ms var(--ease-out-quart) 120ms both; }
   ::view-transition-group(masthead), ::view-transition-group(player) { animation: none; }
 }
-@keyframes feed-out { to { transform: translateY(-3rem); opacity: 0; } }
-@keyframes feed-in { from { transform: translateY(4.5rem); opacity: 0; } }
+@keyframes feed-out { to { transform: translateY(-1.5rem); opacity: 0; } }
+@keyframes feed-in { from { transform: translateY(2.5rem); opacity: 0; } }
 
-/* ---------------------------------------------------------------- typewriter: the name strikes the page */
-.tw { display: inline-block; transform: translate(var(--jx), var(--jy)) rotate(var(--jr)); opacity: var(--ink); }
-.mech .is-typing .tw { animation: strike 160ms steps(3, end) both; animation-delay: calc(var(--i) * 70ms); }
-@keyframes strike {
-  0% { opacity: 0; transform: translate(var(--jx), calc(var(--jy) - .14em)) rotate(var(--jr)) scale(1.1); }
-  60% { opacity: 1; transform: translate(var(--jx), calc(var(--jy) + .03em)) rotate(var(--jr)) scale(.97); }
-  100% { opacity: var(--ink); transform: translate(var(--jx), var(--jy)) rotate(var(--jr)); }
+/* ---------------------------------------------------------------- scroll: each part comes into focus, then lets go
+   Owner, Dec 2026: "when someone scrolls the page, a beautiful classical feel — fade out,
+   appear". Driven by the scroll position itself, never by a timer: scroll back and it
+   reverses. Text is racked into focus like a lens; photographs and posters develop like a
+   print in the tray; engraved notation is printed by a roller passing over the plate. On
+   leaving past the top, everything fades a little and rises away. */
+@media (prefers-reduced-motion: no-preference) {
+  .mech-tl .sr-el { animation-timeline: view(); animation-fill-mode: both; animation-timing-function: linear; animation-duration: auto; }
+  .mech-tl .sr { animation-name: sr-focus; }
+  .mech-tl .sr-print { animation-name: sr-develop; }
+  .mech-tl .sr-roll { animation-name: sr-roll; }
+
+  /* without scroll timelines: the same states, reached by a transition when the part crosses in */
+  .mech-io .sr-el { transition: opacity 700ms var(--ease-out-quart), translate 700ms var(--ease-out-quart), filter 900ms var(--ease-out-quart), clip-path 900ms var(--ease-in-out-cubic); }
+  .mech-io .sr:not(.sr-in) { opacity: 0; translate: 0 18px; filter: blur(2.5px); }
+  .mech-io .sr-print:not(.sr-in) { opacity: .25; filter: grayscale(1) sepia(.55) contrast(.55) brightness(1.12); }
+  .mech-io .sr-roll:not(.sr-in) { clip-path: inset(0 100% 0 0); }
+  .mech-io .sr-gone { opacity: 0; translate: 0 -12px; }
 }
-.mech .is-typing .name-vertical { animation: seal 300ms var(--ease-detent) both; animation-delay: var(--at, 1s); }
-@keyframes seal { 0% { opacity: 0; transform: scale(1.5) rotate(-5deg); } 70% { opacity: 1; } 100% { opacity: inherit; transform: none; } }
-.mech .is-typing .tw-i { animation: type-in 1ms steps(1, start) both; animation-delay: var(--at); }
-@keyframes type-in { from { visibility: hidden; } to { visibility: visible; } }
+:root { --ease-out-quart: cubic-bezier(.165, .84, .44, 1); --ease-in-out-cubic: cubic-bezier(.645, .045, .355, 1); }
 
+@keyframes sr-focus {
+  entry 0%   { opacity: 0; translate: 0 22px; filter: blur(3px); }
+  entry 80%  { opacity: 1; translate: 0 0; filter: blur(0); }
+  exit 45%   { opacity: 1; translate: 0 0; filter: blur(0); }
+  exit 100%  { opacity: 0; translate: 0 -16px; filter: blur(2px); }
+}
+@keyframes sr-develop {
+  entry 0%   { opacity: .2; filter: grayscale(1) sepia(.6) contrast(.5) brightness(1.15); }
+  cover 40%  { opacity: 1; filter: none; }
+  exit 55%   { opacity: 1; filter: none; }
+  exit 100%  { opacity: .35; filter: grayscale(.6) sepia(.35) brightness(1.06); }
+}
+@keyframes sr-roll {
+  entry 10%  { clip-path: inset(0 100% 0 0); }
+  cover 45%  { clip-path: inset(0 0 0 0); }
+  exit 60%   { clip-path: inset(0 0 0 0); opacity: 1; }
+  exit 100%  { clip-path: inset(0 0 0 0); opacity: .3; }
+}
 
-/* ---------------------------------------------------------------- split-flap: concert dates arrive on a departure board */
-.fl { display: inline-block; text-align: center; }
-.fl { position: relative; overflow: hidden; vertical-align: bottom; }
-.mech .fl.flip { animation: flap-a 64ms steps(2, end); }
-.mech .fl.flip.flip-b { animation-name: flap-b; }
-.mech .fl.flip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--paper); opacity: .9; }
-@keyframes flap-a { from { transform: scaleY(.55); } }
-@keyframes flap-b { from { transform: scaleY(.55); } }
-
-/* ---------------------------------------------------------------- counters: figures roll and click into place */
-.odo { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; vertical-align: bottom; }
-.odo-strip { display: block; white-space: pre; text-align: center; transform: translateY(calc(var(--d, 0) * -1.2em)); transition: transform 900ms var(--ease-detent); transition-delay: var(--delay, 0ms); }
-
-/* ---------------------------------------------------------------- ruled lines are drawn by the ruling pen */
-@property --rw { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
-.mech .rd { --rw: 0%; }
-.mech .rd-in { animation: rule-draw 640ms steps(16, end) both; }
-@keyframes rule-draw { from { --rw: 0%; } to { --rw: 100%; } }
-.mech .genre-head.rd { border-bottom-color: transparent; background: linear-gradient(var(--ink), var(--ink)) no-repeat left bottom / var(--rw) 1px; }
-.mech .grows.rd { border-top-color: transparent; background: linear-gradient(var(--ink), var(--ink)) no-repeat left top / var(--rw) 1px; }
-.mech .block-head.rd { background: linear-gradient(var(--rule), var(--rule)) no-repeat left bottom / var(--rw) 1px; padding-bottom: .9rem; }
-.mech .cat-table thead.rd th { border-bottom-color: transparent; }
-.mech .cat-table thead.rd { background: linear-gradient(var(--ink), var(--ink)) no-repeat left bottom / var(--rw) 1px; }
 
 /* ---------------------------------------------------------------- posters hang from a pin */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -182,3 +186,19 @@
   .action, .menu > summary, .menu-toggle, .cal-bar button, .pl-toggle, .theme-glyph { transition: none; }
   .is-loading .metro-arm, .is-loading .metro-weight { animation: none; }
 }
+
+/* ---------------------------------------------------------------- each work's mechanism (pieces.js)
+   The engraving (or cover) is shown as it is; once the mechanism is ready a canvas takes its
+   place and the one-line instruction appears. */
+.piece-stage { background: var(--plate-bg); padding: var(--plate-pad); }
+.plate.piece picture { background: none; padding: 0; }
+.piece-frame { position: relative; }
+.piece-cradle .piece-frame, .piece-string .piece-frame { max-width: min(560px, 100%); margin-inline: auto; }
+.piece-canvas { display: block; width: 100%; cursor: grab; outline: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.piece-canvas:active { cursor: grabbing; }
+.piece-cells .piece-canvas, .piece-louvres .piece-canvas, .piece-hammers .piece-canvas, .piece-balance .piece-canvas { cursor: crosshair; }
+.piece-shatter .piece-canvas, .piece-dampers .piece-canvas { cursor: pointer; }
+.piece-canvas:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+.piece.is-live .piece-frame > picture { display: none; }
+.piece-how { display: none; }
+.piece.is-live .piece-how { display: block; font-style: normal; color: var(--ink); margin-bottom: .2rem; }

@@ -194,8 +194,7 @@ function initModes(root) {
       panel.classList.toggle("is-active", on);
     });
     if (id === "score") {
-      const sv = box.querySelector("#score [data-component=score-viewer]");
-      if (sv && sv._open) sv._open();
+      // the score tab shows watermarked preview pages; nothing to load
     }
   };
   tabs.forEach((tab, i) => {
@@ -250,7 +249,8 @@ function addNativeShare(root) {
 const lazy = {
   catalogue: () => import("./catalogue.js?v=__V__"),
   concerts: () => import("./concerts.js?v=__V__"),
-  "score-viewer": () => import("./score-viewer.js?v=__V__"),
+  "score-preview": () => import("./score-preview.js?v=__V__"),
+  piece: () => import("./pieces.js?v=__V__"),
   module: () => import("./modules.js?v=__V__"),
 };
 async function mountComponents(root) {

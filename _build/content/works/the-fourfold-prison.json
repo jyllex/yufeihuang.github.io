@@ -41,14 +41,24 @@
   "scores": [
     {
       "id": "s-fourfold-prison",
-      "kind": "full",
-      "file": "s/the-fourfold-prison.pdf",
+      "kind": "preview",
       "pages": 16,
-      "download": true,
-      "visibility": "public"
+      "visibility": "public",
+      "previewPages": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "images": [
+        "media/score-previews/the-fourfold-prison/p01.jpg",
+        "media/score-previews/the-fourfold-prison/p05.jpg",
+        "media/score-previews/the-fourfold-prison/p06.jpg",
+        "media/score-previews/the-fourfold-prison/p07.jpg"
+      ]
     }
   ],
-  "source": "Programme note and ca. 7′ from the published score (s/the-fourfold-prison.pdf). The old site said 6 min and had an older note.",
+  "source": "Programme note and ca. 7′ from the published score (owner's PDF; only watermarked preview pages are public). The old site said 6 min and had an older note.",
   "review": "approved",
   "updated": "2026-12-20",
   "genre": "classical",
@@ -57,5 +67,8 @@
     "en": "Jury Prize, 41st All Japan Composers Competition (Tokyo International Association of Artists), 2026",
     "ja": "第41回全日本作曲家コンクール（東京国際芸術協会） 審査員賞（2026年）",
     "zh": "第41届全日本作曲家比赛（东京国际艺术协会） 评审奖（2026年）"
+  },
+  "interaction": {
+    "kind": "cells"
   }
 }

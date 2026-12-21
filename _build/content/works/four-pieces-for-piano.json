@@ -110,11 +110,32 @@
   "scores": [
     {
       "id": "s-four-pieces",
-      "kind": "full",
-      "file": "s/four-pieces-for-piano.pdf",
+      "kind": "preview",
       "pages": 20,
-      "download": true,
-      "visibility": "public"
+      "visibility": "public",
+      "previewPages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "images": [
+        "media/score-previews/four-pieces-for-piano/p01.jpg",
+        "media/score-previews/four-pieces-for-piano/p02.jpg",
+        "media/score-previews/four-pieces-for-piano/p03.jpg",
+        "media/score-previews/four-pieces-for-piano/p04.jpg"
+      ]
     }
-  ]
+  ],
+  "fragment": {
+    "file": "media/fragments/four-pieces-for-piano-piece.png",
+    "caption": {
+      "en": "Four Pieces for Piano, from page 3 of the score",
+      "ja": "Four Pieces for Piano 楽譜3ページより",
+      "zh": "Four Pieces for Piano，选自乐谱第3页"
+    }
+  },
+  "interaction": {
+    "kind": "hammers"
+  }
 }

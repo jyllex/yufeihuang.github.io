@@ -170,18 +170,7 @@
       }
     }
   ],
-  "elsewhere": [
-    {
-      "category": "guitar",
-      "label": {
-        "en": "All guitar arrangements on MyMusicSheet",
-        "ja": "ギター編曲の一覧（MyMusicSheet）",
-        "zh": "全部吉他编曲（MyMusicSheet）"
-      },
-      "href": "https://www.mymusicsheet.com/yufeiyyy",
-      "site": "MyMusicSheet"
-    }
-  ],
+  "elsewhere": [],
   "genres": [
     {
       "id": "classical",
@@ -207,9 +196,9 @@
         "zh": "吉他编曲"
       },
       "note": {
-        "en": "Songs and game music I arranged for one to four guitars, in standard notation with tablature, engraved in Guitar Pro. Some are also on MyMusicSheet.",
-        "ja": "1〜4本のギターのために編曲した歌やゲーム音楽です。五線譜とタブ譜で、Guitar Pro で浄書しました。一部は MyMusicSheet でも公開しています。",
-        "zh": "我为一至四把吉他改编的歌曲和游戏音乐，五线谱加六线谱，用 Guitar Pro 制谱。部分也发布在 MyMusicSheet。"
+        "en": "Songs and game music I arranged for one to four guitars, in standard notation with tablature, engraved in Guitar Pro. All of them are free to download.",
+        "ja": "1〜4本のギターのために編曲した歌やゲーム音楽です。五線譜とタブ譜で、Guitar Pro で浄書しました。すべて無料でダウンロードできます。",
+        "zh": "我为一至四把吉他改编的歌曲和游戏音乐，五线谱加六线谱，用 Guitar Pro 制谱。全部可免费下载。"
       }
     }
   ]

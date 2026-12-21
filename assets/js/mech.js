@@ -1,167 +1,53 @@
-/* Mechanical motion: the site moves like the machines of printed music — a typewriter,
- * a departure board, a tape counter, a radio dial, a tape deck.
+/* The analog side of the site (owner, Dec 2026): nothing plays by itself. Things answer the
+ * visitor — scrolling brings each part of a page into focus and lets it go again, like a
+ * lens racked through a stack of printed pages; controls travel like keys; the player is a
+ * small tape deck; each original work has its own mechanism (pieces.js).
  *
- * Everything here only adds motion to text and markup that is already on the page: the
- * HTML says the same thing with or without it. Visitors who ask for reduced motion get
- * none of it (the final state is shown at once). Nothing makes a sound.
+ * Everything here only adds motion to markup that is already complete: the page reads the
+ * same without it. Visitors who ask for reduced motion get none of it. Nothing makes a sound.
  */
-import { player, mediaElement } from "./player.js?v=7ab9d1a3e9";
+import { player, mediaElement } from "./player.js?v=47a1d7ede7";
 
 const RM = matchMedia("(prefers-reduced-motion: reduce)");
 const moving = () => !RM.matches;
-const rand = (n) => Math.floor(Math.random() * n);
-const jitter = (a) => ((Math.random() * 2 - 1) * a).toFixed(2);
 
-/* Text that is replaced by moving pieces keeps a readable copy for screen readers. */
-function rebuild(el, build) {
-  if (el.dataset.mech) return null;
-  el.dataset.mech = "1";
-  const text = el.textContent;
-  const vis = document.createElement("span");
-  vis.className = "mech-vis";
-  vis.setAttribute("aria-hidden", "true");
-  build(vis, text);
-  const copy = Object.assign(document.createElement("span"), { className: "vh", textContent: text });
-  el.replaceChildren(copy, vis);
-  return vis;
-}
-
-/* ---------------------------------------------------------------- typewriter: the name on the home page */
-function typewriter(root) {
-  const h = root.querySelector(".hero-block #name");
-  if (!h || h.dataset.mech) return;
-  h.dataset.mech = "1";
-  let fresh = true;
-  try { fresh = !sessionStorage.getItem("yh-typed"); sessionStorage.setItem("yh-typed", "1"); } catch { /* ignore */ }
-  const animate = fresh && moving();
-  h.setAttribute("aria-label", h.textContent.replace(/\s+/g, " ").trim());
-  let i = 0;
-  for (const word of h.querySelectorAll(":scope > span")) {
-    const letters = [...word.textContent];
-    word.textContent = "";
-    word.setAttribute("aria-hidden", "true");
-    for (const ch of letters) {
-      const s = document.createElement("span");
-      s.className = "tw";
-      s.textContent = ch;
-      // each type bar strikes a little differently: a printed, not a drawn, name
-      s.style.cssText = `--jx:${jitter(.5)}px;--jy:${jitter(.7)}px;--jr:${jitter(.7)}deg;--ink:${(.86 + Math.random() * .14).toFixed(2)};--i:${i++}`;
-      word.append(s);
+/* ---------------------------------------------------------------- scroll: parts come into focus and fade away
+   The motion itself is CSS (09-mech.css): a scroll-driven timeline where the browser has one,
+   otherwise a class set by an IntersectionObserver. This only marks what takes part. */
+const REVEAL = {
+  // what is read: rows, paragraphs, headings of each block
+  "sr": [".block-head", ".genre-head", ".glist > li", ".grows > li", ".ccards > *", ".about-teaser > *", ".news > *",
+         ".work-head > *", ".work-section", ".recordings > li", ".movements", ".cat-table tbody tr", ".concert-rows > li",
+         ".concert-head > *", ".concert-body > * > *", ".wcards > *", ".about-head > *", ".about-sec", ".page-head > *",
+         ".related", ".videos > *", ".flyer-text", ".cv-list > li"].join(","),
+  // photographs, posters and covers: they develop, like a print in the tray
+  "sr-print": [".hero-photo", ".ccard-poster", ".glist-cover", ".work-cover", ".flyer", ".about-portrait", ".wcard-cover"].join(","),
+  // engraved notation: printed by a roller passing over the plate
+  "sr-roll": ".plate picture",
+};
+const SCROLL_TL = typeof CSS !== "undefined" && CSS.supports?.("animation-timeline: view()");
+function reveal(root) {
+  const seen = new Set();
+  for (const [cls, sel] of Object.entries(REVEAL)) {
+    for (const el of root.querySelectorAll(sel)) {
+      if (seen.has(el) || el.closest(".player, .masthead, dialog, .piece")) continue;
+      // nothing inside something that is already revealed: one layer of motion only
+      if ([...seen].some((s) => s.contains(el))) continue;
+      seen.add(el);
+      el.classList.add("sr-el", cls);
     }
   }
-  const block = h.closest(".hero-block");
-  if (!animate) return;
-  block.classList.add("is-typing");
-  const intro = block.querySelector(".hero-mark .intro, .hero-text .intro");
-  const seal = block.querySelector(".name-vertical");
-  const nameDone = i * 70 + 260;
-  if (seal) seal.style.setProperty("--at", nameDone + "ms");
-  if (intro) {
-    rebuild(intro, (vis, text) => {
-      [...text].forEach((ch, k) => {
-        const s = document.createElement("span");
-        s.className = "tw-i";
-        s.textContent = ch;
-        s.style.setProperty("--at", nameDone + 380 + k * 22 + (ch === " " ? 30 : 0) + "ms");
-        vis.append(s);
-      });
-    });
-  }
-}
-
-/* ---------------------------------------------------------------- split-flap: concert dates */
-const LOWER = "abcdefghijklmnopqrstuvwxyz", UPPER = LOWER.toUpperCase(), DIGITS = "0123456789";
-function poolOf(ch) {
-  if (DIGITS.includes(ch)) return DIGITS;
-  if (LOWER.includes(ch)) return LOWER;
-  if (UPPER.includes(ch)) return UPPER;
-  return null;
-}
-function prepareFlap(el) {
-  if (el.children.length && !el.dataset.mech) return null;   // dates with a line break stay as they are
-  return rebuild(el, (vis, text) => {
-    [...text].forEach((ch) => {
-      if (!poolOf(ch)) { vis.append(document.createTextNode(ch)); return; }
-      const s = document.createElement("span");
-      s.className = "fl";
-      s.textContent = ch;
-      s.dataset.c = ch;
-      vis.append(s);
-    });
-  });
-}
-function runFlap(vis) {
-  const cells = [...vis.querySelectorAll(".fl")];
-  // lock each cell to the width of its final letter so the board never jostles
-  cells.forEach((c) => { c.style.width = c.getBoundingClientRect().width + "px"; });
-  const left = cells.map((c, k) => 3 + Math.min(k, 8) + rand(4));
-  const timer = setInterval(() => {
-    let busy = false;
-    cells.forEach((c, k) => {
-      if (left[k] <= 0) return;
-      busy = true;
-      left[k]--;
-      const pool = poolOf(c.dataset.c);
-      c.textContent = left[k] === 0 ? c.dataset.c : pool[rand(pool.length)];
-      c.classList.toggle("flip-b", !c.classList.contains("flip-b"));
-      c.classList.add("flip");
-    });
-    if (!busy) { clearInterval(timer); cells.forEach((c) => c.classList.remove("flip", "flip-b")); }
-  }, 64);
-  return () => clearInterval(timer);
-}
-
-/* ---------------------------------------------------------------- tape counter: durations, years, counts */
-function prepareOdo(el) {
-  if (!/\d/.test(el.textContent)) return null;
-  return rebuild(el, (vis, text) => {
-    const digits = [...text].filter((c) => /\d/.test(c)).length;
-    let pos = 0;
-    [...text].forEach((ch) => {
-      if (!/\d/.test(ch)) { vis.append(document.createTextNode(ch)); return; }
-      const fromRight = digits - 1 - pos++;
-      const wheel = document.createElement("span");
-      wheel.className = "odo";
-      const strip = document.createElement("span");
-      strip.className = "odo-strip";
-      strip.textContent = "0123456789".repeat(3).split("").join("\n");
-      // the rightmost wheel turns the most, as in a real counter
-      wheel.dataset.to = String(Math.min(fromRight, 2) * 10 + Number(ch));
-      wheel.append(strip);
-      vis.append(wheel);
-    });
-  });
-}
-function runOdo(vis) {
-  vis.querySelectorAll(".odo").forEach((w, k) => {
-    w.style.setProperty("--d", w.dataset.to);
-    w.style.setProperty("--delay", k * 40 + "ms");
-  });
-}
-
-/* ---------------------------------------------------------------- ruled lines that are drawn when they arrive */
-const RULES = ".genre-head, .grows, .block-head, .cat-table thead";
-
-/* ---------------------------------------------------------------- one observer for everything that waits to be seen */
-const FLAP = ".db-day, .cr-day, .ccard-date, .pt-date";
-const ODO = ".c-dur, .c-year, .grow-group-n, .wcard-year, .e-dur";
-function watch(root) {
-  const run = new Map();
-  const stops = [];
-  for (const el of root.querySelectorAll(FLAP)) { const v = prepareFlap(el); if (v) run.set(el, () => stops.push(runFlap(v))); }
-  for (const el of root.querySelectorAll(ODO)) { const v = prepareOdo(el); if (v) run.set(el, () => runOdo(v)); }
-  for (const el of root.querySelectorAll(RULES)) { el.classList.add("rd"); run.set(el, () => el.classList.add("rd-in")); }
-  if (!("IntersectionObserver" in window)) { run.forEach((go) => go()); return () => {}; }
+  if (SCROLL_TL || !("IntersectionObserver" in window)) return () => {};
+  // fallback: in when it enters, out when it leaves past the top (not when it drops below)
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      io.unobserve(e.target);
-      const go = run.get(e.target);
-      if (go) go();
+      const above = e.boundingClientRect.bottom < (e.rootBounds?.top ?? 0) + 1;
+      e.target.classList.toggle("sr-in", e.isIntersecting);
+      e.target.classList.toggle("sr-gone", !e.isIntersecting && above);
     }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: .2 });
-  run.forEach((_, el) => io.observe(el));
-  return () => { io.disconnect(); stops.forEach((s) => s()); };
+  }, { rootMargin: "-6% 0px -10% 0px", threshold: 0 });
+  seen.forEach((el) => io.observe(el));
+  return () => io.disconnect();
 }
 
 /* ---------------------------------------------------------------- the radio dial: where you are on the page */
@@ -221,11 +107,10 @@ function dial(root) {
 /* ---------------------------------------------------------------- page entry points */
 export function mountMech(root) {
   if (!moving()) return { destroy() {} };
-  document.documentElement.classList.add("mech");
-  typewriter(root);
-  const stopWatch = watch(root);
+  document.documentElement.classList.add("mech", SCROLL_TL ? "mech-tl" : "mech-io");
+  const stopReveal = reveal(root);
   const stopDial = dial(root);
-  return { destroy() { stopWatch(); stopDial(); } };
+  return { destroy() { stopReveal(); stopDial(); } };
 }
 
 /* ---------------------------------------------------------------- the player as a small tape deck */

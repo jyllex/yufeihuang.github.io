@@ -188,11 +188,13 @@ class Store:
                     if d not in self.instruments:
                         self._err(where, f"unknown doubling instrument {d}")
             for s in w.get("scores", []):
-                f = self.repo / s["file"]
-                if not f.exists():
-                    self._err(where, f"score file missing: {s['file']}")
-                if s.get("visibility", "public") != "public" and f.exists():
-                    self._err(where, f"{s['file']} is not public but sits in the public repository; move it out")
+                # owner's rule (Dec 2026): full PDFs of original works are never published;
+                # the site shows a few watermarked pages made with tools/score_preview.py
+                if s.get("file"):
+                    self._err(where, f"{s['file']}: full score PDFs of original works are not published; make a watermarked preview (tools/score_preview.py)")
+                for img in s.get("images", []):
+                    if not (self.repo / img).exists():
+                        self._err(where, f"score preview image missing: {img}")
             for r in w.get("recordings", []):
                 if r.get("audio") and not (self.repo / r["audio"]).exists():
                     self._err(where, f"recording file missing: {r['audio']}")

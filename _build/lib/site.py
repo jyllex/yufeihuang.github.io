@@ -256,6 +256,13 @@ class Page:
         info = self.b.images.get(rel, widths)
         return info["w"] > info["h"]
 
+    def image_at(self, rel, widths, keep_png=False, want=1400):
+        """One fixed-size copy of an image (webp), for pages that draw it themselves."""
+        info = self.b.images.get(rel, widths, keep_png)
+        vs = sorted(info["variants"], key=lambda v: v[0])
+        pick = next((v for v in vs if v[0] >= want), vs[-1])
+        return self.asset(pick[1])
+
     def full_image(self, rel):
         info = self.b.images.get(rel, (480, 960, 1600))
         return self.asset(info["fallback"])

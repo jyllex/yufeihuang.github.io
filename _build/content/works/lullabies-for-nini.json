@@ -195,5 +195,8 @@
       "visibility": "public",
       "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
     }
-  ]
+  ],
+  "interaction": {
+    "kind": "cradle"
+  }
 }

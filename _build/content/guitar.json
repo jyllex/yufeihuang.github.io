@@ -1,5 +1,5 @@
 {
- "_about": "All guitar arrangements in the owner's ‘00 完成’ (finished) folder, except ones credited to someone else. Each was refined and re-engraved in Guitar Pro 8 (Dec 2026: two voices — melody and chords stems up, held bass stems down — left- and right-hand fingering, barré and position marks, string numbers, rhythm under the TAB, performance notes; same tuning and arrangement) with one stylesheet and exported to PDF by Guitar Pro; every one is credited to Yufei Huang. Public listing rule (owner, Dec 2026): an arrangement sold on MyMusicSheet shows only its MyMusicSheet link (‘href’); every other one links its free PDF. The PDFs of the MyMusicSheet ones stay out of git (see .gitignore). ‘players’ counts the parts shown in the file's own full-score view. Grouped by ‘group’: genshin, jay, pop. 'video' is the arrangement's own performance on the owner's YouTube channel, where one exists. Groups: genshin, game, jay, pop.",
+ "_about": "All guitar arrangements in the owner's ‘00 完成’ (finished) folder, except ones credited to someone else. Each was refined and re-engraved in Guitar Pro 8 (Dec 2026: two voices — melody and chords stems up, held bass stems down — left- and right-hand fingering, barré and position marks, string numbers, rhythm under the TAB, performance notes; same tuning and arrangement) with one stylesheet and exported to PDF by Guitar Pro; every one is credited to Yufei Huang. Public listing rule (owner, 21 Dec 2026): every arrangement is free; each links its PDF (the owner is taking down the MyMusicSheet listings). ‘players’ counts the parts shown in the file's own full-score view. Grouped by ‘group’: genshin, jay, pop. 'video' is the arrangement's own performance on the owner's YouTube channel, where one exists. Groups: genshin, game, jay, pop.",
  "scoresPublic": true,
  "arrangements": [
   {
@@ -16,9 +16,12 @@
     "zh": "原神（HOYO-MiX）"
    },
    "players": 1,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/139385",
    "file": "genshin impact_fontaine_寒星遥遥 Lustrous Stars.gp",
-   "video": "https://www.youtube.com/watch?v=67yFAik9Wrk"
+   "video": "https://www.youtube.com/watch?v=67yFAik9Wrk",
+   "score": {
+    "href": "media/scores/guitar/lustrous-stars.pdf",
+    "pages": 3
+   }
   },
   {
    "id": "g-across-the-meadows",
@@ -34,9 +37,12 @@
     "zh": "原神（HOYO-MiX）"
    },
    "players": 2,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/139390",
    "file": "genshin impact_fontaine_漫徊繁荫之原 Across the Meadows.gp",
-   "video": "https://www.youtube.com/watch?v=6kjcB-IX3bE"
+   "video": "https://www.youtube.com/watch?v=6kjcB-IX3bE",
+   "score": {
+    "href": "media/scores/guitar/across-the-meadows.pdf",
+    "pages": 4
+   }
   },
   {
    "id": "g-anns-quiescent-residence",
@@ -73,8 +79,11 @@
    },
    "players": 2,
    "file": "genshin impact_fontaine_时暮的思眷 Le Souvenir avec le crepuscule.gp",
-   "href": "https://www.mymusicsheet.com/yufeiyyy/140522",
-   "video": "https://www.youtube.com/watch?v=IgAAo2ThRsE"
+   "video": "https://www.youtube.com/watch?v=IgAAo2ThRsE",
+   "score": {
+    "href": "media/scores/guitar/le-souvenir-avec-le-crepuscule.pdf",
+    "pages": 4
+   }
   },
   {
    "id": "g-langage-des-fleurs",
@@ -111,8 +120,11 @@
    },
    "players": 1,
    "file": "genshin impact_fontaine_晨光初映时 Quand la lumiere resplendira.gp",
-   "href": "https://www.mymusicsheet.com/yufeiyyy/139389",
-   "video": "https://www.youtube.com/watch?v=CRNvXLJdpMM"
+   "video": "https://www.youtube.com/watch?v=CRNvXLJdpMM",
+   "score": {
+    "href": "media/scores/guitar/quand-la-lumiere-resplendira.pdf",
+    "pages": 2
+   }
   },
   {
    "id": "g-tagelied-naechtlicher-gedanken",
@@ -148,9 +160,12 @@
     "zh": "原神（HOYO-MiX）"
    },
    "players": 1,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/358553",
    "file": "genshin impact_nodkrai_新月的摇篮曲.gp",
-   "video": "https://www.youtube.com/watch?v=ufVTVVJJG_k"
+   "video": "https://www.youtube.com/watch?v=ufVTVVJJG_k",
+   "score": {
+    "href": "media/scores/guitar/lullaby-of-the-new-moon.pdf",
+    "pages": 4
+   }
   },
   {
    "id": "g-you-bu-xin-yu",
@@ -166,8 +181,11 @@
    },
    "players": 1,
    "file": "genshin impact_nodkrai_游步欣愉.gp",
-   "href": "https://www.mymusicsheet.com/yufeiyyy/319201",
-   "video": "https://www.youtube.com/watch?v=a_6E3ZYGBM4"
+   "video": "https://www.youtube.com/watch?v=a_6E3ZYGBM4",
+   "score": {
+    "href": "media/scores/guitar/you-bu-xin-yu.pdf",
+    "pages": 4
+   }
   },
   {
    "id": "g-a-memorable-fancy",
@@ -183,9 +201,12 @@
     "zh": "原神（HOYO-MiX）"
    },
    "players": 1,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/65898",
    "file": "genshin impact_inazuma_阿馏之歌.gp",
-   "video": "https://www.youtube.com/watch?v=-dXlEjbTHyc"
+   "video": "https://www.youtube.com/watch?v=-dXlEjbTHyc",
+   "score": {
+    "href": "media/scores/guitar/a-memorable-fancy.pdf",
+    "pages": 2
+   }
   },
   {
    "id": "g-hua-san-zhi-yuan",
@@ -403,8 +424,11 @@
    },
    "players": 1,
    "file": "genshin impact_mondstadt_破晓前的流光.gp",
-   "href": "https://www.mymusicsheet.com/yufeiyyy/68160",
-   "video": "https://www.youtube.com/watch?v=v5TA6T-j4Ws"
+   "video": "https://www.youtube.com/watch?v=v5TA6T-j4Ws",
+   "score": {
+    "href": "media/scores/guitar/po-xiao-qian-de-liu-guang.pdf",
+    "pages": 2
+   }
   },
   {
    "id": "g-another-day-in-mondstadt",
@@ -480,9 +504,12 @@
     "zh": "原神（HOYO-MiX）"
    },
    "players": 1,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/65444",
    "file": "genshin impact_pv_诗人的的工作.gp",
-   "video": "https://www.youtube.com/watch?v=kiY0znF4Q6Y"
+   "video": "https://www.youtube.com/watch?v=kiY0znF4Q6Y",
+   "score": {
+    "href": "media/scores/guitar/bards-adventure.pdf",
+    "pages": 6
+   }
   },
   {
    "id": "g-a-dandelions-promise",
@@ -498,9 +525,12 @@
     "zh": "周杰伦"
    },
    "players": 1,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/65434",
    "file": "jay chou_蒲公英的约定.gp",
-   "video": "https://www.youtube.com/watch?v=SzsASgdpruw"
+   "video": "https://www.youtube.com/watch?v=SzsASgdpruw",
+   "score": {
+    "href": "media/scores/guitar/a-dandelions-promise.pdf",
+    "pages": 6
+   }
   },
   {
    "id": "g-i-truly-believe",
@@ -516,9 +546,12 @@
     "zh": "周杰伦"
    },
    "players": 1,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/65451",
    "file": "jay chou_我是如此相信.gp",
-   "video": "https://www.youtube.com/watch?v=5TIfRbaquL0"
+   "video": "https://www.youtube.com/watch?v=5TIfRbaquL0",
+   "score": {
+    "href": "media/scores/guitar/i-truly-believe.pdf",
+    "pages": 5
+   }
   },
   {
    "id": "g-xin-yu",
@@ -668,9 +701,12 @@
     "zh": "周杰伦"
    },
    "players": 1,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/128388",
    "file": "jay chou_退后.gp",
-   "video": "https://www.youtube.com/watch?v=JqmA4YWBpAM"
+   "video": "https://www.youtube.com/watch?v=JqmA4YWBpAM",
+   "score": {
+    "href": "media/scores/guitar/tui-hou.pdf",
+    "pages": 5
+   }
   },
   {
    "id": "g-ghost-of-a-smile",
@@ -700,9 +736,12 @@
     "en": "EGOIST"
    },
    "players": 2,
-   "href": "https://www.mymusicsheet.com/yufeiyyy/319246",
    "file": "egoist_想いを巡らす100の事象.gp",
-   "video": "https://www.youtube.com/watch?v=8WQlAlr7N98"
+   "video": "https://www.youtube.com/watch?v=8WQlAlr7N98",
+   "score": {
+    "href": "media/scores/guitar/omoi-wo-megurasu.pdf",
+    "pages": 6
+   }
   },
   {
    "id": "g-kataomoi",
@@ -942,7 +981,10 @@
    },
    "players": 1,
    "file": "tales of arise_Hello, Again ～昔からある場所～.gp",
-   "href": "https://www.mymusicsheet.com/yufeiyyy/198075"
+   "score": {
+    "href": "media/scores/guitar/hello-again.pdf",
+    "pages": 4
+   }
   },
   {
    "id": "g-itsuka",

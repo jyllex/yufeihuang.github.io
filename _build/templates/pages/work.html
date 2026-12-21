@@ -47,18 +47,15 @@
 {% endmacro %}
 
 {% macro score_block() %}
-  {% for s in w._scores %}
-  <div class="score-viewer" data-component="score-viewer" data-src="{{ p.asset(s.file) }}" data-pages="{{ s.pages or '' }}" data-download="{{ 1 if s.download else 0 }}" data-score-id="{{ s.id }}" data-work-id="{{ w.id }}" data-title="{{ w.title.original }}">
-    <div class="sv-intro">
-      {% if b.score_covers.get(s.id) %}<button type="button" class="sv-cover" data-sv="open" aria-label="{{ p.t('score.open') }}">{{ p.picture(b.score_covers[s.id], '', sizes='180px', widths=(360,), ratio=True) }}</button>{% endif %}
-      <div class="sv-intro-text">
-        <p class="sv-kind">{{ p.t('work.score') }}{% if s.pages %} <span class="quiet">— {{ p.t('score.pages', n=s.pages) }}</span>{% endif %}</p>
-        <p class="actions">
-          <button type="button" class="action action-primary" data-sv="open">{{ p.t('score.open') }}</button>
-          {% if s.download %}<a class="action" href="{{ p.asset(s.file) }}" download>{{ p.t('score.download') }}</a>{% else %}<a class="action" href="{{ p.asset(s.file) }}">{{ p.t('score.openFile') }}</a>{% endif %}
-        </p>
-      </div>
-    </div>
+  {% for s in w._scores if s.images %}
+  <div class="score-preview" data-component="score-preview" data-title="{{ w.title.original }}">
+    <p class="sp-head">{{ p.t('score.previewOf', shown=s.images|length, total=s.pages) }}</p>
+    <ol class="sp-pages">
+      {% for img in s.images %}
+      <li><a class="sp-page" href="{{ p.asset(img) }}" data-i="{{ loop.index0 }}" data-full="{{ p.asset(img) }}" data-no="{{ s.previewPages[loop.index0] }}">{{ p.picture(img, w.title.original ~ ' — ' ~ p.t('score.pageN', n=s.previewPages[loop.index0]), sizes='(min-width: 900px) 220px, 44vw', widths=(440, 880), ratio=True) }}<span class="sp-no">{{ p.t('score.pageN', n=s.previewPages[loop.index0]) }}</span></a></li>
+      {% endfor %}
+    </ol>
+    <p class="sp-note">{{ p.t('score.restricted') }} <a href="{{ p.mailto(p.t('work.requestSubject', title=w.title.original)) }}">{{ S.site.email }}</a></p>
   </div>
   {% else %}
   <p class="quiet">{{ p.t('score.restricted') }} <a href="{{ p.mailto(p.t('work.requestSubject', title=w.title.original)) }}">{{ S.site.email }}</a></p>
@@ -76,7 +73,17 @@
     {% if w.selection %}<p class="work-selection">{{ p.L(w.selection) }}</p>{% endif %}
   </header>
 
-  {% if w.fragment and not is_a %}
+  {% set ix = w.interaction %}
+  {% if ix and not is_a and (w.fragment or w.cover) %}
+  {# a small mechanism made from the work's own engraving, or its cover (pieces.js); the image is the fallback #}
+  {% if w.fragment %}{% set mat, mat_alt, mat_w, mat_png = w.fragment.file, p.text(w.fragment.caption), (800, 1400, 2000), True %}
+  {% else %}{% set mat, mat_alt, mat_w, mat_png = w.cover.file, p.text(w.cover.alt), (600, 1000), False %}{% endif %}
+  <figure class="wrap work-plate plate piece piece-{{ ix.kind }}" data-component="piece" data-kind="{{ ix.kind }}"
+          data-src="{{ p.image_at(mat, mat_w, mat_png, 1400 if w.fragment else 1000) }}" data-label="{{ mat_alt }} — {{ p.t('piece.' ~ ix.kind) }}">
+    <div class="piece-stage"><div class="piece-frame">{{ p.picture(mat, mat_alt, sizes='(min-width: 1200px) 1100px, 94vw', widths=mat_w, keep_png=mat_png, lazy=False, cls='notation' if w.fragment else None) }}</div></div>
+    <figcaption><span class="piece-how">{{ p.t('piece.' ~ ix.kind) }}</span>{% if w.fragment %}{{ p.L(w.fragment.caption) }}{% endif %}</figcaption>
+  </figure>
+  {% elif w.fragment and not is_a %}
   <figure class="wrap work-plate plate">
     {{ p.picture(w.fragment.file, p.text(w.fragment.caption), sizes='(min-width: 1200px) 1100px, 94vw', widths=(800, 1400, 2000), keep_png=True, lazy=False, cls='notation') }}
     <figcaption>{{ p.L(w.fragment.caption) }}</figcaption>

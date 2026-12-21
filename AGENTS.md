@@ -52,25 +52,41 @@ A carefully typeset printed music publication that happens to contain interactiv
   Works are grouped Classical music / Popular music / Guitar arrangements (`genre` on each
   work; guitar arrangements in `content/guitar.json`, grouped genshin / jay / pop).
   Guitar arrangement PDFs come from Guitar Pro 8 itself (stylesheet `yh_guitar_arrangement`,
-  File > Export > PDF); never re-engrave them with another tool. Owner's rule: an
-  arrangement sold on MyMusicSheet (`href` in `guitar.json`) shows only that link and its PDF
-  is never put in the repository; every other arrangement links its free PDF in
-  `media/scores/guitar/<slug>.pdf`. Every arrangement is credited to Yufei Huang.
+  File > Export > PDF); never re-engrave them with another tool. Owner's rule (21 Dec 2026):
+  every guitar arrangement is free — each links its PDF in `media/scores/guitar/<slug>.pdf`;
+  no MyMusicSheet links (the owner is taking those listings down). Every arrangement is
+  credited to Yufei Huang.
+- Original works are never published as full PDFs (owner, 21 Dec 2026). A work's score is a
+  few watermarked pages (cover + first music pages) made with `_build/tools/score_preview.py`
+  into `media/score-previews/<slug>/`; the build refuses a `file` on an original work's score.
+  The full PDFs live only on the owner's computer. Old `/s/<slug>.pdf` addresses lead to the
+  work page (404 page script).
 - Avoid: rounded card grids, pill buttons, shadows, glassmorphism, gradients, emoji,
   decorative icons, gears, vinyl, cassette players, 3D rooms, fake paper damage, stock
   photos, AI illustrations, generic audio visualisers, particles, scroll hijacking,
   splash screens, autoplay, ALL-CAPS label rows.
-- Motion (owner's request, Dec 2026: "a mechanical, analog feel"; `_build/static/js/mech.js`,
-  `_build/static/css/09-mech.css`): things strike, step, roll and click into place like a
-  typewriter, a split-flap board, a tape counter, a radio dial — never decorative fades.
-  Typewriter name on the home page (once per visit), split-flap concert dates, rolling
-  durations/years/counts, ruled lines drawn in steps, buttons with key travel, a three-position
-  rotary appearance switch, a metronome while a page loads, pages feeding in like paper, a
-  scroll dial at the right edge on wide screens, and the player as a small tape deck (reels,
-  rolling counter, VU needle reading the real level; sound passes through unchanged; never on
-  iPhone/iPad). All of it is off for reduced motion, and the text is unchanged without JS.
-  The deck's reels and VU meter go against the older "no cassette players / audio visualisers"
-  line below; kept only if the owner approves them in the preview.
+- Motion (owner, Dec 2026: "interactions, not PowerPoint animations", with "an analog and
+  mechanical vibe"). Nothing plays by itself on load. `_build/static/js/mech.js` +
+  `_build/static/css/09-mech.css`: scrolling brings each part of a page into focus and lets it
+  fade and rise away past the top (CSS scroll-driven `view()` timelines, an
+  IntersectionObserver fallback) — text racks into focus like a lens, photographs and posters
+  develop like a print, engraved notation is printed by a roller; buttons with key travel, a
+  three-position rotary appearance switch, a metronome while a page loads, pages feeding in,
+  a scroll dial at the right edge on wide screens, posters that swing on a pin, and the player
+  as a small tape deck (reels, rolling counter, VU needle on the real level; sound passes
+  through unchanged; never on iPhone/iPad). The deck's reels and VU meter go against the older
+  "no cassette players / audio visualisers" line below; kept only if the owner approves them.
+- Each original work has one small mechanism of its own (`interaction.kind` in its JSON,
+  drawn by `_build/static/js/pieces.js` on a canvas from the work's real engraved fragment, or
+  its cover for the two albums): Visceral Mechanics shatters when struck; The Fourfold Prison
+  has four barred cells; Fantasia "Labyrinth" is cut into turning rings; String Quartet No. 1
+  sits on a balance beam; Four Pieces for Piano is a row of hammers; 8 Variations turns on a
+  drum with eight stops; STUMME SCHWESTER has felt dampers to lift; The Pipes of Heaven and
+  Earth has swell-box shutters; Nocturnal Misalignment is three print plates out of register;
+  Lullabies for Nini rocks like a cradle; Higurashi has a string to pluck. No sound, keyboard
+  and touch work, the static image is the fallback, reduced motion shows only the image. The
+  one-line instruction is `piece.<kind>` in `content/i18n.json`. These are visual metaphors,
+  not statements about the music: never describe them as the piece's meaning.
 - Real material only: engraved scores (cut with `_build/tools/score_fragment.py`), the
   owner's photographs, official flyers. Never draw imitation notation. If nothing real is
   available, use type and white space.
@@ -81,8 +97,7 @@ A carefully typeset printed music publication that happens to contain interactiv
   `www.yufeihuang.art`, `CNAME`). The repository is **public**.
 - Source: `_build/` — `build.py`, `lib/`, `templates/` (Jinja2), `static/` (CSS, JS,
   vendored PDF.js), `modules/` (one folder per interactive piece), `content/` (JSON).
-- Media served in place: `media/` (images, fragments, audio, score covers) and `s/` (score
-  PDFs; the `/s/` addresses are kept from the old site).
+- Media served in place: `media/` (images, fragments, audio, score previews, guitar PDFs).
 - Everything else at the root is generated: never edit it by hand.
 - `python3 _build/build.py` — production build into the root (needs
   `pip install -r _build/requirements.txt`; fonts are fetched once into `_build/.cache`).

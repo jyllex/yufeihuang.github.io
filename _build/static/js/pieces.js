@@ -1,0 +1,653 @@
+/* One small mechanical interaction per work, built from the work's own engraved notation
+ * (or its cover, for the two albums). Owner's request, Dec 2026: interactions with an
+ * analog, mechanical feel — things that strike, hinge, ratchet, swing and settle.
+ *
+ * Each interaction draws on a canvas over the static image, which stays in the page as the
+ * fallback (no JavaScript, reduced motion, or a failed image). Nothing makes a sound.
+ * Canvas drawing is JavaScript by necessity: every frame depends on pointer position and
+ * simple physics. Frames run only while something moves and the stage is on screen.
+ */
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const css = (el, name, fb) => getComputedStyle(el).getPropertyValue(name).trim() || fb;
+
+export function mount(el) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return { destroy() {} };
+  const kind = el.dataset.kind;
+  const make = EFFECTS[kind];
+  const stage = el.querySelector(".piece-frame");
+  if (!make || !stage || !window.HTMLCanvasElement) return { destroy() {} };
+
+  const img = new Image();
+  img.decoding = "async";
+  img.src = el.dataset.src;
+  const canvas = document.createElement("canvas");
+  canvas.className = "piece-canvas";
+  canvas.style.touchAction = kind === "rings" || kind === "string" ? "none" : "pan-y";
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", el.dataset.label || "");
+  const ctx = canvas.getContext("2d");
+  let fx = null, W = 0, H = 0, dpr = 1, raf = 0, visible = false, last = 0, dead = false, ro = null, io = null;
+
+  const api = {
+    ctx, img, el, canvas,
+    get W() { return W; }, get H() { return H; },
+    colors: {},
+    wake() { if (!raf && visible && !dead) { last = performance.now(); raf = requestAnimationFrame(frame); } },
+    paper() {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = api.colors.bg;
+      ctx.fillRect(0, 0, W, H);
+    },
+    clear() { ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W, H); },
+    // the notation is black on white: multiply prints it onto the paper colour
+    ink(on = true) { ctx.globalCompositeOperation = on ? "multiply" : "source-over"; },
+  };
+
+  function readColors() {
+    const bg = css(stage, "--plate-bg", "transparent");
+    api.colors = {
+      bg: bg === "transparent" || bg === "" ? css(document.documentElement, "--paper", "#F5F1E8") : bg,
+      ink: css(document.documentElement, "--ink", "#252420"),
+      ink2: css(document.documentElement, "--ink-2", "#6F6A61"),
+      rule: css(document.documentElement, "--rule", "#CBC4B6"),
+      paper2: css(document.documentElement, "--paper-2", "#EDE7DA"),
+      accent: "#783B38",
+    };
+    // dark mode puts notation on a light card, so the drawing keeps light-mode inks
+    if (bg !== "transparent" && bg !== "") Object.assign(api.colors, { ink: "#252420", ink2: "#6F6A61", rule: "#CBC4B6", paper2: "#E4DDCF" });
+  }
+
+  function size() {
+    const w = Math.round(stage.clientWidth);
+    if (!w || !img.naturalWidth) return;
+    const ratio = (fx && fx.ratio) || img.naturalHeight / img.naturalWidth;
+    W = w; H = Math.round(w * ratio);
+    dpr = Math.min(2, devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    readColors();
+    fx.resize && fx.resize();
+    draw();
+  }
+
+  function draw() { if (W) fx.draw(); }
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(.05, (now - last) / 1000 || .016);
+    last = now;
+    const moving = fx.step ? fx.step(dt) : false;
+    draw();
+    if (moving && visible) raf = requestAnimationFrame(frame);
+  }
+
+  const pos = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const on = (type, h, o) => { canvas.addEventListener(type, h, o); };
+  function bind() {
+    on("pointerdown", (e) => { canvas.setPointerCapture?.(e.pointerId); fx.down && fx.down(...pos(e), e); api.wake(); });
+    on("pointermove", (e) => { fx.move && fx.move(...pos(e), e); api.wake(); });
+    on("pointerup", (e) => { fx.up && fx.up(...pos(e), e); api.wake(); });
+    on("pointercancel", (e) => { fx.up && fx.up(...pos(e), e); api.wake(); });
+    on("pointerleave", (e) => { fx.leave && fx.leave(e); api.wake(); });
+    on("keydown", (e) => { if (fx.key && fx.key(e)) { e.preventDefault(); api.wake(); } });
+    on("keyup", (e) => { if (fx.keyup && fx.keyup(e)) { e.preventDefault(); api.wake(); } });
+  }
+
+  img.addEventListener("load", () => {
+    if (dead) return;
+    fx = make(api);
+    stage.append(canvas);
+    el.classList.add("is-live");
+    bind();
+    ro = new ResizeObserver(size);
+    ro.observe(stage);
+    io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) api.wake(); }, { rootMargin: "80px" });
+    io.observe(el);
+    size();
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    mq.addEventListener?.("change", () => { readColors(); draw(); });
+    new MutationObserver(() => { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  }, { once: true });
+
+  return { destroy() { dead = true; cancelAnimationFrame(raf); ro?.disconnect(); io?.disconnect(); canvas.remove(); el.classList.remove("is-live"); } };
+}
+
+/* ======================================================================== the interactions */
+const EFFECTS = {
+
+  /* Visceral Mechanics — the music under pressure, then a rupture. Strike it and the system
+     breaks into shards that fall and pile up; strike again and they are drawn back into place. */
+  shatter(a) {
+    const IMG_H = () => a.W * a.img.naturalHeight / a.img.naturalWidth;
+    let shards = [], broken = false, back = 0, hover = null;
+    function build() {
+      shards = [];
+      const cols = 11, rows = 4, w = a.W / cols, h = IMG_H() / rows;
+      const pts = [];
+      for (let r = 0; r <= rows; r++) {
+        pts[r] = [];
+        for (let c = 0; c <= cols; c++) {
+          const edge = r === 0 || r === rows || c === 0 || c === cols;
+          pts[r][c] = [c * w + (edge && (c === 0 || c === cols) ? 0 : (Math.random() - .5) * w * .7), r * h + (edge && (r === 0 || r === rows) ? 0 : (Math.random() - .5) * h * .7)];
+        }
+      }
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const p = [pts[r][c], pts[r][c + 1], pts[r + 1][c + 1], pts[r + 1][c]];
+        const tris = Math.random() < .5 ? [[p[0], p[1], p[2]], [p[0], p[2], p[3]]] : [[p[0], p[1], p[3]], [p[1], p[2], p[3]]];
+        for (const t of tris) {
+          const cx = (t[0][0] + t[1][0] + t[2][0]) / 3, cy = (t[0][1] + t[1][1] + t[2][1]) / 3;
+          shards.push({ t: t.map(([x, y]) => [x - cx, y - cy]), hx: cx, hy: cy, x: cx, y: cy, r: 0, vx: 0, vy: 0, vr: 0, rest: false });
+        }
+      }
+    }
+    function strike(px, py) {
+      broken = true; back = 0;
+      for (const s of shards) {
+        const dx = s.hx - px, dy = s.hy - py, d = Math.hypot(dx, dy) + 30;
+        const f = 2600 / Math.sqrt(d);
+        s.vx = dx / d * f + (Math.random() - .5) * 120;
+        s.vy = dy / d * f - 260 - Math.random() * 260;
+        s.vr = (Math.random() - .5) * 14;
+        s.rest = false;
+      }
+    }
+    return {
+      ratio: a.img.naturalHeight / a.img.naturalWidth * 1.45,
+      resize: build,
+      down(x, y) { if (broken) { broken = false; back = 0; } else strike(x, y); },
+      move(x, y) { hover = [x, y]; },
+      leave() { hover = null; },
+      key(e) { if (e.key === "Enter" || e.key === " ") { if (broken) broken = false; else strike(a.W / 2, IMG_H() / 2); return true; } return false; },
+      step(dt) {
+        let moving = false;
+        if (broken) {
+          const floor = a.H - 2;
+          for (const s of shards) {
+            if (s.rest) continue;
+            s.vy += 2200 * dt;
+            s.x += s.vx * dt; s.y += s.vy * dt; s.r += s.vr * dt;
+            const low = Math.max(...s.t.map(([x, y]) => x * Math.sin(s.r) + y * Math.cos(s.r)));
+            if (s.y + low > floor) {
+              s.y = floor - low;
+              s.vy *= -.28; s.vx *= .55; s.vr *= .5;
+              if (Math.abs(s.vy) < 40) { s.vy = 0; if (Math.abs(s.vx) < 8) { s.rest = true; continue; } }
+            }
+            if (s.x < 0 || s.x > a.W) { s.vx *= -.4; s.x = clamp(s.x, 0, a.W); }
+            moving = true;
+          }
+        } else if (back < 1) {
+          // drawn back home by a spring, the way a mechanism re-engages
+          back = Math.min(1, back + dt * 1.6);
+          const k = 1 - Math.pow(1 - back, 3);
+          for (const s of shards) { s.x += (s.hx - s.x) * k; s.y += (s.hy - s.y) * k; s.r += (0 - s.r) * k; }
+          moving = back < 1;
+          if (!moving) for (const s of shards) { s.x = s.hx; s.y = s.hy; s.r = 0; s.vx = s.vy = s.vr = 0; }
+        }
+        if (!broken && hover && back >= 1) moving = true;    // a tremor while the pointer presses on it
+        return moving;
+      },
+      draw() {
+        a.paper();
+        const ctx = a.ctx, ih = IMG_H();
+        const shake = !broken && hover && back >= 1 ? 1.2 : 0;
+        ctx.save();
+        a.ink();
+        for (const s of shards) {
+          ctx.save();
+          ctx.translate(s.x + (shake ? (Math.random() - .5) * shake : 0), s.y + (shake ? (Math.random() - .5) * shake : 0));
+          ctx.rotate(s.r);
+          ctx.beginPath();
+          s.t.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+          ctx.closePath();
+          ctx.save();
+          ctx.clip();
+          ctx.drawImage(a.img, -s.hx, -s.hy, a.W, ih);
+          ctx.restore();
+          if (broken || back < 1) { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = a.colors.ink2; ctx.lineWidth = .6; ctx.stroke(); a.ink(); }
+          ctx.restore();
+        }
+        ctx.restore();
+        a.ink(false);
+        ctx.strokeStyle = a.colors.rule; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, a.H - .5); ctx.lineTo(a.W, a.H - .5); ctx.stroke();
+      },
+    };
+  },
+
+  /* The Fourfold Prison — four cells, each behind a grille. Move over a cell and its bars
+     ratchet up; leave and they drop back with a clang. Keys 1–4 lift a cell. */
+  cells(a) {
+    const lift = [0, 0, 0, 0], want = [0, 0, 0, 0], vel = [0, 0, 0, 0];
+    const held = new Set();
+    const cell = (x, y) => (x < a.W / 2 ? 0 : 1) + (y < a.H / 2 ? 0 : 2);
+    return {
+      move(x, y) { want.fill(0); held.forEach((k) => (want[k] = 1)); want[cell(x, y)] = 1; },
+      down(x, y) { want[cell(x, y)] = 1; },
+      leave() { want.fill(0); held.forEach((k) => (want[k] = 1)); },
+      key(e) { const k = "1234".indexOf(e.key); if (k < 0) return false; held.has(k) ? held.delete(k) : held.add(k); want[k] = held.has(k) ? 1 : 0; return true; },
+      step(dt) {
+        let moving = false;
+        for (let k = 0; k < 4; k++) {
+          if (want[k] > lift[k]) {
+            lift[k] = Math.min(want[k], lift[k] + dt * 1.6);         // raised by a crank: steady
+            vel[k] = 0;
+          } else if (want[k] < lift[k]) {
+            vel[k] += 9 * dt; lift[k] -= vel[k] * dt;                // dropped: falls under weight
+            if (lift[k] <= 0) { lift[k] = 0; vel[k] = vel[k] > 1.2 ? -vel[k] * .18 : 0; if (vel[k] < 0) { lift[k] = -vel[k] * .02; } }
+          }
+          if (lift[k] !== want[k] || vel[k]) moving = true;
+        }
+        return moving;
+      },
+      draw() {
+        const ctx = a.ctx;
+        a.paper(); a.ink();
+        ctx.drawImage(a.img, 0, 0, a.W, a.H);
+        a.ink(false);
+        const cw = a.W / 2, ch = a.H / 2, gap = Math.max(11, a.W / 70);
+        for (let k = 0; k < 4; k++) {
+          const x0 = (k % 2) * cw, y0 = Math.floor(k / 2) * ch;
+          const teeth = 9, shown = Math.floor(clamp(lift[k], 0, 1) * teeth) / teeth;   // a ratchet: it rises tooth by tooth
+          const top = y0 - shown * ch;
+          ctx.save();
+          ctx.beginPath(); ctx.rect(x0, y0, cw, ch); ctx.clip();
+          ctx.strokeStyle = a.colors.ink; ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          for (let x = x0 + gap / 2; x < x0 + cw; x += gap) { ctx.moveTo(x, top); ctx.lineTo(x, top + ch); }
+          ctx.stroke();
+          ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.moveTo(x0, top + ch - 2); ctx.lineTo(x0 + cw, top + ch - 2); ctx.moveTo(x0, top + ch * .5); ctx.lineTo(x0 + cw, top + ch * .5); ctx.stroke();
+          ctx.restore();
+          ctx.strokeStyle = a.colors.ink2; ctx.lineWidth = 1; ctx.strokeRect(x0 + .5, y0 + .5, cw - 1, ch - 1);
+        }
+      },
+    };
+  },
+
+  /* Fantasia "Labyrinth" — the page cut into a disc and two rings, each turned off true.
+     Drag a ring round (or use ← → after choosing a ring with 1–3); it clicks into detents;
+     when all three line up, the music reads straight. */
+  rings(a) {
+    const DET = TAU / 24;
+    const ang = [DET * 7, -DET * 11, DET * 4], vel = [0, 0, 0], target = [DET * 7, -DET * 11, DET * 4];
+    let drag = -1, grabA = 0, startA = 0, sel = 0, solved = 0;
+    const geo = () => { const cx = a.W / 2, cy = a.H / 2, R = Math.min(a.W, a.H) * .47; return { cx, cy, r: [R * .36, R * .7, R] }; };
+    const which = (x, y) => { const g = geo(), d = Math.hypot(x - g.cx, y - g.cy); return d < g.r[0] ? 0 : d < g.r[1] ? 1 : d < g.r[2] ? 2 : -1; };
+    const at = (x, y) => { const g = geo(); return Math.atan2(y - g.cy, x - g.cx); };
+    const snap = (k) => { target[k] = Math.round(ang[k] / DET) * DET; };
+    return {
+      down(x, y) { drag = which(x, y); if (drag >= 0) { sel = drag; grabA = at(x, y); startA = ang[drag]; } },
+      move(x, y) {
+        if (drag < 0) return;
+        let d = at(x, y) - grabA;
+        ang[drag] = startA + d; target[drag] = ang[drag]; vel[drag] = 0;
+      },
+      up() { if (drag >= 0) snap(drag); drag = -1; },
+      key(e) {
+        if ("123".includes(e.key)) { sel = Number(e.key) - 1; return true; }
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { target[sel] = Math.round(target[sel] / DET) * DET + (e.key === "ArrowRight" ? DET : -DET); return true; }
+        return false;
+      },
+      step(dt) {
+        let moving = drag >= 0;
+        for (let k = 0; k < 3; k++) {
+          if (drag === k) continue;
+          const f = (target[k] - ang[k]) * 260 - vel[k] * 18;     // a detent spring: overshoots a hair, then sits
+          vel[k] += f * dt; ang[k] += vel[k] * dt;
+          if (Math.abs(target[k] - ang[k]) > 1e-4 || Math.abs(vel[k]) > 1e-3) moving = true; else { ang[k] = target[k]; vel[k] = 0; }
+        }
+        const ok = ang.every((v) => Math.abs(((v % TAU) + TAU + Math.PI) % TAU - Math.PI) < .002);
+        solved = ok ? Math.min(1, solved + dt * 2) : 0;
+        if (ok && solved < 1) moving = true;
+        return moving;
+      },
+      draw() {
+        const ctx = a.ctx, g = geo();
+        a.paper(); a.ink();
+        ctx.drawImage(a.img, 0, 0, a.W, a.H);
+        for (let k = 2; k >= 0; k--) {
+          ctx.save();
+          ctx.beginPath(); ctx.arc(g.cx, g.cy, g.r[k], 0, TAU); if (k > 0) ctx.arc(g.cx, g.cy, g.r[k - 1], 0, TAU, true); ctx.clip();
+          a.ink(false); ctx.fillStyle = a.colors.bg; ctx.fillRect(0, 0, a.W, a.H); a.ink();
+          ctx.translate(g.cx, g.cy); ctx.rotate(ang[k]); ctx.translate(-g.cx, -g.cy);
+          ctx.drawImage(a.img, 0, 0, a.W, a.H);
+          ctx.restore();
+        }
+        a.ink(false);
+        const fade = 1 - solved;
+        ctx.strokeStyle = a.colors.ink; ctx.globalAlpha = .25 + .75 * fade;
+        for (let k = 0; k < 3; k++) { ctx.lineWidth = k === sel ? 2 : 1; ctx.beginPath(); ctx.arc(g.cx, g.cy, g.r[k], 0, TAU); ctx.stroke(); }
+        // the dial's ticks, turning with the outer ring
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 24; i++) {
+          const t = i * DET + ang[2], r0 = g.r[2], r1 = r0 - (i % 6 === 0 ? 10 : 5);
+          ctx.beginPath(); ctx.moveTo(g.cx + Math.cos(t) * r0, g.cy + Math.sin(t) * r0); ctx.lineTo(g.cx + Math.cos(t) * r1, g.cy + Math.sin(t) * r1); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = a.colors.accent;
+        ctx.beginPath(); ctx.moveTo(g.cx, g.cy - g.r[2] - 2); ctx.lineTo(g.cx - 5, g.cy - g.r[2] - 11); ctx.lineTo(g.cx + 5, g.cy - g.r[2] - 11); ctx.fill();
+      },
+    };
+  },
+
+  /* String Quartet No. 1 — the music on a beam over a fulcrum; where you
+     put your weight, it tips. Click to leave a weight there; ← → move it. */
+  balance(a) {
+    let th = 0, w = 0, set = null, hoverX = null;
+    const pad = () => Math.min(64, a.H * .1);
+    return {
+      ratio: a.img.naturalHeight / a.img.naturalWidth * 1.32,
+      move(x) { hoverX = x; },
+      leave() { hoverX = null; },
+      down(x) { set = set !== null && Math.abs(set - x) < 30 ? null : x; },
+      key(e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { set = clamp((set ?? a.W / 2) + (e.key === "ArrowRight" ? 40 : -40), 0, a.W); return true; } if (e.key === "Escape") { set = null; return true; } return false; },
+      step(dt) {
+        const x = hoverX ?? set;
+        const target = x === null ? 0 : ((x - a.W / 2) / (a.W / 2)) * .085;
+        const acc = (target - th) * 26 - w * 2.2;                // a heavy beam: slow, it swings past and back
+        w += acc * dt; th += w * dt;
+        return Math.abs(target - th) > 1e-4 || Math.abs(w) > 1e-4;
+      },
+      draw() {
+        const ctx = a.ctx, ih = a.W * a.img.naturalHeight / a.img.naturalWidth, py = a.H - pad();
+        a.paper();
+        ctx.save();
+        ctx.translate(a.W / 2, py); ctx.rotate(th);
+        a.ink(); ctx.drawImage(a.img, -a.W / 2 * .92, -ih * .92 - 4, a.W * .92, ih * .92); a.ink(false);
+        ctx.fillStyle = a.colors.ink; ctx.fillRect(-a.W * .47, -3, a.W * .94, 3);
+        const x = hoverX ?? set;
+        if (x !== null) { ctx.fillStyle = a.colors.accent; ctx.fillRect(x - a.W / 2 - 7, -16, 14, 13); }
+        ctx.restore();
+        ctx.fillStyle = a.colors.ink;
+        ctx.beginPath(); ctx.moveTo(a.W / 2, py + 1); ctx.lineTo(a.W / 2 - pad() * .55, a.H - 2); ctx.lineTo(a.W / 2 + pad() * .55, a.H - 2); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = a.colors.rule; ctx.beginPath(); ctx.moveTo(0, a.H - 1.5); ctx.lineTo(a.W, a.H - 1.5); ctx.stroke();
+      },
+    };
+  },
+
+  /* Four Pieces for Piano — the system as a row of hammers. Run across it and each strip is
+     thrown up and falls back on its felt; keys 1–4 strike each quarter in turn. */
+  hammers(a) {
+    const N = 24, off = new Float32Array(N), v = new Float32Array(N);
+    let lastCol = -1;
+    const hit = (i, f = 1) => { if (i >= 0 && i < N) v[i] = Math.min(v[i], -430 * f); };
+    return {
+      ratio: a.img.naturalHeight / a.img.naturalWidth * 1.12,
+      move(x) { const i = Math.floor(x / a.W * N); if (i !== lastCol) { hit(i); lastCol = i; } },
+      leave() { lastCol = -1; },
+      down(x) { hit(Math.floor(x / a.W * N), 1.4); },
+      key(e) {
+        const q = "1234".indexOf(e.key);
+        if (q < 0) return false;
+        for (let j = 0; j < N / 4; j++) setTimeout(() => { hit(q * N / 4 + j); a.wake(); }, j * 45);   // a run along four keys' worth of hammers
+        return true;
+      },
+      step(dt) {
+        let moving = false;
+        for (let i = 0; i < N; i++) {
+          v[i] += (-off[i] * 170 - v[i] * 7) * dt;              // hammer on a spring, damped by the felt
+          off[i] += v[i] * dt;
+          if (off[i] > 0) { off[i] = 0; v[i] = -v[i] * .15; }     // it can't go below the rest rail
+          if (Math.abs(off[i]) > .05 || Math.abs(v[i]) > .5) moving = true; else { off[i] = 0; v[i] = 0; }
+        }
+        return moving;
+      },
+      draw() {
+        const ctx = a.ctx, ih = a.W * a.img.naturalHeight / a.img.naturalWidth, base = a.H - ih, sw = a.W / N, iw = a.img.naturalWidth / N;
+        a.paper(); a.ink();
+        for (let i = 0; i < N; i++) ctx.drawImage(a.img, i * iw, 0, iw, a.img.naturalHeight, i * sw, base + off[i], sw + .5, ih);
+        a.ink(false);
+        ctx.strokeStyle = a.colors.rule; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, a.H - .5); ctx.lineTo(a.W, a.H - .5); ctx.stroke();
+      },
+    };
+  },
+
+  /* 8 Variations in C minor — the music wrapped round a cylinder, like a barrel organ's pinned
+     drum. Drag to turn it; it ratchets into eight stops, one for each variation. ← → turn it. */
+  cylinder(a) {
+    const STOP = TAU / 8;
+    let rot = 0, vr = 0, drag = false, lx = 0, target = 0;
+    return {
+      ratio: a.img.naturalHeight / a.img.naturalWidth * Math.PI * .4 / .8,
+      down(x) { drag = true; lx = x; vr = 0; },
+      move(x) { if (!drag) return; const d = (x - lx) / (a.W * .45); rot -= d; vr = -d / .016; lx = x; },
+      up() { if (!drag) return; drag = false; target = Math.round((rot + vr * .25) / STOP) * STOP; },
+      key(e) { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { target = Math.round(rot / STOP) * STOP + (e.key === "ArrowRight" ? STOP : -STOP); return true; } return false; },
+      step(dt) {
+        if (drag) return true;
+        const f = (target - rot) * 90 - vr * 12;
+        vr += f * dt; rot += vr * dt;
+        return Math.abs(target - rot) > 1e-4 || Math.abs(vr) > 1e-3;
+      },
+      draw() {
+        const ctx = a.ctx, R = a.W * .4, cx = a.W / 2 - 10, top = a.H * .1, h = a.H * .8;
+        const iw = a.img.naturalWidth, ihh = a.img.naturalHeight;
+        // the image is wrapped round twice its own width, so half a turn shows it all
+        const circ = iw * 2;
+        a.paper(); a.ink();
+        const slices = Math.ceil(2 * R / 3);
+        for (let s = 0; s < slices; s++) {
+          const x0 = -R + s * (2 * R / slices), x1 = x0 + 2 * R / slices;
+          const t0 = Math.asin(clamp(x0 / R, -1, 1)), t1 = Math.asin(clamp(x1 / R, -1, 1));
+          let u = ((((t0 + Math.PI / 2 + rot) / TAU) % 1) + 1) % 1 * circ;
+          const du = (t1 - t0) / TAU * circ;
+          if (u > iw) continue;                                  // the back half of the drum is bare metal
+          ctx.drawImage(a.img, u, 0, Math.min(du, iw - u), ihh, cx + x0, top, x1 - x0 + .6, h);
+        }
+        a.ink(false);
+        // the drum's light: darker toward its edges
+        for (let s = 0; s < 24; s++) {
+          const x0 = -R + s * (2 * R / 24), t = Math.asin(clamp((x0 + R / 24) / R, -1, 1));
+          ctx.fillStyle = `rgba(37,36,32,${(.32 * Math.pow(1 - Math.cos(t), 1.3)).toFixed(3)})`;
+          ctx.fillRect(cx + x0, top, 2 * R / 24 + .5, h);
+        }
+        ctx.strokeStyle = a.colors.ink; ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx - R, top, 2 * R, h);
+        ctx.beginPath(); ctx.ellipse(cx, top, R, 7, 0, Math.PI, TAU); ctx.ellipse(cx, top + h, R, 7, 0, 0, Math.PI); ctx.stroke();
+        // the stop: a small pointer at the rim, where each variation comes to rest
+        ctx.fillStyle = a.colors.accent; ctx.fillRect(cx + R + 4, top + h / 2 - 1, 10, 2);
+      },
+    };
+  },
+
+  /* STUMME SCHWESTER — felt dampers lie on the music and mute it. Hold down (pointer, or
+     Space) to lift them, as a pedal would; let go and they fall back. */
+  dampers(a) {
+    const N = 12, lift = new Float32Array(N), v = new Float32Array(N);
+    let pedal = false;
+    return {
+      down() { pedal = true; },
+      up() { pedal = false; },
+      leave() { pedal = false; },
+      key(e) { if (e.key === " " || e.key === "Enter") { pedal = true; return true; } return false; },
+      keyup(e) { if (e.key === " " || e.key === "Enter") { pedal = false; return true; } return false; },
+      step(dt) {
+        let moving = false;
+        for (let i = 0; i < N; i++) {
+          const target = pedal ? 1 : 0;
+          if (pedal) { lift[i] += (target - lift[i]) * Math.min(1, dt * (9 - i * .3)); v[i] = 0; }  // the linkage takes them up one after another
+          else { v[i] += 7 * dt; lift[i] -= v[i] * dt; if (lift[i] < 0) { lift[i] = 0; v[i] = v[i] > .6 ? -v[i] * .22 : 0; } }
+          if (Math.abs(lift[i] - target) > .002 || v[i]) moving = true;
+        }
+        return moving;
+      },
+      draw() {
+        const ctx = a.ctx;
+        const open = lift.reduce((s, x) => s + x, 0) / N;
+        a.paper(); a.ink();
+        ctx.globalAlpha = .28 + .72 * open;
+        ctx.drawImage(a.img, 0, 0, a.W, a.H);
+        ctx.globalAlpha = 1; a.ink(false);
+        const bw = a.W / N;
+        for (let i = 0; i < N; i++) {
+          const h = a.H * .12, y = a.H * .44 - lift[i] * (a.H * .44 + h + 4);
+          ctx.fillStyle = a.colors.ink2; ctx.fillRect(i * bw + bw / 2 - .75, y - a.H, 1.5, a.H);               // the wire
+          ctx.globalAlpha = .82; ctx.fillStyle = a.colors.paper2; ctx.fillRect(i * bw + 3, y + h * .3, bw - 6, h * .7);   // the felt
+          ctx.globalAlpha = 1; ctx.fillStyle = a.colors.ink; ctx.fillRect(i * bw + 3, y, bw - 6, h * .3);     // its wooden head
+        }
+      },
+    };
+  },
+
+  /* The Pipes of Heaven and Earth — shutters over the music, like the louvres of an organ's
+     swell box. Move across and they open where the air goes, then close behind it. */
+  louvres(a) {
+    const N = 26, o = new Float32Array(N).fill(.14), v = new Float32Array(N);
+    let px = null;
+    return {
+      move(x) { px = x; },
+      down(x) { px = x; },
+      leave() { px = null; },
+      key(e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { px = clamp((px ?? a.W / 2) + (e.key === "ArrowRight" ? a.W / N : -a.W / N), 0, a.W); return true; } return false; },
+      step(dt) {
+        let moving = false;
+        for (let i = 0; i < N; i++) {
+          const cx = (i + .5) * a.W / N;
+          const t = .14 + .86 * (px === null ? 0 : Math.exp(-Math.pow((cx - px) / (a.W * .12), 2)));
+          v[i] += ((t - o[i]) * 60 - v[i] * 7) * dt;
+          o[i] = clamp(o[i] + v[i] * dt, 0, 1);
+          if (Math.abs(t - o[i]) > .002 || Math.abs(v[i]) > .002) moving = true;
+        }
+        return moving;
+      },
+      draw() {
+        const ctx = a.ctx, sw = a.W / N;
+        a.paper(); a.ink(); ctx.drawImage(a.img, 0, 0, a.W, a.H); a.ink(false);
+        for (let i = 0; i < N; i++) {
+          const w = sw * (1 - o[i]) + .6, x = i * sw + (sw - w) / 2;
+          ctx.fillStyle = a.colors.paper2; ctx.fillRect(x, 0, w, a.H);
+          ctx.fillStyle = a.colors.rule; ctx.fillRect(x + w - 1, 0, 1, a.H);
+          ctx.fillStyle = a.colors.ink; ctx.fillRect(i * sw + sw / 2 - .5, 0, 1, 4); ctx.fillRect(i * sw + sw / 2 - .5, a.H - 4, 1, 4);   // the pivots
+        }
+      },
+    };
+  },
+
+  /* Nocturnal Misalignment // 03:47 AM — three printing plates (bassoon, cello, contrabass)
+     that will not stay in register. Drag sideways to bring them together; let go and they
+     drift apart again, slowly, as they do at that hour. */
+  registration(a) {
+    let plates = null, mis = 1, want = 1, drag = false, t0 = performance.now();
+    const tints = ["#252420", "#783B38", "#6F6A61"];
+    function tinted() {
+      plates = tints.map((c) => {
+        const cv = document.createElement("canvas");
+        cv.width = Math.min(1600, a.img.naturalWidth); cv.height = Math.round(cv.width * a.img.naturalHeight / a.img.naturalWidth);
+        const g = cv.getContext("2d");
+        g.fillStyle = c; g.fillRect(0, 0, cv.width, cv.height);
+        g.globalCompositeOperation = "screen"; g.drawImage(a.img, 0, 0, cv.width, cv.height);   // black ink becomes this plate's colour
+        return cv;
+      });
+    }
+    return {
+      resize() { if (!plates) tinted(); },
+      down(x) { drag = true; want = Math.abs(x / a.W - .5) * 2; },
+      move(x) { if (drag) want = Math.abs(x / a.W - .5) * 2; },
+      up() { drag = false; want = 1; },
+      key(e) { if (e.key === "Enter" || e.key === " ") { want = want > .5 ? 0 : 1; return true; } return false; },
+      step(dt) {
+        mis += (want - mis) * Math.min(1, dt * (drag ? 10 : .35));
+        return true;                                              // the plates never quite stop breathing
+      },
+      draw() {
+        const ctx = a.ctx, now = (performance.now() - t0) / 1000;
+        a.paper();
+        const amp = a.W * .012 * mis;
+        const off = [[0, 0], [Math.sin(now * .7) * amp + amp, Math.cos(now * .5) * amp * .6], [Math.cos(now * .43) * -amp - amp * .6, Math.sin(now * .61) * amp * .8]];
+        ctx.globalCompositeOperation = "multiply";
+        plates.forEach((p, i) => ctx.drawImage(p, off[i][0], off[i][1], a.W, a.H));
+        ctx.globalCompositeOperation = "source-over";
+        // registration marks, one per plate
+        const mark = (x, y, c) => { ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 6, 0, TAU); ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y); ctx.moveTo(x, y - 10); ctx.lineTo(x, y + 10); ctx.stroke(); };
+        plates.forEach((_, i) => { mark(14 + off[i][0], 14 + off[i][1], tints[i]); mark(a.W - 14 + off[i][0], a.H - 14 + off[i][1], tints[i]); });
+      },
+    };
+  },
+
+  /* Lullabies for Nini — the cover hangs like a cradle. Push it and it rocks, slowly
+     settling. */
+  cradle(a) {
+    let th = 0, w = 0, lx = null, drag = false;
+    return {
+      ratio: 1.22,
+      down(x) { drag = true; lx = x; },
+      move(x) { if (drag && lx !== null) { w = clamp(w + (x - lx) / a.W * 3, -1.6, 1.6); lx = x; } },
+      up() { drag = false; lx = null; },
+      key(e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { w += e.key === "ArrowRight" ? .5 : -.5; return true; } return false; },
+      step(dt) {
+        w += (-9.8 / 1.6 * Math.sin(th) - w * .12) * dt; th = clamp(th + w * dt, -.42, .42); if (Math.abs(th) === .42) w *= -.3;   // a pendulum with a little friction; the cords stop it at the frame
+        return Math.abs(th) > 1e-4 || Math.abs(w) > 1e-4;
+      },
+      draw() {
+        const ctx = a.ctx, s = Math.min(a.W * .62, a.H * .7), px = a.W / 2, py = 6, L = a.H - s - 22;
+        a.clear();
+        ctx.save(); ctx.translate(px, py); ctx.rotate(th);
+        ctx.strokeStyle = a.colors.ink2; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s / 2 + 4, L); ctx.moveTo(0, 0); ctx.lineTo(s / 2 - 4, L); ctx.stroke();
+        ctx.drawImage(a.img, -s / 2, L, s, s);
+        ctx.strokeStyle = a.colors.rule; ctx.strokeRect(-s / 2 + .5, L + .5, s - 1, s - 1);
+        ctx.restore();
+        ctx.fillStyle = a.colors.ink; ctx.beginPath(); ctx.arc(px, py, 3, 0, TAU); ctx.fill();
+      },
+    };
+  },
+
+  /* Higurashi — a string stretched across the cover. Drag across it to pluck; it rings and
+     dies away. ↓ plucks it from the keyboard. */
+  string(a) {
+    const N = 64;
+    let y = new Float32Array(N), vy = new Float32Array(N), grab = -1, gy = 0, ly = null;
+    const sy = () => a.H * .52;
+    const pluck = (g, amp) => {
+      g = clamp(g, 2, N - 3);
+      for (let i = 1; i < N - 1; i++) { y[i] += (i < g ? i / g : (N - 1 - i) / (N - 1 - g)) * amp; vy[i] = 0; }
+    };
+    return {
+      ratio: 1,
+      down(x, py) { if (Math.abs(py - sy()) < 40) { grab = Math.round(x / a.W * (N - 1)); gy = py - sy(); } },
+      move(x, py) {
+        if (grab >= 0) { gy = clamp(py - sy(), -a.H * .12, a.H * .12); return; }
+        // pass straight through the string to strum it
+        if (ly !== null && (ly - sy()) * (py - sy()) < 0) pluck(Math.round(x / a.W * (N - 1)), Math.sign(py - ly) * a.H * .045);
+        ly = py;
+      },
+      leave() { ly = null; },
+      up() { grab = -1; },
+      key(e) { if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { pluck(Math.round(N * .3), a.H * .07); return true; } return false; },
+      step(dt) {
+        let e = 0;
+        const sub = 6, h = dt / sub;
+        for (let s = 0; s < sub; s++) {
+          for (let i = 1; i < N - 1; i++) {
+            if (i === grab) { y[i] = gy; vy[i] = 0; continue; }
+            const acc = (y[i - 1] + y[i + 1] - 2 * y[i]) * 9000 - vy[i] * 1.6;
+            vy[i] += acc * h;
+          }
+          for (let i = 1; i < N - 1; i++) { if (i !== grab) y[i] += vy[i] * h; e += Math.abs(vy[i]); }
+          if (grab > 0 && grab < N - 1) {
+            // a held point drags its neighbours into a straight-sided triangle
+            for (let i = 1; i < N - 1; i++) if (i !== grab) y[i] += ((i < grab ? i / grab : (N - 1 - i) / (N - 1 - grab)) * gy - y[i]) * .25;
+          }
+        }
+        return grab >= 0 || e > .5;
+      },
+      draw() {
+        const ctx = a.ctx, s = Math.min(a.W, a.H) * .86, ox = (a.W - s) / 2, oy = (a.H - s) / 2;
+        const shake = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0) * .01;
+        a.clear();
+        ctx.drawImage(a.img, ox + (Math.random() - .5) * shake, oy + (Math.random() - .5) * shake, s, s);
+        const line = (dy, c, w) => {
+          ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath();
+          for (let i = 0; i < N; i++) { const x = i / (N - 1) * a.W; i ? ctx.lineTo(x, sy() + y[i] + dy) : ctx.moveTo(x, sy() + y[i] + dy); }
+          ctx.stroke();
+        };
+        line(0, "#252420", 1.6); line(-.8, "rgba(236,230,217,.75)", .7);
+        ctx.fillStyle = a.colors.ink; ctx.fillRect(0, sy() - 6, 4, 12); ctx.fillRect(a.W - 4, sy() - 6, 4, 12);   // the nut and the bridge
+      },
+    };
+  },
+};

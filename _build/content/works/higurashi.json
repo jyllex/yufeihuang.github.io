@@ -70,5 +70,8 @@
   "source": "Old site /higurashi/. No video for 星空 yet.",
   "review": "approved",
   "updated": "2026-12-20",
-  "genre": "popular"
+  "genre": "popular",
+  "interaction": {
+    "kind": "string"
+  }
 }

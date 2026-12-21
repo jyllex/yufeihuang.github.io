@@ -141,8 +141,23 @@ with a private review step; privacy-respecting analytics (optional).
 - Each arrangement with a performance on the owner's guitar YouTube channel links it ('video' in guitar.json).
 - Originals before this round are kept on the owner's computer in `_gp before refine 2026-12-21` and `_pdf before refine 2026-12-21`.
 
-## Mechanical motion (Dec 2026, on the redesign branch, awaiting the owner's approval)
+## Interactions (Dec 2026, on the redesign branch, awaiting the owner's approval)
 
-Typewriter name, split-flap dates, rolling counters, stepped ruled lines, key-travel buttons,
-rotary appearance switch, metronome loader, paper-feed page changes, scroll dial, tape-deck
-player. See AGENTS.md §3 (Motion). Shown in the private preview; not yet merged into `main`.
+Second round, after the owner asked for interactions rather than animations that play on
+their own: the typewriter name, split-flap dates, rolling counters and stepped ruled lines
+are gone. Scrolling now brings each part of a page into focus and lets it go (scroll-driven
+CSS); each original work has its own small mechanism made from its engraved fragment
+(pieces.js). Kept: key-travel buttons, rotary appearance switch, metronome loader, page
+feed, scroll dial, poster swing, tape-deck player. See AGENTS.md §3 (Motion).
+
+## Scores (21 Dec 2026)
+
+- Every guitar arrangement is a free PDF; all MyMusicSheet links are gone from the site (the
+  owner is taking the listings down there).
+- Original works show only a few watermarked pages (`media/score-previews/`). The full PDFs
+  were removed from the site, but they are still in this public repository's git history
+  (commits before this change) unless the history is rewritten.
+- Four Pieces for Piano's PDF does not embed its Bravura music font (and page 3 has a broken
+  font object), so every renderer drew it without noteheads or clefs. The previews and the
+  fragment were made from a repaired copy with the font embedded; the owner's own PDF is
+  unchanged and should be re-exported with fonts embedded before it is sent to anyone.

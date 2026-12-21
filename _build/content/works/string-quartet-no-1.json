@@ -51,11 +51,32 @@
   "scores": [
     {
       "id": "s-string-quartet-no-1",
-      "kind": "full",
-      "file": "s/string-quartet-no-1.pdf",
+      "kind": "preview",
       "pages": 21,
-      "download": true,
-      "visibility": "public"
+      "visibility": "public",
+      "previewPages": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "images": [
+        "media/score-previews/string-quartet-no-1/p01.jpg",
+        "media/score-previews/string-quartet-no-1/p04.jpg",
+        "media/score-previews/string-quartet-no-1/p05.jpg",
+        "media/score-previews/string-quartet-no-1/p06.jpg"
+      ]
     }
-  ]
+  ],
+  "fragment": {
+    "file": "media/fragments/string-quartet-no-1-piece.png",
+    "caption": {
+      "en": "String Quartet No. 1, from page 5 of the score",
+      "ja": "String Quartet No. 1 楽譜5ページより",
+      "zh": "String Quartet No. 1，选自乐谱第5页"
+    }
+  },
+  "interaction": {
+    "kind": "balance"
+  }
 }

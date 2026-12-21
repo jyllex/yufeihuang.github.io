@@ -326,20 +326,12 @@ class Builder:
         self.calendar_links = {c["id"]: {"google": ics.google_link(self.ev(c, "en")), "outlook": ics.outlook_link(self.ev(c, "en"))} for c in S.concerts}
 
     def build_score_covers(self):
-        """Page 1 of each public score as a small image (needs pdftoppm; skipped without it)."""
-        import subprocess
+        """The first watermarked preview page stands for each score."""
         self.score_covers = {}
-        if not shutil.which("pdftoppm"):
-            return
-        out = REPO / "media" / "score-covers"
         for w in self.store.works:
             for s in w["_scores"]:
-                target = out / f"{s['id']}.png"
-                src = REPO / s["file"]
-                if not target.exists() or target.stat().st_mtime < src.stat().st_mtime:
-                    out.mkdir(parents=True, exist_ok=True)
-                    subprocess.run(["pdftoppm", "-r", "60", "-png", "-gray", "-f", "1", "-l", "1", "-singlefile", str(src), str(target.with_suffix(""))], check=True)
-                self.score_covers[s["id"]] = f"media/score-covers/{s['id']}.png"
+                if s.get("images"):
+                    self.score_covers[s["id"]] = s["images"][0]
 
     # ------------------------------------------------------------------ link previews & QR codes
     def build_og_and_qr(self):

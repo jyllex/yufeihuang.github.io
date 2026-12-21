@@ -43,11 +43,21 @@
   "scores": [
     {
       "id": "s-stumme-schwester",
-      "kind": "full",
-      "file": "s/stumme-schwester.pdf",
+      "kind": "preview",
       "pages": 18,
-      "download": true,
-      "visibility": "public"
+      "visibility": "public",
+      "previewPages": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "images": [
+        "media/score-previews/stumme-schwester/p01.jpg",
+        "media/score-previews/stumme-schwester/p06.jpg",
+        "media/score-previews/stumme-schwester/p07.jpg",
+        "media/score-previews/stumme-schwester/p08.jpg"
+      ]
     }
   ],
   "selection": {
@@ -57,5 +67,16 @@
   },
   "source": "Selected by Ensemble Contemporary α (email of 10 Dec 2026). Title in capitals as on the score (the ensemble's own question of 20 Dec). Facts, programme note (EN/JA) and score: 'STUMME SCHWESTER_Conductor score complete A3.pdf' from 'scores_ver. 261202.zip' sent to the ensemble on 12 Dec 2026. Premiere concert not announced yet — add it when it is.",
   "review": "approved",
-  "updated": "2026-12-20"
+  "updated": "2026-12-20",
+  "fragment": {
+    "file": "media/fragments/stumme-schwester-piece.png",
+    "caption": {
+      "en": "STUMME SCHWESTER, from page 7 of the score",
+      "ja": "STUMME SCHWESTER 楽譜7ページより",
+      "zh": "STUMME SCHWESTER，选自乐谱第7页"
+    }
+  },
+  "interaction": {
+    "kind": "dampers"
+  }
 }

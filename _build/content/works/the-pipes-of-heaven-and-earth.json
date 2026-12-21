@@ -38,11 +38,21 @@
   "scores": [
     {
       "id": "s-pipes",
-      "kind": "full",
-      "file": "s/the-pipes-of-heaven-and-earth.pdf",
+      "kind": "preview",
       "pages": 11,
-      "download": true,
-      "visibility": "public"
+      "visibility": "public",
+      "previewPages": [
+        1,
+        5,
+        6,
+        8
+      ],
+      "images": [
+        "media/score-previews/the-pipes-of-heaven-and-earth/p01.jpg",
+        "media/score-previews/the-pipes-of-heaven-and-earth/p05.jpg",
+        "media/score-previews/the-pipes-of-heaven-and-earth/p06.jpg",
+        "media/score-previews/the-pipes-of-heaven-and-earth/p08.jpg"
+      ]
     }
   ],
   "selection": {
@@ -52,5 +62,16 @@
   },
   "source": "Selected by the JSCM (email of 18 Dec 2026). Facts, programme note (EN/JA) and score: the PDF submitted on 27 Nov 2026 ('The Pipes of Heaven and Earth - 2026-11-26.pdf'). Recital date not on the site until it is announced.",
   "review": "approved",
-  "updated": "2026-12-20"
+  "updated": "2026-12-20",
+  "fragment": {
+    "file": "media/fragments/the-pipes-of-heaven-and-earth-piece.png",
+    "caption": {
+      "en": "The Pipes of Heaven and Earth, from page 8 of the score",
+      "ja": "The Pipes of Heaven and Earth 楽譜8ページより",
+      "zh": "The Pipes of Heaven and Earth，选自乐谱第8页"
+    }
+  },
+  "interaction": {
+    "kind": "louvres"
+  }
 }

@@ -637,9 +637,9 @@
       "zh": "{n}页"
     },
     "score.restricted": {
-      "en": "The full score isn’t online. Ask and I’ll send a copy.",
-      "ja": "フルスコアは公開していません。ご希望の方はお問い合わせください。",
-      "zh": "总谱未公开，如需请联系我。"
+      "en": "These are a few pages only. The full score isn’t online — ask and I’ll send a copy:",
+      "ja": "一部のページのみ掲載しています。フルスコアをご希望の方はお問い合わせください：",
+      "zh": "这里只展示部分页面。如需完整总谱，请联系我："
     },
     "score.link": {
       "en": "Link to this page",
@@ -1575,6 +1575,76 @@
       "en": "Performance video on YouTube",
       "ja": "YouTube の演奏動画",
       "zh": "YouTube 演奏视频"
+    },
+    "score.previewOf": {
+      "en": "Preview — {shown} of {total} pages",
+      "ja": "プレビュー — 全{total}ページ中{shown}ページ",
+      "zh": "预览 — 共{total}页，显示{shown}页"
+    },
+    "score.pageN": {
+      "en": "p. {n}",
+      "ja": "{n}ページ",
+      "zh": "第{n}页"
+    },
+    "score.close": {
+      "en": "Close",
+      "ja": "閉じる",
+      "zh": "关闭"
+    },
+    "piece.shatter": {
+      "en": "Press on it. Strike it to break it apart (click, tap or Enter); strike again and it goes back together.",
+      "ja": "押さえてみてください。叩くと砕けます（クリック・タップ・Enter）。もう一度叩くと元に戻ります。",
+      "zh": "按住它试试。敲一下会碎开（点击、轻触或 Enter），再敲一下就会复原。"
+    },
+    "piece.cells": {
+      "en": "Four cells behind bars. Point at one to raise its grille (keys 1–4).",
+      "ja": "格子の中の四つの部屋。指すと格子が上がります（キー1〜4）。",
+      "zh": "四间关在栅栏后的小室。指向其中一间，栅栏会升起（按键 1–4）。"
+    },
+    "piece.rings": {
+      "en": "The page is cut into turning rings. Drag them round until the music lines up (1–3 to pick a ring, ← → to turn).",
+      "ja": "楽譜が回る輪に切り分けられています。ドラッグして回し、譜面を揃えてください（1〜3で輪を選び、← →で回す）。",
+      "zh": "乐谱被切成可以转动的圆环。拖动它们，把音乐对齐（1–3 选环，← → 转动）。"
+    },
+    "piece.balance": {
+      "en": "The music rests on a beam. Put your weight on one side (click to leave a weight, ← → to move it).",
+      "ja": "譜面が天秤の上にあります。どちらかに重みをかけてみてください（クリックで重りを置く、← →で動かす）。",
+      "zh": "乐谱放在一根横梁上。把重量压到一边试试（点击放下砝码，← → 移动）。"
+    },
+    "piece.hammers": {
+      "en": "Run across the system like hammers on strings (keys 1–4 for each quarter).",
+      "ja": "弦を打つハンマーのように、譜面の上をなぞってください（キー1〜4）。",
+      "zh": "像琴槌击弦一样，从乐谱上划过（按键 1–4）。"
+    },
+    "piece.cylinder": {
+      "en": "The music is pinned round a drum. Drag to turn it; it stops at eight places (← →).",
+      "ja": "譜面が回転ドラムに巻かれています。ドラッグで回すと八か所で止まります（← →）。",
+      "zh": "乐谱缠在一个滚筒上。拖动转动它，它会停在八个位置（← →）。"
+    },
+    "piece.dampers": {
+      "en": "Felt dampers lie on the music. Hold down to lift them (or hold Space).",
+      "ja": "フェルトのダンパーが譜面を押さえています。押し続けると持ち上がります（スペースキーでも）。",
+      "zh": "毛毡制音器压在乐谱上。按住即可抬起（或按住空格键）。"
+    },
+    "piece.louvres": {
+      "en": "Shutters over the music, like an organ's swell box. Move across to open them (← →).",
+      "ja": "オルガンのスウェル・ボックスのような鎧戸。上をなぞると開きます（← →）。",
+      "zh": "像管风琴增音箱一样的百叶。从上面划过就会打开（← →）。"
+    },
+    "piece.registration": {
+      "en": "Three plates out of register. Drag toward the middle to bring them together (or Enter).",
+      "ja": "ずれた三枚の版。中央へドラッグすると揃います（Enterでも）。",
+      "zh": "三块错位的印版。向中间拖动可以把它们对齐（或按 Enter）。"
+    },
+    "piece.cradle": {
+      "en": "The cover hangs like a cradle. Push it to rock it (← →).",
+      "ja": "ジャケットがゆりかごのように下がっています。押すと揺れます（← →）。",
+      "zh": "封面像摇篮一样挂着。推一下它就会摇动（← →）。"
+    },
+    "piece.string": {
+      "en": "A string across the cover. Drag across it to pluck it (↓ or Enter).",
+      "ja": "ジャケットに張られた一本の弦。横切るようにドラッグするとはじけます（↓ または Enter）。",
+      "zh": "封面上横着一根弦。划过它就能拨响（↓ 或 Enter）。"
     }
   }
 }

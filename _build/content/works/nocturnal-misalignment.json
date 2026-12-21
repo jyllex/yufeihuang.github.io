@@ -41,5 +41,36 @@
     "ja": "生体リズムが崩れ、時計はすでに午前3時47分を指している。眠りはまだ訪れない。部屋は静まり返っているのに、身体は脈打ち、呼吸し、筋肉を緊張させ、震え、時を数え、寝返りを続ける。\n\n『Nocturnal Misalignment』は、この落ち着かない身体の内側から不眠を聴く。作品は一つの夜の情景に留まらず、呼吸、脈拍、筋肉の緊張、動きがそれぞれ異なる型を示す、連続した身体状態をたどる。\n\n各段階の急激な移行と変化する身体リズムを表すため、テンポの推移、伸縮する拍節、重なり合う周期、不規則な分割、密度の突然の変化を用いた。呼吸音、キークリック、タッピング、摩擦音はこれらの過程を身体的な身振りへと拡張し、三つの楽器を、内部の周期が束の間重なっては再びずれてゆく一つの不眠の身体として響かせる。音楽は、意識的な制御と不随意な反応、そして不安定な入眠の間を揺れ動く身体を追う。"
   },
   "sortDate": "2026-08-27",
-  "noFreeMaterial": true
+  "noFreeMaterial": true,
+  "fragment": {
+    "file": "media/fragments/nocturnal-misalignment-piece.png",
+    "caption": {
+      "en": "Nocturnal Misalignment // 03:47 AM, from page 6 of the score",
+      "ja": "Nocturnal Misalignment // 03:47 AM 楽譜6ページより",
+      "zh": "Nocturnal Misalignment // 03:47 AM，选自乐谱第6页"
+    }
+  },
+  "interaction": {
+    "kind": "registration"
+  },
+  "scores": [
+    {
+      "kind": "preview",
+      "pages": 13,
+      "previewPages": [
+        1,
+        5,
+        6,
+        7
+      ],
+      "images": [
+        "media/score-previews/nocturnal-misalignment/p01.jpg",
+        "media/score-previews/nocturnal-misalignment/p05.jpg",
+        "media/score-previews/nocturnal-misalignment/p06.jpg",
+        "media/score-previews/nocturnal-misalignment/p07.jpg"
+      ],
+      "id": "s-nocturnal-misalignment",
+      "visibility": "public"
+    }
+  ]
 }
