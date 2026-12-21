@@ -1636,15 +1636,25 @@
       "ja": "ずれた三枚の版。中央へドラッグすると揃います（Enterでも）。",
       "zh": "三块错位的印版。向中间拖动可以把它们对齐（或按 Enter）。"
     },
-    "piece.cradle": {
-      "en": "The cover hangs like a cradle. Push it to rock it (← →).",
-      "ja": "ジャケットがゆりかごのように下がっています。押すと揺れます（← →）。",
-      "zh": "封面像摇篮一样挂着。推一下它就会摇动（← →）。"
+    "piece.vinyl": {
+      "en": "Point at the record to slide it out, drag it to spin it, click it to play the album.",
+      "ja": "レコードを指すと袋から出てきます。ドラッグで回し、クリックでアルバムを再生します。",
+      "zh": "指向唱片，它会从封套里滑出；拖动可以转动，点击即播放整张专辑。"
     },
-    "piece.string": {
-      "en": "A string across the cover. Drag across it to pluck it (↓ or Enter).",
-      "ja": "ジャケットに張られた一本の弦。横切るようにドラッグするとはじけます（↓ または Enter）。",
-      "zh": "封面上横着一根弦。划过它就能拨响（↓ 或 Enter）。"
+    "guitar.tags.shown": {
+      "en": "{n} of {total} arrangements",
+      "ja": "{total}曲中{n}曲",
+      "zh": "{total} 首中的 {n} 首"
+    },
+    "guitar.tags.clear": {
+      "en": "Clear tags",
+      "ja": "タグを解除",
+      "zh": "清除标签"
+    },
+    "piece.vinylSpin": {
+      "en": "Point at the record to slide it out; drag it or click it to spin it.",
+      "ja": "レコードを指すと袋から出てきます。ドラッグかクリックで回ります。",
+      "zh": "指向唱片，它会从封套里滑出；拖动或点击即可让它转动。"
     }
   }
 }

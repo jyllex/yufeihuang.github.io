@@ -74,14 +74,15 @@
   </header>
 
   {% set ix = w.interaction %}
+  {% set ix_how = 'piece.' ~ ix.kind ~ ('Spin' if ix and ix.kind == 'vinyl' and not w.recordings else '') if ix else '' %}
   {% if ix and not is_a and (w.fragment or w.cover) %}
   {# a small mechanism made from the work's own engraving, or its cover (pieces.js); the image is the fallback #}
   {% if w.fragment %}{% set mat, mat_alt, mat_w, mat_png = w.fragment.file, p.text(w.fragment.caption), (800, 1400, 2000), True %}
   {% else %}{% set mat, mat_alt, mat_w, mat_png = w.cover.file, p.text(w.cover.alt), (600, 1000), False %}{% endif %}
-  <figure class="wrap work-plate plate piece piece-{{ ix.kind }}" data-component="piece" data-kind="{{ ix.kind }}"
-          data-src="{{ p.image_at(mat, mat_w, mat_png, 1400 if w.fragment else 1000) }}" data-label="{{ mat_alt }} — {{ p.t('piece.' ~ ix.kind) }}">
+  <figure class="wrap work-plate plate piece piece-{{ ix.kind }}" data-component="piece" data-kind="{{ ix.kind }}" data-work="{{ w.id }}"
+          data-src="{{ p.image_at(mat, mat_w, mat_png, 1400 if w.fragment else 1000) }}" data-label="{{ mat_alt }} — {{ p.t(ix_how) }}">
     <div class="piece-stage"><div class="piece-frame">{{ p.picture(mat, mat_alt, sizes='(min-width: 1200px) 1100px, 94vw', widths=mat_w, keep_png=mat_png, lazy=False, cls='notation' if w.fragment else None) }}</div></div>
-    <figcaption><span class="piece-how">{{ p.t('piece.' ~ ix.kind) }}</span>{% if w.fragment %}{{ p.L(w.fragment.caption) }}{% endif %}</figcaption>
+    <figcaption><span class="piece-how">{{ p.t(ix_how) }}</span>{% if w.fragment %}{{ p.L(w.fragment.caption) }}{% endif %}</figcaption>
   </figure>
   {% elif w.fragment and not is_a %}
   <figure class="wrap work-plate plate">
@@ -117,7 +118,7 @@
 
   <div class="wrap work-body">
     <aside class="work-facts" aria-label="{{ p.t('work.instrumentation') }}">
-      {% if w.cover %}<div class="work-cover">{{ p.picture(w.cover.file, p.text(w.cover.alt), sizes='(min-width: 900px) 300px, 60vw', widths=(400, 800)) }}</div>{% endif %}
+      {% if w.cover and not (w.interaction and w.interaction.kind == 'vinyl') %}<div class="work-cover">{{ p.picture(w.cover.file, p.text(w.cover.alt), sizes='(min-width: 900px) 300px, 60vw', widths=(400, 800)) }}</div>{% endif %}
       <dl class="facts">
         {% if w.year %}<dt>{{ p.t('work.composed') }}</dt><dd>{{ w.year }}{% if w.revised %}, {{ p.t('work.revised') }} {{ w.revised }}{% endif %}</dd>{% endif %}
         {% if not w.arrangement %}<dt>{{ p.t('work.instrumentation') }}</dt><dd>{% for x in p.players_list(w) %}<span class="cap">{{ x }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</dd>{% endif %}

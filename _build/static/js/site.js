@@ -251,6 +251,7 @@ const lazy = {
   concerts: () => import("./concerts.js?v=__V__"),
   "score-preview": () => import("./score-preview.js?v=__V__"),
   piece: () => import("./pieces.js?v=__V__"),
+  "guitar-tags": () => import("./guitar-tags.js?v=__V__"),
   module: () => import("./modules.js?v=__V__"),
 };
 async function mountComponents(root) {

@@ -50,7 +50,10 @@ A carefully typeset printed music publication that happens to contain interactiv
   the first yufeihuang.art): `.block` on paper, `.block-tint` on paper-2, the footer as a dark
   block. Home: name + portrait split, concert posters, works in three columns, About lines.
   Works are grouped Classical music / Popular music / Guitar arrangements (`genre` on each
-  work; guitar arrangements in `content/guitar.json`, grouped genshin / jay / pop).
+  work; guitar arrangements in `content/guitar.json`). Guitar arrangements are one alphabetical
+  list filtered by tags (owner, Dec 2026; `guitar-tags.js`): each arrangement's `tags` are ids
+  from `tagGroups` — game, composer or singer, genre, players. Tag only what the credit line
+  says; never guess a genre or a tie-in.
   Guitar arrangement PDFs come from Guitar Pro 8 itself (stylesheet `yh_guitar_arrangement`,
   File > Export > PDF); never re-engrave them with another tool. Owner's rule (21 Dec 2026):
   every guitar arrangement is free — each links its PDF in `media/scores/guitar/<slug>.pdf`;
@@ -62,7 +65,7 @@ A carefully typeset printed music publication that happens to contain interactiv
   The full PDFs live only on the owner's computer. Old `/s/<slug>.pdf` addresses lead to the
   work page (404 page script).
 - Avoid: rounded card grids, pill buttons, shadows, glassmorphism, gradients, emoji,
-  decorative icons, gears, vinyl, cassette players, 3D rooms, fake paper damage, stock
+  decorative icons, gears, cassette players, 3D rooms, fake paper damage, stock
   photos, AI illustrations, generic audio visualisers, particles, scroll hijacking,
   splash screens, autoplay, ALL-CAPS label rows.
 - Motion (owner, Dec 2026: "interactions, not PowerPoint animations", with "an analog and
@@ -80,10 +83,12 @@ A carefully typeset printed music publication that happens to contain interactiv
   drawn by `_build/static/js/pieces.js` on a canvas from the work's real engraved fragment, or
   its cover for the two albums): Visceral Mechanics shatters when struck; The Fourfold Prison
   has four barred cells; Fantasia "Labyrinth" is cut into turning rings; String Quartet No. 1
-  sits on a balance beam; Four Pieces for Piano is a row of hammers; 8 Variations turns on a
-  drum with eight stops; STUMME SCHWESTER has felt dampers to lift; The Pipes of Heaven and
+  sits on a balance beam; Four Pieces for Piano is a row of hammers; STUMME SCHWESTER has felt dampers to lift; The Pipes of Heaven and
   Earth has swell-box shutters; Nocturnal Misalignment is three print plates out of register;
-  Lullabies for Nini rocks like a cradle; Higurashi has a string to pluck. No sound, keyboard
+  the two albums (Lullabies for Nini, Higurashi) are a record in its sleeve (owner asked for
+  vinyl): it slides out, spins when dragged, and a click plays the album through the site
+  player, the record turning while it plays. 8 Variations has no mechanism and no fragment
+  (owner's wish). Visceral Mechanics trembles softly, never jerks. No sound of their own, keyboard
   and touch work, the static image is the fallback, reduced motion shows only the image. The
   one-line instruction is `piece.<kind>` in `content/i18n.json`. These are visual metaphors,
   not statements about the music: never describe them as the piece's meaning.

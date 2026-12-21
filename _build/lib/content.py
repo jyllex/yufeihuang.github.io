@@ -51,6 +51,7 @@ class LocalJSONSource:
             "recordings": [], "sync": {},
             "guitar": self._read(r / "guitar.json")["arrangements"] if (r / "guitar.json").exists() else [],
             "guitar_scores_public": self._read(r / "guitar.json").get("scoresPublic", False) if (r / "guitar.json").exists() else False,
+            "guitar_tags": self._read(r / "guitar.json").get("tagGroups", {}) if (r / "guitar.json").exists() else {},
         }
         for t in data["texts"]:
             t["_body"] = (r / "texts" / t["body"]).read_text(encoding="utf-8")
@@ -100,6 +101,20 @@ class Store:
         self.guitar_scores_linked = self.guitar_scores_public or self.preview
         self.guitar_groups = [(k, [g for g in self.guitar if g.get("group", "pop") == k]) for k in ("genshin", "game", "jay", "pop")]
         self.guitar_groups = [(k, gs) for k, gs in self.guitar_groups if gs]
+        # Tags (owner, Dec 2026): the works page lists every arrangement alphabetically and
+        # filters by game, composer or singer, genre and players.
+        self.guitar_sorted = sorted(self.guitar, key=lambda g: (g["title"]["original"] if g["title"].get("originalLang") == "en" else (g["title"].get("en") or g["title"]["original"])).casefold())
+        known = {t: (gk, gv["tags"][t]) for gk, gv in raw["guitar_tags"].items() for t in gv["tags"]}
+        for g in self.guitar:
+            for t in g.get("tags", []):
+                if t not in known:
+                    self._err("guitar.json", f"{g['id']}: unknown tag '{t}'")
+        used = {t for g in self.guitar for t in g.get("tags", [])}
+        self.guitar_tag_groups = [
+            {"key": gk, "label": gv["label"],
+             "tags": [{"id": t, "label": lab, "n": sum(t in g.get("tags", []) for g in self.guitar)} for t, lab in gv["tags"].items() if t in used]}
+            for gk, gv in raw["guitar_tags"].items()]
+        self.guitar_tag_groups = [g for g in self.guitar_tag_groups if g["tags"]]
         self._attach_demo_recordings(raw["recordings"])
         self._derive()
 

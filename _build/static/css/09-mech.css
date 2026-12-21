@@ -193,7 +193,9 @@
 .piece-stage { background: var(--plate-bg); padding: var(--plate-pad); }
 .plate.piece picture { background: none; padding: 0; }
 .piece-frame { position: relative; }
-.piece-cradle .piece-frame, .piece-string .piece-frame { max-width: min(560px, 100%); margin-inline: auto; }
+.piece-vinyl .piece-frame { max-width: min(880px, 100%); margin-inline: auto; }
+.piece-vinyl.is-live .piece-stage { background: none; padding: 0; }
+.piece-vinyl .piece-canvas { cursor: pointer; }
 .piece-canvas { display: block; width: 100%; cursor: grab; outline: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .piece-canvas:active { cursor: grabbing; }
 .piece-cells .piece-canvas, .piece-louvres .piece-canvas, .piece-hammers .piece-canvas, .piece-balance .piece-canvas { cursor: crosshair; }
@@ -202,3 +204,4 @@
 .piece.is-live .piece-frame > picture { display: none; }
 .piece-how { display: none; }
 .piece.is-live .piece-how { display: block; font-style: normal; color: var(--ink); margin-bottom: .2rem; }
+.piece-vinyl .piece-frame > picture { display: block; max-width: 420px; }

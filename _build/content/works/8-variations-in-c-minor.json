@@ -70,16 +70,5 @@
       "zh": "《Variation in C minor》封面"
     }
   },
-  "sortDate": "2024-08-26",
-  "fragment": {
-    "file": "media/fragments/8-variations-in-c-minor-piece.png",
-    "caption": {
-      "en": "8 Variations in C minor, from page 4 of the score",
-      "ja": "8 Variations in C minor 楽譜4ページより",
-      "zh": "8 Variations in C minor，选自乐谱第4页"
-    }
-  },
-  "interaction": {
-    "kind": "cylinder"
-  }
+  "sortDate": "2024-08-26"
 }

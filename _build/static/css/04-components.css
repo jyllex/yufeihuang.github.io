@@ -558,3 +558,29 @@ main:has(> .block:last-child) + .colophon { margin-top: 0; }
   .grow-by, .grow-for { grid-column: 1; }
   .grow-link { grid-column: 2; grid-row: 1; }
 }
+
+/* ---------------------------------------------------------------- guitar arrangements by tag (guitar-tags.js) */
+.gtags { display: grid; gap: .55rem; margin: 0 0 1.6rem; }
+.gtag-group { display: grid; grid-template-columns: minmax(9rem, 2fr) 10fr; gap: .3rem 1rem; align-items: baseline; }
+.gtag-label { font-size: var(--t-small); font-style: italic; color: var(--ink-2); }
+:lang(ja) .gtag-label, :lang(zh) .gtag-label { font-style: normal; }
+.gtag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.gtag {
+  font: inherit; font-size: var(--t-small); color: var(--ink); background: none; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 0; padding: .28rem .6rem .3rem; min-height: 32px;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease, transform 70ms linear;
+}
+.gtag-n { --latin: var(--latin-mono); font-family: var(--latin), monospace; font-size: .78em; color: var(--ink-3); margin-left: .15rem; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .gtag:not(:disabled):hover { border-color: var(--ink-2); } }
+.gtag:active:not(:disabled) { transform: translateY(1px); }
+.gtag[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.gtag[aria-pressed="true"] .gtag-n { color: var(--accent); }
+.gtag:disabled { color: var(--ink-3); border-color: transparent; cursor: default; }
+.gtag:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.gtags-status { margin: .6rem 0 0; font-size: var(--t-small); color: var(--ink-2); display: flex; gap: 1rem; align-items: baseline; }
+.grow[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .grow.gt-in { animation: gt-in 220ms cubic-bezier(.165, .84, .44, 1) both; }
+}
+@keyframes gt-in { from { opacity: 0; transform: translateY(6px); } }
+@media (max-width: 700px) { .gtag-group { grid-template-columns: 1fr; } .gtag { min-height: 40px; } }

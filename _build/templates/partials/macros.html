@@ -179,7 +179,7 @@
 {#- An arrangement sold on MyMusicSheet links there only; every other one links its free PDF. -#}
 {%- set pdf = g.score.href if (g.score and not g.href and S.guitar_scores_linked) else None -%}
 {%- set name = p.name_of({'original': g.title.original, 'originalLang': g.title.originalLang}) -%}
-<li class="grow">
+<li class="grow" data-tags="{{ (g.tags or [])|join(' ') }}" data-sort-en="{{ g.title.original if g.title.originalLang == 'en' else (g.title.en or g.title.original) }}" data-sort="{{ g.title.original }}">
   <span class="grow-title">{% if g.href %}<a href="{{ g.href }}" rel="noopener">{{ name }}</a>{% elif pdf %}<a href="{{ p.asset(pdf) }}" data-score-pdf>{{ name }}</a>{% else %}{{ name }}{% endif %}
     {%- if g.title.en and g.title.en != g.title.original %} <span class="grow-en">{{ g.title.en }}</span>{% endif %}</span>
   <span class="grow-by">{{ p.L(g.by) }}</span>

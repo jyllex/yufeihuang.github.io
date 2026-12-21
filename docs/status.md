@@ -150,6 +150,10 @@ CSS); each original work has its own small mechanism made from its engraved frag
 (pieces.js). Kept: key-travel buttons, rotary appearance switch, metronome loader, page
 feed, scroll dial, poster swing, tape-deck player. See AGENTS.md §3 (Motion).
 
+Follow-up (21 Dec): softer Visceral Mechanics tremor, wider Fourfold Prison bars, a vinyl
+record for the two albums, nothing on 8 Variations, and guitar arrangements as one
+alphabetical list with tag filters.
+
 ## Scores (21 Dec 2026)
 
 - Every guitar arrangement is a free PDF; all MyMusicSheet links are gone from the site (the

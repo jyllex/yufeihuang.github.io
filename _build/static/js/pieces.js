@@ -11,7 +11,7 @@ const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const css = (el, name, fb) => getComputedStyle(el).getPropertyValue(name).trim() || fb;
 
-export function mount(el) {
+export function mount(el, site = {}) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return { destroy() {} };
   const kind = el.dataset.kind;
   const make = EFFECTS[kind];
@@ -23,7 +23,7 @@ export function mount(el) {
   img.src = el.dataset.src;
   const canvas = document.createElement("canvas");
   canvas.className = "piece-canvas";
-  canvas.style.touchAction = kind === "rings" || kind === "string" ? "none" : "pan-y";
+  canvas.style.touchAction = kind === "rings" ? "none" : "pan-y";
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", el.dataset.label || "");
@@ -31,7 +31,7 @@ export function mount(el) {
   let fx = null, W = 0, H = 0, dpr = 1, raf = 0, visible = false, last = 0, dead = false, ro = null, io = null;
 
   const api = {
-    ctx, img, el, canvas,
+    ctx, img, el, canvas, site,
     get W() { return W; }, get H() { return H; },
     colors: {},
     wake() { if (!raf && visible && !dead) { last = performance.now(); raf = requestAnimationFrame(frame); } },
@@ -112,7 +112,7 @@ export function mount(el) {
     new MutationObserver(() => { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }, { once: true });
 
-  return { destroy() { dead = true; cancelAnimationFrame(raf); ro?.disconnect(); io?.disconnect(); canvas.remove(); el.classList.remove("is-live"); } };
+  return { destroy() { dead = true; fx?.destroy?.(); cancelAnimationFrame(raf); ro?.disconnect(); io?.disconnect(); canvas.remove(); el.classList.remove("is-live"); } };
 }
 
 /* ======================================================================== the interactions */
@@ -122,7 +122,7 @@ const EFFECTS = {
      breaks into shards that fall and pile up; strike again and they are drawn back into place. */
   shatter(a) {
     const IMG_H = () => a.W * a.img.naturalHeight / a.img.naturalWidth;
-    let shards = [], broken = false, back = 0, hover = null;
+    let shards = [], broken = false, back = 0, hover = null, press = 0, t = 0;
     function build() {
       shards = [];
       const cols = 11, rows = 4, w = a.W / cols, h = IMG_H() / rows;
@@ -186,18 +186,22 @@ const EFFECTS = {
           moving = back < 1;
           if (!moving) for (const s of shards) { s.x = s.hx; s.y = s.hy; s.r = 0; s.vx = s.vy = s.vr = 0; }
         }
-        if (!broken && hover && back >= 1) moving = true;    // a tremor while the pointer presses on it
+        // a soft tremor while the pointer rests on it: it swells in and dies away, never jerks
+        t += dt;
+        press += ((!broken && hover && back >= 1 ? 1 : 0) - press) * Math.min(1, dt * 3);
+        if (press > .002) moving = true;
         return moving;
       },
       draw() {
         a.paper();
         const ctx = a.ctx, ih = IMG_H();
-        const shake = !broken && hover && back >= 1 ? 1.2 : 0;
+        const amp = broken ? 0 : press * .7;
         ctx.save();
         a.ink();
         for (const s of shards) {
           ctx.save();
-          ctx.translate(s.x + (shake ? (Math.random() - .5) * shake : 0), s.y + (shake ? (Math.random() - .5) * shake : 0));
+          const ph = s.hx * .013 + s.hy * .021;   // each shard a little out of phase, so the plate shivers rather than shakes
+          ctx.translate(s.x + (amp ? Math.sin(t * 17 + ph) * amp : 0), s.y + (amp ? Math.cos(t * 13 + ph * 1.7) * amp * .7 : 0));
           ctx.rotate(s.r);
           ctx.beginPath();
           s.t.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
@@ -247,19 +251,19 @@ const EFFECTS = {
         a.paper(); a.ink();
         ctx.drawImage(a.img, 0, 0, a.W, a.H);
         a.ink(false);
-        const cw = a.W / 2, ch = a.H / 2, gap = Math.max(11, a.W / 70);
+        const cw = a.W / 2, ch = a.H / 2, gap = Math.max(26, a.W / 26);   // wide-set bars: the music shows between them
         for (let k = 0; k < 4; k++) {
           const x0 = (k % 2) * cw, y0 = Math.floor(k / 2) * ch;
           const teeth = 9, shown = Math.floor(clamp(lift[k], 0, 1) * teeth) / teeth;   // a ratchet: it rises tooth by tooth
           const top = y0 - shown * ch;
           ctx.save();
           ctx.beginPath(); ctx.rect(x0, y0, cw, ch); ctx.clip();
-          ctx.strokeStyle = a.colors.ink; ctx.lineWidth = 2.2;
+          ctx.strokeStyle = a.colors.ink; ctx.lineWidth = 1.6;
           ctx.beginPath();
           for (let x = x0 + gap / 2; x < x0 + cw; x += gap) { ctx.moveTo(x, top); ctx.lineTo(x, top + ch); }
           ctx.stroke();
-          ctx.lineWidth = 3.5;
-          ctx.beginPath(); ctx.moveTo(x0, top + ch - 2); ctx.lineTo(x0 + cw, top + ch - 2); ctx.moveTo(x0, top + ch * .5); ctx.lineTo(x0 + cw, top + ch * .5); ctx.stroke();
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(x0, top + ch - 2); ctx.lineTo(x0 + cw, top + ch - 2); ctx.stroke();
           ctx.restore();
           ctx.strokeStyle = a.colors.ink2; ctx.lineWidth = 1; ctx.strokeRect(x0 + .5, y0 + .5, cw - 1, ch - 1);
         }
@@ -568,85 +572,124 @@ const EFFECTS = {
     };
   },
 
-  /* Lullabies for Nini — the cover hangs like a cradle. Push it and it rocks, slowly
-     settling. */
-  cradle(a) {
-    let th = 0, w = 0, lx = null, drag = false;
-    return {
-      ratio: 1.22,
-      down(x) { drag = true; lx = x; },
-      move(x) { if (drag && lx !== null) { w = clamp(w + (x - lx) / a.W * 3, -1.6, 1.6); lx = x; } },
-      up() { drag = false; lx = null; },
-      key(e) { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { w += e.key === "ArrowRight" ? .5 : -.5; return true; } return false; },
-      step(dt) {
-        w += (-9.8 / 1.6 * Math.sin(th) - w * .12) * dt; th = clamp(th + w * dt, -.42, .42); if (Math.abs(th) === .42) w *= -.3;   // a pendulum with a little friction; the cords stop it at the frame
-        return Math.abs(th) > 1e-4 || Math.abs(w) > 1e-4;
-      },
-      draw() {
-        const ctx = a.ctx, s = Math.min(a.W * .62, a.H * .7), px = a.W / 2, py = 6, L = a.H - s - 22;
-        a.clear();
-        ctx.save(); ctx.translate(px, py); ctx.rotate(th);
-        ctx.strokeStyle = a.colors.ink2; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s / 2 + 4, L); ctx.moveTo(0, 0); ctx.lineTo(s / 2 - 4, L); ctx.stroke();
-        ctx.drawImage(a.img, -s / 2, L, s, s);
-        ctx.strokeStyle = a.colors.rule; ctx.strokeRect(-s / 2 + .5, L + .5, s - 1, s - 1);
-        ctx.restore();
-        ctx.fillStyle = a.colors.ink; ctx.beginPath(); ctx.arc(px, py, 3, 0, TAU); ctx.fill();
-      },
+  /* The two albums (owner, Dec 2026: "something like a vinyl"): the record sits in its sleeve
+     with the edge showing. Point at it and it slides out; drag it round and it spins on, slowing
+     on the felt; click it (or Enter) and the needle drops: the album plays in the site player,
+     and the record turns at 33⅓ for as long as one of its tracks is playing. */
+  vinyl(a) {
+    const RPM = 33.333 / 60 * TAU;
+    const workId = a.el.dataset.work;
+    let rot = 0, om = 0, slide = .3, want = .3, arm = 0, playing = false, hover = false;
+    let drag = false, lastA = 0, lastT = 0, moved = 0, downAt = null;
+    const geo = () => {
+      const s = Math.min(a.H * .9, a.W / 1.85), sx = Math.max(8, (a.W - s * 1.85) / 2), sy = (a.H - s) / 2;
+      const R = s * .47, cx = sx + s / 2 + slide * s * .62, cy = sy + s / 2;
+      return { s, sx, sy, R, cx, cy };
     };
-  },
-
-  /* Higurashi — a string stretched across the cover. Drag across it to pluck; it rings and
-     dies away. ↓ plucks it from the keyboard. */
-  string(a) {
-    const N = 64;
-    let y = new Float32Array(N), vy = new Float32Array(N), grab = -1, gy = 0, ly = null;
-    const sy = () => a.H * .52;
-    const pluck = (g, amp) => {
-      g = clamp(g, 2, N - 3);
-      for (let i = 1; i < N - 1; i++) { y[i] += (i < g ? i / g : (N - 1 - i) / (N - 1 - g)) * amp; vy[i] = 0; }
+    const angleAt = (x, y) => { const g = geo(); return Math.atan2(y - g.cy, x - g.cx); };
+    const onRecord = (x, y) => { const g = geo(); return Math.hypot(x - g.cx, y - g.cy) < g.R && x > g.sx + g.s; };
+    const sync = () => {
+      const st = a.site.player?.state;
+      playing = !!(st && st.playing && st.track && st.track.workId === workId);
+      want = playing ? 1 : hover ? .55 : .3;
+      a.wake();
     };
+    const off = a.site.player?.on?.("change", sync);
+    sync();
+    function needle() {
+      // the album's first track, through the page's own play button: the site player does the rest
+      const st = a.site.player?.state;
+      if (st && st.track && st.track.workId === workId) { a.site.player.toggle(); return; }
+      const play = document.querySelector("[data-action=play-track]");
+      if (play) play.click(); else { om += 7; want = .55; }   // no recording on this page: a click just sets it turning
+    }
     return {
-      ratio: 1,
-      down(x, py) { if (Math.abs(py - sy()) < 40) { grab = Math.round(x / a.W * (N - 1)); gy = py - sy(); } },
-      move(x, py) {
-        if (grab >= 0) { gy = clamp(py - sy(), -a.H * .12, a.H * .12); return; }
-        // pass straight through the string to strum it
-        if (ly !== null && (ly - sy()) * (py - sy()) < 0) pluck(Math.round(x / a.W * (N - 1)), Math.sign(py - ly) * a.H * .045);
-        ly = py;
+      ratio: .6,
+      destroy: off,
+      move(x, y) {
+        hover = true; want = playing ? 1 : .55;
+        if (!drag) return;
+        const an = angleAt(x, y), now = performance.now();
+        let d = an - lastA; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
+        rot += d; moved += Math.abs(d);
+        om = d / Math.max(.008, (now - lastT) / 1000);
+        lastA = an; lastT = now;
       },
-      leave() { ly = null; },
-      up() { grab = -1; },
-      key(e) { if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") { pluck(Math.round(N * .3), a.H * .07); return true; } return false; },
+      down(x, y) {
+        hover = true; want = playing ? 1 : .55;
+        if (!onRecord(x, y) && !(x > geo().sx && x < geo().sx + geo().s)) return;
+        downAt = [x, y]; moved = 0;
+        if (onRecord(x, y)) { drag = true; lastA = angleAt(x, y); lastT = performance.now(); om = 0; }
+      },
+      up(x, y) {
+        const tap = downAt && Math.hypot(x - downAt[0], y - downAt[1]) < 6 && moved < .05;
+        drag = false; downAt = null;
+        if (tap) needle();
+        om = clamp(om, -14, 14);
+      },
+      leave() { hover = false; drag = false; want = playing ? 1 : .3; },
+      key(e) {
+        if (e.key === "Enter" || e.key === " ") { needle(); return true; }
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { om += e.key === "ArrowRight" ? 2.5 : -2.5; want = playing ? 1 : .55; return true; }
+        return false;
+      },
       step(dt) {
-        let e = 0;
-        const sub = 6, h = dt / sub;
-        for (let s = 0; s < sub; s++) {
-          for (let i = 1; i < N - 1; i++) {
-            if (i === grab) { y[i] = gy; vy[i] = 0; continue; }
-            const acc = (y[i - 1] + y[i + 1] - 2 * y[i]) * 9000 - vy[i] * 1.6;
-            vy[i] += acc * h;
-          }
-          for (let i = 1; i < N - 1; i++) { if (i !== grab) y[i] += vy[i] * h; e += Math.abs(vy[i]); }
-          if (grab > 0 && grab < N - 1) {
-            // a held point drags its neighbours into a straight-sided triangle
-            for (let i = 1; i < N - 1; i++) if (i !== grab) y[i] += ((i < grab ? i / grab : (N - 1 - i) / (N - 1 - grab)) * gy - y[i]) * .25;
-          }
+        slide += (want - slide) * Math.min(1, dt * 5);
+        arm += ((playing ? 1 : 0) - arm) * Math.min(1, dt * 2.2);
+        if (!drag) {
+          if (playing) om += (RPM - om) * Math.min(1, dt * 1.6);     // the motor brings it up to speed
+          else om *= Math.exp(-dt * .9);                              // otherwise it slows on the felt
+          rot += om * dt;
         }
-        return grab >= 0 || e > .5;
+        return playing || drag || Math.abs(om) > .01 || Math.abs(want - slide) > .002 || Math.abs((playing ? 1 : 0) - arm) > .002;
       },
       draw() {
-        const ctx = a.ctx, s = Math.min(a.W, a.H) * .86, ox = (a.W - s) / 2, oy = (a.H - s) / 2;
-        const shake = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0) * .01;
+        const ctx = a.ctx, g = geo(), { s, sx, sy, R, cx, cy } = g;
         a.clear();
-        ctx.drawImage(a.img, ox + (Math.random() - .5) * shake, oy + (Math.random() - .5) * shake, s, s);
-        const line = (dy, c, w) => {
-          ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath();
-          for (let i = 0; i < N; i++) { const x = i / (N - 1) * a.W; i ? ctx.lineTo(x, sy() + y[i] + dy) : ctx.moveTo(x, sy() + y[i] + dy); }
-          ctx.stroke();
-        };
-        line(0, "#252420", 1.6); line(-.8, "rgba(236,230,217,.75)", .7);
-        ctx.fillStyle = a.colors.ink; ctx.fillRect(0, sy() - 6, 4, 12); ctx.fillRect(a.W - 4, sy() - 6, 4, 12);   // the nut and the bridge
+        // the record
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillStyle = "#151413";
+        ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
+        ctx.lineWidth = 1;
+        for (let r = R * .38; r < R * .97; r += 2.2) {
+          ctx.strokeStyle = `rgba(236,230,217,${(.035 + .03 * Math.sin(r * .9)).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.stroke();
+        }
+        // a fixed sheen across the grooves (the light does not turn with the record)
+        ctx.globalCompositeOperation = "lighter";
+        for (const k of [0, Math.PI]) {
+          ctx.fillStyle = "rgba(236,230,217,.05)";
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R * .97, -.95 + k, -.6 + k); ctx.closePath(); ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+        // the label: the cover itself, turning with the record
+        ctx.rotate(rot);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(0, 0, R * .33, 0, TAU); ctx.clip();
+        const iw = a.img.naturalWidth, ih = a.img.naturalHeight, m = Math.min(iw, ih);
+        ctx.drawImage(a.img, (iw - m) / 2, (ih - m) / 2, m, m, -R * .33, -R * .33, R * .66, R * .66);
+        ctx.restore();
+        ctx.strokeStyle = "rgba(236,230,217,.25)"; ctx.beginPath(); ctx.arc(0, 0, R * .33, 0, TAU); ctx.stroke();
+        ctx.fillStyle = "#ECE6D9"; ctx.beginPath(); ctx.arc(0, 0, Math.max(2.5, R * .02), 0, TAU); ctx.fill();
+        ctx.restore();
+        // the sleeve over it
+        ctx.drawImage(a.img, (a.img.naturalWidth - m) / 2, (a.img.naturalHeight - m) / 2, m, m, sx, sy, s, s);
+        ctx.strokeStyle = a.colors.rule; ctx.lineWidth = 1; ctx.strokeRect(sx + .5, sy + .5, s - 1, s - 1);
+        // the tonearm, on a pivot beside the platter: it rests outside the record and swings in
+        // to the outer grooves while the album plays
+        const px = cx + R * 1.12, py = cy - R * .9;
+        const tx = cx + R * .58, ty = cy + R * .42;                       // where the needle sits when playing
+        const L = Math.hypot(tx - px, ty - py);
+        const aPlay = Math.atan2(ty - py, tx - px), aRest = Math.atan2(L, R * .1);
+        const ang = aRest + (aPlay - aRest) * arm;
+        ctx.save(); ctx.translate(px, py); ctx.rotate(ang);
+        ctx.strokeStyle = a.colors.ink2; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(L, 0); ctx.stroke();
+        ctx.fillStyle = a.colors.ink; ctx.fillRect(L - 6, -4, 12, 8);
+        ctx.restore();
+        ctx.fillStyle = a.colors.ink; ctx.beginPath(); ctx.arc(px, py, 6, 0, TAU); ctx.fill();
+        ctx.fillStyle = a.colors.ink2; ctx.beginPath(); ctx.arc(px, py, 2.5, 0, TAU); ctx.fill();
       },
     };
   },

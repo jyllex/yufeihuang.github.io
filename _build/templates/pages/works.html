@@ -85,12 +85,26 @@
       {% for e in S.site.elsewhere if e.category == 'guitar' %}<p class="block-aside"><a href="{{ e.href }}" rel="noopener">{{ p.L(e.label) }}</a></p>{% endfor %}
     </header>
     {% if G.guitar.note %}<p class="block-note">{{ p.L(G.guitar.note) }}</p>{% endif %}
-    {% for key, items in S.guitar_groups %}
-    <h3 class="grow-group" id="guitar-{{ key }}">{{ p.t('guitar.group.' ~ key) }} <span class="grow-group-n">{{ items|length }}</span></h3>
-    <ol class="grows">
-      {% for g in items %}{{ guitar_row(p, g) }}{% endfor %}
-    </ol>
-    {% endfor %}
+    {# Tags (owner, Dec 2026): one alphabetical list; choosing tags narrows it (guitar-tags.js).
+       Without JavaScript the tags stay hidden and the whole list shows. #}
+    <div class="gtags-wrap" data-component="guitar-tags"
+         data-shown="{{ p.t('guitar.tags.shown', n='{n}', total=S.guitar|length) }}" data-all="{{ p.t('guitar.count', n=S.guitar|length) }}">
+      <div class="gtags" hidden>
+        {% for grp in S.guitar_tag_groups %}
+        <div class="gtag-group" role="group" aria-labelledby="gt-{{ grp.key }}">
+          <span class="gtag-label" id="gt-{{ grp.key }}">{{ p.L(grp.label) }}</span>
+          <ul class="gtag-list">
+            {% for t in grp.tags %}<li><button type="button" class="gtag" data-tag="{{ t.id }}" aria-pressed="false">{{ p.L(t.label) }} <span class="gtag-n">{{ t.n }}</span></button></li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+        <p class="gtags-status"><span class="gtags-count" aria-live="polite">{{ p.t('guitar.count', n=S.guitar|length) }}</span>
+          <button type="button" class="gtags-clear link-button" hidden>{{ p.t('guitar.tags.clear') }}</button></p>
+      </div>
+      <ol class="grows" data-guitar-list>
+        {% for g in S.guitar_sorted %}{{ guitar_row(p, g) }}{% endfor %}
+      </ol>
+    </div>
   </div>
 </section>
 {% endblock %}
