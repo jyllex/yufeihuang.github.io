@@ -3,12 +3,14 @@
  * The site is plain static HTML. This script adds, without changing what the HTML says:
  *  - in-place page changes (router.js), so a recording keeps playing while you read on;
  *  - the shared audio player (player.js);
+ *  - mechanical motion (mech.js): typewriter name, split-flap dates, counters, a dial;
  *  - small conveniences: appearance, language memory, menus, copy, lightbox, videos;
  *  - the catalogue filters, concert views, score viewer and composition modules, each
  *    loaded only on the pages that use them.
  */
-import { player, initPlayerUI, trackFromElement } from "./player.js?v=7ee32971ef";
-import { initRouter } from "./router.js?v=7ee32971ef";
+import { player, initPlayerUI, trackFromElement } from "./player.js?v=7ab9d1a3e9";
+import { initRouter } from "./router.js?v=7ab9d1a3e9";
+import { mountMech, initDeck } from "./mech.js?v=7ab9d1a3e9";
 
 const BASE = new URL("../../", import.meta.url);      // the site root, wherever it is served
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -246,10 +248,10 @@ function addNativeShare(root) {
 }
 
 const lazy = {
-  catalogue: () => import("./catalogue.js?v=7ee32971ef"),
-  concerts: () => import("./concerts.js?v=7ee32971ef"),
-  "score-viewer": () => import("./score-viewer.js?v=7ee32971ef"),
-  module: () => import("./modules.js?v=7ee32971ef"),
+  catalogue: () => import("./catalogue.js?v=7ab9d1a3e9"),
+  concerts: () => import("./concerts.js?v=7ab9d1a3e9"),
+  "score-viewer": () => import("./score-viewer.js?v=7ab9d1a3e9"),
+  module: () => import("./modules.js?v=7ab9d1a3e9"),
 };
 async function mountComponents(root) {
   initModes(root);
@@ -257,6 +259,7 @@ async function mountComponents(root) {
   dropEndedEvents(root);
   addNativeShare(root);
   syncPlayButtons();
+  try { active.push(mountMech(root)); } catch (err) { console.error("motion failed:", err); }
   for (const el of root.querySelectorAll("[data-component]")) {
     const load = lazy[el.dataset.component];
     if (!load) continue;
@@ -278,6 +281,7 @@ function unmountComponents() {
 applyTheme(store.get("yh-theme") || "auto");
 honourLanguage();
 initPlayerUI(document.getElementById("player"), { t });
+initDeck(document.getElementById("player"));
 mountComponents(document);
 initRouter({
   before() { unmountComponents(); closeMenus(); },

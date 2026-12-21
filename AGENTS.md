@@ -60,6 +60,17 @@ A carefully typeset printed music publication that happens to contain interactiv
   decorative icons, gears, vinyl, cassette players, 3D rooms, fake paper damage, stock
   photos, AI illustrations, generic audio visualisers, particles, scroll hijacking,
   splash screens, autoplay, ALL-CAPS label rows.
+- Motion (owner's request, Dec 2026: "a mechanical, analog feel"; `_build/static/js/mech.js`,
+  `_build/static/css/09-mech.css`): things strike, step, roll and click into place like a
+  typewriter, a split-flap board, a tape counter, a radio dial — never decorative fades.
+  Typewriter name on the home page (once per visit), split-flap concert dates, rolling
+  durations/years/counts, ruled lines drawn in steps, buttons with key travel, a three-position
+  rotary appearance switch, a metronome while a page loads, pages feeding in like paper, a
+  scroll dial at the right edge on wide screens, and the player as a small tape deck (reels,
+  rolling counter, VU needle reading the real level; sound passes through unchanged; never on
+  iPhone/iPad). All of it is off for reduced motion, and the text is unchanged without JS.
+  The deck's reels and VU meter go against the older "no cassette players / audio visualisers"
+  line below; kept only if the owner approves them in the preview.
 - Real material only: engraved scores (cut with `_build/tools/score_fragment.py`), the
   owner's photographs, official flyers. Never draw imitation notation. If nothing real is
   available, use type and white space.

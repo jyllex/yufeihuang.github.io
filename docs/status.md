@@ -140,3 +140,9 @@ with a private review step; privacy-respecting analytics (optional).
 - New on the list: 花 (solo version, 2025), 静夜的轻语, 淑女最后的答案, Priceless (new "Game music" group).
 - Each arrangement with a performance on the owner's guitar YouTube channel links it ('video' in guitar.json).
 - Originals before this round are kept on the owner's computer in `_gp before refine 2026-12-21` and `_pdf before refine 2026-12-21`.
+
+## Mechanical motion (Dec 2026, on the redesign branch, awaiting the owner's approval)
+
+Typewriter name, split-flap dates, rolling counters, stepped ruled lines, key-travel buttons,
+rotary appearance switch, metronome loader, paper-feed page changes, scroll dial, tape-deck
+player. See AGENTS.md §3 (Motion). Shown in the private preview; not yet merged into `main`.

@@ -52,30 +52,38 @@ export function initRouter({ before, after }) {
     if (busy !== ticket) return;
     const next = doc.getElementById("page");
     if (!next) { location.href = href; return; }
-    before();
-    if (push) {
-      try { history.pushState({ yh: true, scroll: 0 }, "", href); } catch { location.href = href; return; }
-    }
-    document.title = doc.title;
-    document.documentElement.lang = doc.documentElement.lang;
-    for (const sel of ['meta[name="description"]', 'link[rel="canonical"]']) {
-      const a = document.head.querySelector(sel), b = doc.head.querySelector(sel);
-      if (a && b) a.replaceWith(b.cloneNode(true));
-    }
-    document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => l.remove());
-    doc.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => document.head.append(l.cloneNode(true)));
-    document.body.className = doc.body.className;
-    const current = document.getElementById("page");
-    current.replaceWith(document.adoptNode(next));
-    document.documentElement.classList.remove("is-loading");
-    const hash = new URL(href).hash;
-    const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, push ? 0 : scroll);
-    const main = document.getElementById("main");
-    if (main && !target) main.focus({ preventScroll: true });
-    const ann = document.getElementById("announcer");
-    if (ann) { ann.textContent = ""; setTimeout(() => { ann.textContent = doc.title; }, 50); }
+    const swap = () => {
+      before();
+      if (push) {
+        try { history.pushState({ yh: true, scroll: 0 }, "", href); } catch { location.href = href; return; }
+      }
+      document.title = doc.title;
+      document.documentElement.lang = doc.documentElement.lang;
+      for (const sel of ['meta[name="description"]', 'link[rel="canonical"]']) {
+        const a = document.head.querySelector(sel), b = doc.head.querySelector(sel);
+        if (a && b) a.replaceWith(b.cloneNode(true));
+      }
+      document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => l.remove());
+      doc.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => document.head.append(l.cloneNode(true)));
+      document.body.className = doc.body.className;
+      const current = document.getElementById("page");
+      current.replaceWith(document.adoptNode(next));
+      document.documentElement.classList.remove("is-loading");
+      const hash = new URL(href).hash;
+      const target = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target) target.scrollIntoView();
+      else window.scrollTo(0, push ? 0 : scroll);
+      const main = document.getElementById("main");
+      if (main && !target) main.focus({ preventScroll: true });
+      const ann = document.getElementById("announcer");
+      if (ann) { ann.textContent = ""; setTimeout(() => { ann.textContent = doc.title; }, 50); }
+    };
+    // The new page feeds in like paper through a platen, line by line (see 09-mech.css).
+    // Without View Transitions, or for visitors who ask for reduced motion, it simply appears.
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const vt = document.startViewTransition(swap);
+      try { await vt.updateCallbackDone; } catch { /* the swap itself already ran */ }
+    } else swap();
     after(next);
   }
 }

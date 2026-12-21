@@ -30,6 +30,42 @@ export function trackFromElement(el) {
   };
 }
 
+export function mediaElement() { return audio; }
+
+/* The elapsed time is shown on a mechanical counter: one wheel per digit, rolling forward
+   to the next figure. The text stays readable to screen readers through a hidden copy. */
+function setCounter(el, text) {
+  if (!el._wheels || el._len !== text.length) {
+    el._len = text.length;
+    el._wheels = [];
+    const copy = Object.assign(document.createElement("span"), { className: "vh" });
+    const vis = Object.assign(document.createElement("span"), { className: "ctr" });
+    vis.setAttribute("aria-hidden", "true");
+    for (const ch of text) {
+      if (!/\d/.test(ch)) { vis.append(document.createTextNode(ch)); continue; }
+      const w = Object.assign(document.createElement("span"), { className: "ctr-w" });
+      const strip = Object.assign(document.createElement("span"), { className: "ctr-s", textContent: "01234567890".split("").join("\n") });
+      w.append(strip);
+      w._d = Number(ch);
+      w.style.setProperty("--d", ch);
+      strip.addEventListener("transitionend", () => { if (w._d === 0 && w._wrap) { w._wrap = false; w.classList.add("snap"); w.style.setProperty("--d", 0); requestAnimationFrame(() => w.classList.remove("snap")); } });
+      vis.append(w);
+      el._wheels.push(w);
+    }
+    el._copy = copy;
+    el.replaceChildren(copy, vis);
+  }
+  el._copy.textContent = text;
+  const digits = [...text].filter((c) => /\d/.test(c)).map(Number);
+  el._wheels.forEach((w, k) => {
+    const d = digits[k];
+    if (d === w._d) return;
+    if (d === 0 && w._d === 9) { w._wrap = true; w.style.setProperty("--d", 10); }   // 9 rolls on to 0, not back
+    else { w._wrap = false; w.style.setProperty("--d", d); }
+    w._d = d;
+  });
+}
+
 export const player = {
   get state() { return { ...state, time: audio.currentTime || 0, duration: audio.duration || (state.track && state.track.duration) || 0 }; },
   get currentTime() { return audio.currentTime || 0; },
@@ -133,7 +169,7 @@ function renderTime() {
   if (!ui || !state.track) return;
   const dur = audio.duration || state.track.duration || 0;
   const cur = audio.currentTime || 0;
-  ui.time.textContent = fmt(cur);
+  setCounter(ui.time, fmt(cur));
   ui.total.textContent = fmt(dur);
   if (!ui.dragging) {
     const v = dur ? Math.round((cur / dur) * 1000) : 0;
@@ -156,7 +192,7 @@ export function initPlayerUI(root, opts = {}) {
     ui.dragging = true;
     ui.seek.style.setProperty("--pct", ui.seek.value / 10 + "%");
     const dur = audio.duration || (state.track && state.track.duration) || 0;
-    ui.time.textContent = fmt((ui.seek.value / 1000) * dur);
+    setCounter(ui.time, fmt((ui.seek.value / 1000) * dur));
   });
   ui.seek.addEventListener("change", () => {
     const dur = audio.duration || (state.track && state.track.duration) || 0;

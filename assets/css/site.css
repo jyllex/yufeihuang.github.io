@@ -1025,8 +1025,8 @@ main:has(> .block:last-child) + .colophon { margin-top: 0; }
   margin: 0 0 .16em;
   font-weight: 400;
 }
-.display span { display: block; }
-.display span + span { padding-left: .5em; }
+.display > span { display: block; }
+.display > span + span { padding-left: .5em; }
 .name-vertical {
   writing-mode: vertical-rl;
   margin: .15em 0 0;
@@ -1488,4 +1488,189 @@ input[type="range"].pl-seek, input[type="range"].pl-vol {
   .print-table { font-size: 9.5pt; }
   .print-table tr { break-inside: avoid; }
   .band, .work-section { break-inside: avoid-page; }
+}
+
+/* ==========================================================================
+   Mechanical motion (owner's request, Dec 2026: "a mechanical, analog feel").
+   Things move like printing and studio machines: they strike, step, roll, click
+   into place and settle — never float or fade for decoration. Every rule that
+   moves anything sits under .mech (set by mech.js only when the visitor has not
+   asked for reduced motion) or inside a no-preference media query.
+   ========================================================================== */
+:root {
+  --ease-detent: cubic-bezier(.34, 1.56, .64, 1);   /* overshoots a hair, then clicks home */
+  --ease-carriage: cubic-bezier(.7, 0, .3, 1);
+}
+.mech-vis { white-space: inherit; }
+
+/* ---------------------------------------------------------------- keys: buttons travel when pressed */
+.action, .menu > summary, .menu-toggle, .cal-bar button, .pl-toggle {
+  border-bottom-width: 3px !important;
+  transition: transform 70ms linear, border-bottom-width 70ms linear, padding-bottom 70ms linear, color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.action:active, .menu > summary:active, .menu-toggle:active, .cal-bar button:active, .pl-toggle:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px !important;
+  margin-bottom: 2px;
+}
+.pl-btn:not(.pl-toggle):active svg { transform: translateY(1px); }
+
+/* ---------------------------------------------------------------- appearance: a three-position rotary switch */
+.theme-glyph { transition: transform 420ms var(--ease-detent); }
+:root[data-theme="light"] .theme-glyph { transform: rotate(120deg); }
+:root[data-theme="dark"] .theme-glyph { transform: rotate(240deg); }
+
+/* ---------------------------------------------------------------- metronome: shown while a page is on its way */
+.masthead .wordmark { margin-right: 0; }
+.metro { margin-right: auto; width: 18px; height: 20px; color: var(--ink-2); opacity: 0; transition: opacity 120ms linear; }
+.metro svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.metro-body { fill: none; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.metro-arm, .metro-weight { stroke: var(--accent); stroke-width: 1.1; fill: var(--accent); transform-origin: 10px 17px; }
+.is-loading .metro { opacity: 1; transition-delay: 160ms; }
+.is-loading .metro-arm, .is-loading .metro-weight { animation: metro-swing 500ms ease-in-out infinite alternate; }   /* ♩ = 120 */
+@keyframes metro-swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@media (max-width: 860px) { .metro { margin-left: .5rem; } }
+
+/* ---------------------------------------------------------------- page change: paper feeds through the platen */
+@media (prefers-reduced-motion: no-preference) {
+  .masthead { view-transition-name: masthead; }
+  .player { view-transition-name: player; }
+  ::view-transition-old(root) { animation: feed-out 220ms steps(4, end) both; }
+  ::view-transition-new(root) { animation: feed-in 420ms steps(8, end) 160ms both; }
+  ::view-transition-group(masthead), ::view-transition-group(player) { animation: none; }
+}
+@keyframes feed-out { to { transform: translateY(-3rem); opacity: 0; } }
+@keyframes feed-in { from { transform: translateY(4.5rem); opacity: 0; } }
+
+/* ---------------------------------------------------------------- typewriter: the name strikes the page */
+.tw { display: inline-block; transform: translate(var(--jx), var(--jy)) rotate(var(--jr)); opacity: var(--ink); }
+.mech .is-typing .tw { animation: strike 160ms steps(3, end) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes strike {
+  0% { opacity: 0; transform: translate(var(--jx), calc(var(--jy) - .14em)) rotate(var(--jr)) scale(1.1); }
+  60% { opacity: 1; transform: translate(var(--jx), calc(var(--jy) + .03em)) rotate(var(--jr)) scale(.97); }
+  100% { opacity: var(--ink); transform: translate(var(--jx), var(--jy)) rotate(var(--jr)); }
+}
+.mech .is-typing .name-vertical { animation: seal 300ms var(--ease-detent) both; animation-delay: var(--at, 1s); }
+@keyframes seal { 0% { opacity: 0; transform: scale(1.5) rotate(-5deg); } 70% { opacity: 1; } 100% { opacity: inherit; transform: none; } }
+.mech .is-typing .tw-i { animation: type-in 1ms steps(1, start) both; animation-delay: var(--at); }
+@keyframes type-in { from { visibility: hidden; } to { visibility: visible; } }
+
+
+/* ---------------------------------------------------------------- split-flap: concert dates arrive on a departure board */
+.fl { display: inline-block; text-align: center; }
+.fl { position: relative; overflow: hidden; vertical-align: bottom; }
+.mech .fl.flip { animation: flap-a 64ms steps(2, end); }
+.mech .fl.flip.flip-b { animation-name: flap-b; }
+.mech .fl.flip::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--paper); opacity: .9; }
+@keyframes flap-a { from { transform: scaleY(.55); } }
+@keyframes flap-b { from { transform: scaleY(.55); } }
+
+/* ---------------------------------------------------------------- counters: figures roll and click into place */
+.odo { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; vertical-align: bottom; }
+.odo-strip { display: block; white-space: pre; text-align: center; transform: translateY(calc(var(--d, 0) * -1.2em)); transition: transform 900ms var(--ease-detent); transition-delay: var(--delay, 0ms); }
+
+/* ---------------------------------------------------------------- ruled lines are drawn by the ruling pen */
+@property --rw { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+.mech .rd { --rw: 0%; }
+.mech .rd-in { animation: rule-draw 640ms steps(16, end) both; }
+@keyframes rule-draw { from { --rw: 0%; } to { --rw: 100%; } }
+.mech .genre-head.rd { border-bottom-color: transparent; background: linear-gradient(var(--ink), var(--ink)) no-repeat left bottom / var(--rw) 1px; }
+.mech .grows.rd { border-top-color: transparent; background: linear-gradient(var(--ink), var(--ink)) no-repeat left top / var(--rw) 1px; }
+.mech .block-head.rd { background: linear-gradient(var(--rule), var(--rule)) no-repeat left bottom / var(--rw) 1px; padding-bottom: .9rem; }
+.mech .cat-table thead.rd th { border-bottom-color: transparent; }
+.mech .cat-table thead.rd { background: linear-gradient(var(--ink), var(--ink)) no-repeat left bottom / var(--rw) 1px; }
+
+/* ---------------------------------------------------------------- posters hang from a pin */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ccard-poster { transform-origin: 50% 0; }
+  .ccard-poster:hover { animation: swing 1100ms cubic-bezier(.3, 0, .3, 1); }
+}
+@keyframes swing { 20% { transform: rotate(1.2deg); } 45% { transform: rotate(-.8deg); } 70% { transform: rotate(.35deg); } 100% { transform: none; } }
+
+/* ---------------------------------------------------------------- the radio dial at the right edge */
+.dial {
+  --dial-h: calc(100dvh - var(--header-h) - var(--player-h) - 120px);
+  position: fixed;
+  right: 18px;
+  top: calc(var(--header-h) + 60px);
+  height: var(--dial-h);
+  width: 12px;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 300ms steps(3, end);
+}
+.dial.is-on { opacity: 1; }
+.dial-scale { position: absolute; inset: 0; border-right: 1px solid var(--rule); }
+.dial-tick { position: absolute; right: 0; width: 4px; height: 1px; background: var(--ink-3); }
+.dial-tick.is-mid { width: 7px; }
+.dial-tick.is-major { width: 11px; background: var(--ink-2); }
+.dial-needle { position: absolute; right: -4px; top: 0; width: 18px; height: 1px; background: var(--accent); will-change: transform; }
+.dial-needle::after { content: ""; position: absolute; right: -2px; top: -2px; width: 5px; height: 5px; background: var(--accent); }
+.dial-st { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
+.dial-st li { position: absolute; right: 18px; transform: translateY(-50%); }
+.dial-st button {
+  --latin: var(--latin-mono);
+  font-size: .6875rem;
+  white-space: nowrap;
+  background: var(--paper);
+  border: 0;
+  padding: 0 .35rem;
+  color: var(--ink-2);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 160ms steps(2, end), transform 160ms steps(2, end);
+}
+.dial:hover .dial-st button { opacity: 1; transform: none; }
+.dial-st button:hover { color: var(--accent); }
+
+/* ---------------------------------------------------------------- the player as a small tape deck */
+.player-inner {
+  grid-template-columns: auto auto auto auto minmax(0, 1.2fr) auto minmax(80px, 2fr) auto auto 90px auto;
+  grid-template-areas: "toggle prev next deck meta time seek total vu vol close";
+}
+.pl-toggle { grid-area: toggle; } .pl-prev { grid-area: prev; } .pl-next { grid-area: next; }
+.pl-deck { grid-area: deck; } .pl-meta { grid-area: meta; } .pl-time:not(.pl-total) { grid-area: time; }
+.pl-seek { grid-area: seek; } .pl-total { grid-area: total; } .pl-vu { grid-area: vu; } .pl-vol { grid-area: vol; } .pl-close { grid-area: close; }
+@media (min-width: 761px) { .pl-prev[hidden] + .pl-next[hidden] + .pl-deck { margin-left: -1.7rem; } }
+.pl-deck { display: inline-flex; gap: 3px; color: var(--ink); }
+.reel { width: 27px; height: 27px; overflow: visible; }
+.reel-pack { fill: color-mix(in srgb, var(--ink) 26%, transparent); stroke: var(--ink-3); stroke-width: .6; }
+.reel-hub { fill: none; stroke: currentColor; stroke-width: 1; transform-origin: 12px 12px; }
+.reel-hub circle:first-child { stroke: var(--ink-3); stroke-width: .6; stroke-dasharray: 1.2 2.2; }
+.mech .is-playing .reel-hub { animation: reel 2.4s linear infinite; }
+.mech .is-playing .reel + .reel .reel-hub { animation-duration: 1.7s; }
+@keyframes reel { to { transform: rotate(360deg); } }
+
+.ctr { display: inline-flex; }
+.ctr-w { display: inline-block; height: 1.25em; line-height: 1.25em; overflow: hidden; vertical-align: bottom; }
+.ctr-s { display: block; white-space: pre; text-align: center; transform: translateY(calc(var(--d, 0) * -1.25em)); }
+.mech .ctr-s { transition: transform 260ms var(--ease-detent); }
+.mech .ctr-w.snap .ctr-s { transition: none; }
+.pl-time:not(.pl-total) { color: var(--ink); }
+
+.pl-vu { width: 46px; height: 27px; color: var(--ink-2); }
+.pl-vu[hidden] { display: none; }
+.pl-vu svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.vu-arc, .vu-ticks { fill: none; stroke: currentColor; stroke-width: .8; }
+.vu-red { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+.vu-needle { stroke: var(--ink); stroke-width: 1; transform-origin: 24px 26px; transform: rotate(-48deg); }
+.pl-vu circle { fill: var(--ink); }
+.pl-vu:not(.is-live) { opacity: .55; }
+
+/* faders: a square cap on a groove instead of a dot */
+.pl-seek::-webkit-slider-thumb, .pl-vol::-webkit-slider-thumb { width: 7px; height: 15px; margin-top: -7px; border-radius: 0; background: var(--ink); box-shadow: inset 0 7px 0 -6px var(--paper); }
+.pl-seek::-moz-range-thumb, .pl-vol::-moz-range-thumb { width: 7px; height: 15px; border-radius: 0; background: var(--ink); }
+.pl-seek::-webkit-slider-runnable-track, .pl-vol::-webkit-slider-runnable-track { height: 2px; }
+
+@media (max-width: 760px) {
+  .player-inner { grid-template-columns: auto auto auto auto minmax(0, 1fr) auto; grid-template-areas: "toggle prev next deck meta close" "time seek seek seek seek total"; }
+  .reel { width: 20px; height: 20px; }
+  .pl-vu { display: none; }
+}
+@media (hover: none) and (min-width: 761px) { .player-inner { grid-template-columns: auto auto auto auto minmax(0, 1.2fr) auto minmax(80px, 2fr) auto auto 0 auto; } }
+
+/* ---------------------------------------------------------------- reduced motion: everything is already in place */
+@media (prefers-reduced-motion: reduce) {
+  .action, .menu > summary, .menu-toggle, .cal-bar button, .pl-toggle, .theme-glyph { transition: none; }
+  .is-loading .metro-arm, .is-loading .metro-weight { animation: none; }
 }

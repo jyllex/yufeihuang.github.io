@@ -1,6 +1,7 @@
 <header class="masthead">
   <div class="masthead-inner wrap">
     <a class="wordmark" href="{{ p.href('/') }}"{% if p.kind == 'home' %} aria-current="page"{% endif %}><span lang="en">Yufei Huang</span>{% if p.lang != 'en' %} <span class="wordmark-cjk" lang="{{ p.html_lang }}">黄昱斐</span>{% endif %}</a>
+    <span class="metro" aria-hidden="true"><svg viewBox="0 0 20 22"><path class="metro-body" d="M6.2 20.5h7.6L11.6 2.5H8.4z"/><line class="metro-arm" x1="10" y1="17" x2="10" y2="3.6"/><rect class="metro-weight" x="8.6" y="7.4" width="2.8" height="2.2"/></svg></span>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-open-label">{{ p.t('nav.menu') }}</span><span class="menu-close-label">{{ p.t('nav.close') }}</span></button>
     <div class="site-menu" id="site-menu">
       <nav class="nav" aria-label="{{ p.t('nav.main') }}">
