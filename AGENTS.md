@@ -64,6 +64,12 @@ A carefully typeset printed music publication that happens to contain interactiv
   into `media/score-previews/<slug>/`; the build refuses a `file` on an original work's score.
   The full PDFs live only on the owner's computer. Old `/s/<slug>.pdf` addresses lead to the
   work page (404 page script).
+- Released popular music is never on the site in full (owner, 22 Dec 2026). Each track is a
+  preview: the first minute, or half the track if shorter, cut from the published MP3 with
+  `ffmpeg -t N -c copy` (no re-encoding, nothing else changed), in
+  `media/audio/previews/<release>/`, with `previewOf` holding the full length. The full tracks
+  are only on the streaming services the page links to. The same applies wherever those
+  recordings appear (e.g. Four Pieces for Piano). Never commit a full released track.
 - Avoid: rounded card grids, pill buttons, shadows, glassmorphism, gradients, emoji,
   decorative icons, gears, cassette players, 3D rooms, fake paper damage, stock
   photos, AI illustrations, generic audio visualisers, particles, scroll hijacking,

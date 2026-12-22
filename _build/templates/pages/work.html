@@ -9,13 +9,13 @@
   <ol class="recordings">
     {% for r in w._audio %}
     {% set sync = S.sync.get(r.sync) if r.sync else None %}
-    <li class="rec{{ ' is-demo' if r.demo else '' }}" data-track='{{ p.json({"id": r.id, "src": p.asset(r.audio), "title": w.title.original, "label": p.text(r.label) if r.label else "", "workUrl": p.work_url(w), "workId": w.id, "duration": r.durationSeconds, "sync": sync, "demo": r.demo|default(false)}) }}'>
+    <li class="rec{{ ' is-demo' if r.demo else '' }}" data-track='{{ p.json({"id": r.id, "src": p.asset(r.audio), "title": w.title.original, "label": p.text(r.label) if r.label else "", "workUrl": p.work_url(w), "workId": w.id, "duration": r.durationSeconds, "sync": sync, "demo": r.demo|default(false), "preview": r.previewOf is defined}) }}'>
       <button class="rec-play" type="button" data-action="play-track" aria-label="{{ p.t('rec.play') }}: {{ p.text(r.label) if r.label else w.title.original }}">
         <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.75v10.5L13 8z" fill="currentColor"/></svg>
         <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.75h2.6v10.5H4zM9.4 2.75H12v10.5H9.4z" fill="currentColor"/></svg>
       </button>
       <div class="rec-text">
-        <span class="rec-label">{{ p.L(r.label) if r.label else w.title.original }}{% if r.demo %} <span class="flag flag-demo">{{ p.t('misc.demoShort') }}</span>{% endif %}</span>
+        <span class="rec-label">{{ p.L(r.label) if r.label else w.title.original }}{% if r.demo %} <span class="flag flag-demo">{{ p.t('misc.demoShort') }}</span>{% endif %}{% if r.previewOf %} <span class="flag flag-preview">{{ p.t('rec.preview') }}</span>{% endif %}</span>
         {% if r.credit %}<span class="rec-credit">{{ p.L(r.credit) }}</span>{% endif %}
       </div>
       <span class="rec-dur">{{ (r.durationSeconds // 60) ~ ':' ~ '%02d'|format(r.durationSeconds % 60) if r.durationSeconds else '' }}</span>
@@ -31,6 +31,13 @@
     <span class="stream-head">{{ p.t('stream.head') }}</span>
     <ul class="stream-list">{% for s in w.streaming %}<li><a class="stream-link" href="{{ s.href }}" rel="noopener" data-service="{{ s.service }}">{{ p.t('stream.' ~ s.service) }}</a></li>{% endfor %}</ul>
   </div>
+  {% endif %}
+  {% if w._audio|selectattr('previewOf')|list %}
+  {% if w.streaming %}
+  <p class="rec-preview-note">{{ p.t('rec.previewNote') }}</p>
+  {% else %}{% set rw = S.related(w, 1)[0] if w.related else None %}{% if rw and rw.streaming %}{% set parts = p.t('rec.previewNoteRelated').split('{link}') %}
+  <p class="rec-preview-note">{{ parts[0] }}<a href="{{ p.work_url(rw) }}">{{ rw.title.original }}</a>{{ parts[1] }}</p>
+  {% endif %}{% endif %}
   {% endif %}
   {% if w.links %}
   <ul class="link-list">{% for l in w.links %}<li><a href="{{ l.href }}" rel="noopener">{{ p.L(l.label) }}</a></li>{% endfor %}</ul>

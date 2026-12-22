@@ -72,8 +72,8 @@
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": "media/audio/lullabies-for-nini/01-the-hourglass.mp3",
-      "durationSeconds": 96,
+      "audio": "media/audio/previews/lullabies-for-nini/01-the-hourglass.mp3",
+      "durationSeconds": 47,
       "label": {
         "en": "1. The Hourglass"
       },
@@ -83,15 +83,16 @@
         "zh": "Maryna Buksha（钢琴）"
       },
       "visibility": "public",
-      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+      "master": "Preview: the first 47 s of the published MP3, cut without re-encoding. The full track is not on this site.",
+      "previewOf": 96
     },
     {
       "id": "r-nini-2",
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": "media/audio/lullabies-for-nini/02-amber.mp3",
-      "durationSeconds": 115,
+      "audio": "media/audio/previews/lullabies-for-nini/02-amber.mp3",
+      "durationSeconds": 57,
       "label": {
         "en": "2. Amber"
       },
@@ -101,15 +102,16 @@
         "zh": "Maryna Buksha（钢琴）"
       },
       "visibility": "public",
-      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+      "master": "Preview: the first 57 s of the published MP3, cut without re-encoding. The full track is not on this site.",
+      "previewOf": 115
     },
     {
       "id": "r-nini-3",
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": "media/audio/lullabies-for-nini/03-twilight-lullaby.mp3",
-      "durationSeconds": 153,
+      "audio": "media/audio/previews/lullabies-for-nini/03-twilight-lullaby.mp3",
+      "durationSeconds": 60,
       "label": {
         "en": "3. Twilight Lullaby"
       },
@@ -119,15 +121,16 @@
         "zh": "Maryna Buksha（钢琴）"
       },
       "visibility": "public",
-      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+      "master": "Preview: the first 60 s of the published MP3, cut without re-encoding. The full track is not on this site.",
+      "previewOf": 153
     },
     {
       "id": "r-nini-4",
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": "media/audio/lullabies-for-nini/04-candlelight.mp3",
-      "durationSeconds": 54,
+      "audio": "media/audio/previews/lullabies-for-nini/04-candlelight.mp3",
+      "durationSeconds": 27,
       "label": {
         "en": "4. Candlelight"
       },
@@ -137,15 +140,16 @@
         "zh": "Maryna Buksha（钢琴）"
       },
       "visibility": "public",
-      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+      "master": "Preview: the first 27 s of the published MP3, cut without re-encoding. The full track is not on this site.",
+      "previewOf": 54
     },
     {
       "id": "r-nini-5",
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": "media/audio/lullabies-for-nini/05-moonlight-lullaby.mp3",
-      "durationSeconds": 139,
+      "audio": "media/audio/previews/lullabies-for-nini/05-moonlight-lullaby.mp3",
+      "durationSeconds": 60,
       "label": {
         "en": "5. Moonlight Lullaby"
       },
@@ -155,15 +159,16 @@
         "zh": "Maryna Buksha（钢琴）"
       },
       "visibility": "public",
-      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+      "master": "Preview: the first 60 s of the published MP3, cut without re-encoding. The full track is not on this site.",
+      "previewOf": 139
     },
     {
       "id": "r-nini-6",
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": "media/audio/lullabies-for-nini/06-starlight-lullaby.mp3",
-      "durationSeconds": 105,
+      "audio": "media/audio/previews/lullabies-for-nini/06-starlight-lullaby.mp3",
+      "durationSeconds": 52,
       "label": {
         "en": "6. Starlight Lullaby"
       },
@@ -173,7 +178,8 @@
         "zh": "Maryna Buksha（钢琴）"
       },
       "visibility": "public",
-      "master": "Lullabies for Nini/audio WAV (24-bit) — encoded to MP3 (VBR), level unchanged."
+      "master": "Preview: the first 52 s of the published MP3, cut without re-encoding. The full track is not on this site.",
+      "previewOf": 105
     }
   ],
   "streaming": [

@@ -48,8 +48,8 @@
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": "media/audio/four-pieces-for-piano/1-night-blooming-flowers.mp3",
-      "durationSeconds": 177,
+      "audio": "media/audio/previews/despair-by-charm/1-night-blooming-flowers.mp3",
+      "durationSeconds": 60,
       "label": {
         "en": "Night-blooming Flowers"
       },
@@ -59,15 +59,16 @@
         "zh": "Maryna Buksha（钢琴）"
       },
       "visibility": "public",
-      "master": "241116_夜に燃ゆる花/夜に燃る花_played by maryna.wav — encoded to MP3 (VBR ~190 kbps), level unchanged."
+      "master": "Preview: the first 60 s of the published MP3, cut without re-encoding. The full track is not on this site.",
+      "previewOf": 177
     },
     {
       "id": "r-despair-by-charm-3-buksha",
       "performers": [
         "p-maryna-buksha"
       ],
-      "audio": "media/audio/four-pieces-for-piano/3-tempest.mp3",
-      "durationSeconds": 173,
+      "audio": "media/audio/previews/despair-by-charm/2-tempest.mp3",
+      "durationSeconds": 60,
       "label": {
         "en": "Tempest"
       },
@@ -77,7 +78,8 @@
         "zh": "Maryna Buksha（钢琴）"
       },
       "visibility": "public",
-      "master": "240925_嵐の舞踏会/嵐の舞踏会 played by maryna.wav — encoded to MP3 (VBR ~190 kbps), level unchanged."
+      "master": "Preview: the first 60 s of the published MP3, cut without re-encoding. The full track is not on this site.",
+      "previewOf": 173
     }
   ],
   "streaming": [

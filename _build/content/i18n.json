@@ -1680,6 +1680,21 @@
       "en": "NetEase Cloud Music",
       "ja": "NetEase Cloud Music",
       "zh": "网易云音乐"
+    },
+    "rec.preview": {
+      "en": "preview",
+      "ja": "試聴",
+      "zh": "试听"
+    },
+    "rec.previewNote": {
+      "en": "These are short previews. The full tracks are on the streaming services above.",
+      "ja": "ここでは一部のみ試聴できます。全曲は上の配信サービスでお聴きください。",
+      "zh": "此处仅提供片段试听，完整曲目请在上方的流媒体平台收听。"
+    },
+    "rec.previewNoteRelated": {
+      "en": "These are short previews. Both pieces can be heard in full on the single {link}.",
+      "ja": "ここでは一部のみ試聴できます。2曲とも、シングル『{link}』で全曲をお聴きいただけます。",
+      "zh": "此处仅提供片段试听。两首乐曲的完整版收录于单曲《{link}》。"
     }
   }
 }

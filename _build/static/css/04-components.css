@@ -99,6 +99,7 @@
   font-weight: 400;
 }
 .flag-demo { color: var(--accent); }
+.flag-preview { color: var(--ink-2); }
 .is-draft { text-decoration: underline dotted var(--ink-3); text-underline-offset: .25em; }
 .prose.is-draft, div.is-draft, section.is-draft { text-decoration: none; border-left: 1px dotted var(--ink-3); padding-left: .9rem; }
 .placeholder {
@@ -341,6 +342,7 @@
 .rec-dur { --latin: var(--latin-mono); font-size: var(--t-mono); color: var(--ink-2); }
 .rec-note { margin: .5rem 0; }
 .rec-note-head { font-style: italic; color: var(--ink-2); margin-right: .5em; }
+.rec-preview-note { font-size: var(--t-meta); color: var(--ink-2); margin: .5rem 0 .75rem; max-width: 60ch; }
 .stream { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .9rem; margin: 1rem 0 .75rem; }
 .stream-head { font-size: var(--t-meta); color: var(--ink-2); }
 .stream-list { display: flex; flex-wrap: wrap; gap: .4rem; }

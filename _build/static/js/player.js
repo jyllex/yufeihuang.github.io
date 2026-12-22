@@ -4,7 +4,7 @@
  * pages, the score viewer and composition modules all read the same state from here and
  * subscribe to "change" (play/pause/track) and "time" (position) events.
  * Nothing ever starts playing without a click. Supplied recordings are played as they are:
- * no processing of any kind is applied.
+ * no processing of any kind is applied (previews only fade the player's volume at the end).
  */
 const bus = new EventTarget();
 const audio = new Audio();
@@ -77,6 +77,7 @@ export const player = {
     state.track = track;
     state.error = null;
     state.loading = true;
+    endFade(true);
     audio.preload = "metadata";
     audio.src = track.src;
     if (at) {
@@ -110,7 +111,7 @@ export const player = {
     try { sessionStorage.removeItem("yh-player"); } catch { /* ignore */ }
     emit("change");
   },
-  setVolume(v) { audio.volume = Math.min(1, Math.max(0, v)); },
+  setVolume(v) { userVolume = audio.volume = Math.min(1, Math.max(0, v)); },
   refreshLabels() { render(); },
 };
 
@@ -139,6 +140,29 @@ audio.addEventListener("timeupdate", () => {
   emit("time");
   if (Date.now() - lastPersist > 4000) { lastPersist = Date.now(); persist(); }
 });
+
+
+/* A preview is a clip cut from the published track. So that it does not stop abruptly, the
+   player turns its own volume down over the last seconds; the file itself is untouched. */
+let userVolume = 1;
+let fadeRaf = 0;
+const FADE = 2.5;
+function endFade(restore) {
+  cancelAnimationFrame(fadeRaf);
+  fadeRaf = 0;
+  if (restore) audio.volume = userVolume;
+}
+function fadeStep() {
+  const left = (audio.duration || 0) - audio.currentTime;
+  audio.volume = userVolume * Math.max(0, Math.min(1, left / FADE));
+  fadeRaf = audio.paused ? 0 : requestAnimationFrame(fadeStep);
+}
+audio.addEventListener("timeupdate", () => {
+  if (!state.track?.preview || fadeRaf || audio.paused) return;
+  if (isFinite(audio.duration) && audio.duration - audio.currentTime <= FADE) fadeRaf = requestAnimationFrame(fadeStep);
+});
+audio.addEventListener("seeked", () => { if (audio.duration - audio.currentTime > FADE) endFade(true); });
+audio.addEventListener("ended", () => endFade(true));
 
 /* ---------------------------------------------------------------- user interface */
 function show() {

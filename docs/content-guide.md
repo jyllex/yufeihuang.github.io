@@ -57,6 +57,9 @@ hyphens; never change it once published — add the old address to `legacy` if y
 - Notation fragment: `python3 _build/tools/score_fragment.py s/score.pdf PAGE x0 y0 x1 y1 media/fragments/name.png`
   (fractions of the page). Only from the owner's own engraved scores.
 - Recordings are played exactly as supplied. Check permission before publishing.
+- Released popular music: only previews go on the site (see AGENTS.md). Cut one with
+  `ffmpeg -i full.mp3 -t 60 -map 0:a -c copy -map_metadata 0 media/audio/previews/<release>/<track>.mp3`
+  and give the recording `"durationSeconds": 60, "previewOf": <full length in seconds>`.
 - `streaming`: release pages on streaming services, shown as "Listen on" buttons. `service`
   is one of `apple`, `spotify`, `deezer`, `netease`; copy the address from the service's own
   album page (Apple Music links without a country, e.g. `https://music.apple.com/album/ID`).
