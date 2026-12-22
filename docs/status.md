@@ -174,3 +174,12 @@ Higurashi as 2025; NetEase's listing is dated 30 April 2023, matching the 2023 o
   font object), so every renderer drew it without noteheads or clefs. The previews and the
   fragment were made from a repaired copy with the font embedded; the owner's own PDF is
   unchanged and should be re-exported with fonts embedded before it is sent to anyone.
+
+## Popular-music audio (22 Dec 2026)
+
+The site plays only previews of Lullabies for Nini and Despair by Charm (the first minute, or
+half a short track), cut from the published MP3s without re-encoding; Four Pieces for Piano
+uses the same previews. Full tracks are only on the streaming services. The full MP3s were
+removed from the repository's whole history (git filter-repo, force-pushed 22 Dec 2026).
+GitHub can still serve them through the old commit addresses until GitHub Support purges its
+cached copies; the owner has to file that request. The 404 page now works at any depth.

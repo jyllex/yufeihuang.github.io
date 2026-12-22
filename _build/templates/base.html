@@ -2,7 +2,8 @@
 <html lang="{{ p.html_lang }}" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% if p.kind == "404" %}{# shown at any depth (e.g. /media/audio/old.mp3), so relative links must resolve from the site root #}<base href="/">
+{% endif %}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ p.full_title }}</title>
 {% if b.preview %}<meta name="claude:search" content="Private preview of a composer’s personal website: works catalogue with filters, concert list, calendar and poster views, a persistent audio player, a PDF score viewer and an interactive pitch spiral for one string quartet. Set like a printed music publication: cream paper, Bodoni and Garamond type, fine rules, one burgundy accent, with a warm dark mode. Also a music portfolio or concert listings site in English, Japanese and Chinese.">
 {% endif %}<meta name="description" content="{{ p.description }}">
