@@ -16,6 +16,7 @@ REPO = Path(__file__).resolve().parents[2]
 FONTS = REPO / "_build" / ".cache" / "fonts"
 WIDTH = 1600
 INK = (120, 59, 56)          # burgundy from the site palette
+EMAIL = json.loads((REPO / "_build" / "content" / "site.json").read_text())["email"]
 
 
 def font(name, size, wght=None):
@@ -43,7 +44,7 @@ def mark(page_img, page_no, total):
         layer.alpha_composite(tile, (int(-w * .55), int(k * step - tile.height * .35)))
     # a quiet line at the foot of the page
     small = font("IBMPlexMono-Regular.ttf", int(w * .0125))
-    note = f"Preview — page {page_no} of {total}   ·   full score on request: info@yufeihuang.art"
+    note = f"Preview — page {page_no} of {total}   ·   full score on request: {EMAIL}"
     tw = d.textlength(note, font=small)
     d.rectangle([0, h - int(w * .032), w, h], fill=(245, 241, 232, 235))
     d.text(((w - tw) / 2, h - int(w * .026)), note, font=small, fill=INK + (255,))

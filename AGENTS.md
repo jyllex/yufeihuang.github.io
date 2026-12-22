@@ -64,6 +64,9 @@ A carefully typeset printed music publication that happens to contain interactiv
   into `media/score-previews/<slug>/`; the build refuses a `file` on an original work's score.
   The full PDFs live only on the owner's computer. Old `/s/<slug>.pdf` addresses lead to the
   work page (404 page script).
+- The public contact address is yh.musicworks@gmail.com (owner, 22 Dec 2026), set once in
+  `_build/content/site.json` (`email`); the score-preview watermark reads it from there too.
+  Show no other address of the owner's.
 - Released popular music is never on the site in full (owner, 22 Dec 2026). Each track is a
   preview: the first minute, or half the track if shorter, cut from the published MP3 with
   `ffmpeg -t N -c copy` (no re-encoding, nothing else changed), in
