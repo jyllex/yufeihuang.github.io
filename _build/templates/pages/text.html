@@ -3,7 +3,7 @@
 {% set w = S.work_by_id.get(t.work) if t.work else None %}
 <article class="text-page">
   <header class="wrap narrow text-head">
-    <p class="running-head">{% if w %}<a href="{{ p.work_url(w) }}">{{ w.title.original }}</a>{% else %}<a href="{{ p.href('/works/') }}">{{ p.t('nav.works') }}</a>{% endif %}<span class="rh-cat">{{ p.date_short(t.date) }}</span></p>
+    <p class="running-head"><a href="{{ p.href('/writing/') }}">{{ p.t('nav.writing') }}</a>{% if w %}<a href="{{ p.work_url(w) }}">{{ w.title.original }}</a>{% endif %}<span class="rh-cat">{{ p.date_short(t.date) }}</span></p>
     <h1 class="page-title" lang="{{ p.html_lang_of(t.lang) }}">{{ t.title[t.lang] }}</h1>
     {% if t.lang != p.lang %}<p class="quiet small">{{ p.t('work.noteFallback', language=p.lang_name(t.lang)) }}</p>{% endif %}
   </header>

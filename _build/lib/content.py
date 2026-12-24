@@ -48,6 +48,8 @@ class LocalJSONSource:
             "works": [self._read(p) | {"_file": p.name} for p in sorted((r / "works").glob("*.json"))],
             "concerts": [self._read(p) | {"_file": p.name} for p in sorted((r / "concerts").glob("*.json"))],
             "texts": [self._read(p) | {"_file": p.name} for p in sorted((r / "texts").glob("*.json"))],
+            "seasons": [self._read(p) | {"_file": p.name} for p in sorted((r / "seasons").glob("*.json"))],
+            "press": self._read(r / "press.json") if (r / "press.json").exists() else None,
             "recordings": [], "sync": {},
             "guitar": self._read(r / "guitar.json")["arrangements"] if (r / "guitar.json").exists() else [],
             "guitar_scores_public": self._read(r / "guitar.json").get("scoresPublic", False) if (r / "guitar.json").exists() else False,
@@ -94,11 +96,12 @@ class Store:
         self.texts = [t for t in raw["texts"] if self._ok_review(t)]
         self.text_by_slug = {t["slug"]: t for t in self.texts}
         self.news = [n for n in raw["news"] if self._ok_review(n)]
+        self.press = raw["press"] if raw["press"] and self._ok_review(raw["press"]) else None
         self.guitar = [g for g in raw["guitar"] if self._ok_review(g)]
         # Guitar Pro PDFs of the arrangements: linked in preview builds for review, and on the
         # public site only once guitar.json says "scoresPublic": true (the files stay out of git until then).
         self.guitar_scores_public = bool(raw["guitar_scores_public"])
-        self.guitar_scores_linked = self.guitar_scores_public or self.preview
+        self.guitar_scores_linked = self.guitar_scores_public
         self.guitar_groups = [(k, [g for g in self.guitar if g.get("group", "pop") == k]) for k in ("genshin", "game", "jay", "pop")]
         self.guitar_groups = [(k, gs) for k, gs in self.guitar_groups if gs]
         # Tags (owner, Dec 2026): the works page lists every arrangement alphabetically and
@@ -117,6 +120,33 @@ class Store:
         self.guitar_tag_groups = [g for g in self.guitar_tag_groups if g["tags"]]
         self._attach_demo_recordings(raw["recordings"])
         self._derive()
+        self._derive_pages()
+
+    def _derive_pages(self):
+        """Pages drawn from the concerts and works: a run of concerts, and the performers' list."""
+        self.seasons = []
+        for s in self.raw["seasons"]:
+            where = f"seasons/{s['_file']}"
+            for cid in s["concerts"]:
+                if cid not in {c["id"] for c in self.raw["concerts"]}:
+                    self._err(where, f"unknown concert {cid}")
+            if not self._ok_review(s):
+                continue
+            s["_concerts"] = [self.concert_by_id[c] for c in s["concerts"] if c in self.concert_by_id]
+            first, last = (dt.date.fromisoformat(d) for d in s["days"])
+            on = {c["_t"]["start_date"]: c for c in s["_concerts"]}
+            s["_days"] = [(first + dt.timedelta(n), on.get(first + dt.timedelta(n))) for n in range((last - first).days + 1)]
+            s["_upcoming"] = any(not c["_past"] for c in s["_concerts"])
+            if s["_concerts"]:
+                self.seasons.append(s)
+        self.current_season = next((s for s in self.seasons if s["_upcoming"]), None)
+        # length bands for the performers' list; a piece without a duration simply has no band
+        for w in self.works:
+            sec = (w.get("duration") or {}).get("seconds")
+            w["_length"] = None if sec is None else "short" if sec <= 360 else "mid" if sec <= 600 else "long"
+            for x in [w.get("follow", {}).get("track")] + w.get("sounds", []):
+                if x and not (self.repo / x["audio"]).exists():
+                    self._err(f"works/{w['_file']}", f"recording file missing: {x['audio']}")
 
     # ------------------------------------------------------------ publication
     def _ok_review(self, item):

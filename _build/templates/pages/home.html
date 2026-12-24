@@ -16,17 +16,24 @@
       {% endif %}
     </div>
 {%- endset %}
+{%- set nc = S.upcoming()|first %}
+{%- set next_line %}
+    {% if nc %}{% set nw = S.work_by_id.get(nc.performances[0].work) if nc.performances else None %}
+    <p class="hero-next" data-end="{{ nc._t.last.isoformat() }}">{{ p.t('home.next') }}{{ ': ' if p.lang == 'en' else '：' }}<a href="{{ p.href(S.current_season.route) if S.current_season and nc in S.current_season._concerts else p.concert_url(nc) }}">{% if nw %}<span lang="en">{{ nw.title.original }}</span>{{ ', ' if p.lang == 'en' else '　' }}{% endif %}{{ p.date_long(nc._t.start_date, False) }}</a></p>
+    {% endif %}
+{%- endset %}
 <section class="hero-block{{ ' is-wide' if wide else '' }}" aria-labelledby="name">
   {% if not wide %}
   <div class="hero-text">
     {{ name_block }}
     <p class="intro">{{ p.L(home.intro) }}</p>
+    {{ next_line }}
   </div>
   {% endif %}
   {% if home.visual.kind == 'photo' %}
   <figure class="hero-photo"{% if home.visual.focus %} style="--focus: {{ home.visual.focus }}"{% endif %}>
     {{ p.picture(home.visual.file, p.text(home.visual.alt), sizes=('100vw' if wide else '(min-width: 900px) 50vw, 100vw'), widths=((800, 1400, 2000, 2800) if wide else (600, 900, 1200, 1800)), lazy=False, fetch_high=True, ratio=False) }}
-    {% if wide %}<div class="hero-mark">{{ name_block }}<p class="intro">{{ p.L(home.intro) }}</p></div>{% endif %}
+    {% if wide %}<div class="hero-mark">{{ name_block }}<p class="intro">{{ p.L(home.intro) }}</p>{{ next_line }}</div>{% endif %}
   </figure>
   {% endif %}
 </section>
@@ -40,7 +47,7 @@
   <div class="wrap">
     <header class="block-head">
       <h2 id="h-concerts" class="block-title">{{ p.t('home.concerts') }}</h2>
-      <p class="block-aside">{% if not up %}<span class="quiet">{{ p.t('concerts.none') }}</span>{% endif %}<a href="{{ p.href('/concerts/') }}">{{ p.t('home.allConcerts') }}</a></p>
+      <p class="block-aside">{% if S.current_season %}<a href="{{ p.href(S.current_season.route) }}">{{ p.L(S.current_season.short) }}</a>{% endif %}{% if not up %}<span class="quiet">{{ p.t('concerts.none') }}</span>{% endif %}<a href="{{ p.href('/concerts/') }}">{{ p.t('home.allConcerts') }}</a></p>
     </header>
     <ol class="ccards">
       {% for c in cards %}{{ concert_card(p, c) }}{% endfor %}

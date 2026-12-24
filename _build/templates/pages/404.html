@@ -10,6 +10,8 @@
 /* /en/… was never a real address: send it to the same page without the prefix. */
 (function(){var p=location.pathname;if(/^\/en(\/|$)/.test(p)){location.replace(p.replace(/^\/en/,'')||'/');}
 /* the old /s/<work>.pdf score files are no longer online: go to the work's page, where its preview pages are */
-var m=p.match(/^\/s\/([a-z0-9-]+)\.pdf$/);if(m){location.replace('/works/'+m[1]+'/#score');}})();
+var m=p.match(/^\/s\/([a-z0-9-]+)\.pdf$/);if(m){location.replace('/works/'+m[1]+'/#score');}
+/* guitar arrangement PDFs (offline since Dec 2026): go to the list, where the videos are linked */
+if(/^\/media\/scores\/guitar\//.test(p)){location.replace('/works/#guitar');}})();
 </script>
 {% endblock %}

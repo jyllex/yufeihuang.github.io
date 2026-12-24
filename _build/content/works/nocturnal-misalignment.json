@@ -34,7 +34,7 @@
   "source": "Title, instrumentation (contrabass, 5 strings), 2026, ca. 6′ and the programme note (EN/JA) from the score's front matter, 00_yh7_publish.pdf. The score itself is not published on the site. Owner, 20 Dec 2026: the only work with no free score or recording on the site.",
   "moduleIdea": "Three timelines drifting in and out of alignment around 03:47 (brief §12.3). Not started.",
   "review": "approved",
-  "updated": "2026-12-20",
+  "updated": "2026-12-25",
   "genre": "classical",
   "notes": {
     "en": "The body’s biological rhythms have fallen out of alignment, and the clock already reads 03:47. Sleep has still not arrived. The room is motionless, yet the body continues to pulse, breathe, tense, twitch, count, and turn over.\n\n*Nocturnal Misalignment* listens to insomnia from within this restless body. Rather than sustaining a single nocturnal atmosphere, the piece moves through a succession of physical states, each carrying a different pattern of breath, pulse, muscular tension, and movement.\n\nTo embody the abrupt transitions between these phases and their changing bodily rhythms, I employ shifting tempi, elastic metres, overlapping cycles, irregular subdivisions, and sudden changes of density. Breath sounds, key clicks, tapping, and friction extend these processes into physical gesture, allowing the trio to behave like a single restless body whose internal systems repeatedly approach alignment and then slip apart. The music follows the body as it moves between conscious control, involuntary response, and the unstable approach of sleep.",
@@ -72,5 +72,10 @@
       "id": "s-nocturnal-misalignment",
       "visibility": "public"
     }
-  ]
+  ],
+  "selection": {
+    "en": "Finalist, 43rd JSCM Composer Award (現音作曲新人賞), 2026",
+    "ja": "第43回現音作曲新人賞 本選入選（2026年）",
+    "zh": "第43届日本现代音乐协会作曲新人奖 决赛入围（2026年）"
+  }
 }

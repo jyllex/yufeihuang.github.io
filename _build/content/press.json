@@ -1,0 +1,40 @@
+{
+  "_about": "The press page. Facts only from the concert, work and award files. Third person; no pronouns for the owner in English.",
+  "review": "approved",
+  "short": {
+    "en": "Yufei Huang (黄昱斐) is a composer studying at Toho Gakuen School of Music in Tokyo. Recent pieces include Visceral Mechanics, first performed at Suntory Hall in August 2026, and Nocturnal Misalignment // 03:47 AM, a finalist in the 43rd JSCM Composer Award.",
+    "ja": "黄昱斐（コウ・イクヒ）。桐朋学園大学で作曲を学ぶ。近作に、2026年8月サントリーホールで初演された《Visceral Mechanics》、第43回現音作曲新人賞本選入選作《Nocturnal Misalignment // 03:47 AM》など。",
+    "zh": "黄昱斐，现于日本桐朋学园大学学习作曲。近作包括 2026 年 8 月在三得利音乐厅首演的《Visceral Mechanics》，以及入围第43届日本现代音乐协会作曲新人奖决赛的《Nocturnal Misalignment // 03:47 AM》。"
+  },
+  "long": {
+    "en": "Yufei Huang (黄昱斐) is a composer studying at Toho Gakuen School of Music in Tokyo.\n\nVisceral Mechanics for string trio was one of three pieces selected for the composition workshop of the Suntory Hall Summer Festival 2026 and won Second Prize at the 41st All Japan Composers Competition, where The Fourfold Prison for flute and piano received the Jury Prize. Nocturnal Misalignment // 03:47 AM was a finalist in the 43rd JSCM Composer Award.\n\nThree works will be performed for the first time in March 2027: STUMME SCHWESTER by Ensemble Contemporary α, À L’ÉCOUTE by Mariko Fukushi and Kaori Ohsuga, and The Pipes of Heaven and Earth by Kei Kondo.\n\nHuang also writes music for piano and guitar, released as Lullabies for Nini, Despair by Charm and Higurashi.",
+    "ja": "黄昱斐（コウ・イクヒ）。桐朋学園大学で作曲を学ぶ。\n\n弦楽三重奏のための《Visceral Mechanics》は、サントリーホール サマーフェスティバル 2026 の作曲ワークショップに選ばれた3作品のひとつ。同作は第41回全日本作曲家コンクール第2位、フルートとピアノのための《The Fourfold Prison》は同コンクール審査員賞を受賞。《Nocturnal Misalignment // 03:47 AM》は第43回現音作曲新人賞本選入選。\n\n2027年3月には、《STUMME SCHWESTER》（アンサンブル・コンテンポラリーα）、《À L’ÉCOUTE》（福士マリ子、大須賀かおり）、《The Pipes of Heaven and Earth》（近藤圭）の3作品が初演される。\n\nピアノやギターのための音楽も書き、《Lullabies for Nini》《Despair by Charm》《ひぐらし》をリリースしている。",
+    "zh": "黄昱斐，现于日本桐朋学园大学学习作曲。\n\n弦乐三重奏《Visceral Mechanics》是三得利音乐厅夏季音乐节 2026 作曲工作坊入选的三部作品之一，并获第41届全日本作曲家比赛第二名；长笛与钢琴作品《The Fourfold Prison》在同一比赛中获评审奖。《Nocturnal Misalignment // 03:47 AM》入围第43届日本现代音乐协会作曲新人奖决赛。\n\n2027 年 3 月将有三部作品首演：《STUMME SCHWESTER》（Ensemble Contemporary α）、《À L’ÉCOUTE》（福士マリ子、大须贺かおり）与《The Pipes of Heaven and Earth》（近藤圭）。\n\n此外也创作钢琴与吉他音乐，已发行《Lullabies for Nini》《Despair by Charm》和《Higurashi》。"
+  },
+  "photos": [
+    {
+      "file": "media/img/portrait-piano.jpg",
+      "alt": {
+        "en": "Yufei Huang at a piano, chin resting on one hand",
+        "ja": "ピアノの前で頬杖をつく黄昱斐",
+        "zh": "坐在钢琴前托着下巴的黄昱斐"
+      }
+    },
+    {
+      "file": "media/img/portrait-harbour.jpg",
+      "alt": {
+        "en": "Yufei Huang on a bench in a harbour park, a white ship behind",
+        "ja": "港の公園のベンチに座る黄昱斐、背後に白い船",
+        "zh": "坐在港口公园长椅上的黄昱斐，身后是一艘白色的船"
+      }
+    }
+  ],
+  "quotes": [
+    {
+      "text": "very finely written",
+      "who": "Motoki Oshima",
+      "work": "w-visceral-mechanics",
+      "text_ref": "visceral-mechanics-premiere-thoughts"
+    }
+  ]
+}

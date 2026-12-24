@@ -16,5 +16,8 @@
   },
   "review": "approved",
   "body": "visceral-mechanics-premiere-thoughts.html",
-  "source": "Diary post from the old site, kept at its original address."
+  "source": "Diary post from the old site, kept at its original address.",
+  "lede": {
+    "en": "This started at the end of May, when I submitted Visceral Mechanics to the Suntory Hall Summer Festival composition workshop. Thirteen pieces were submitted, and three were selected."
+  }
 }

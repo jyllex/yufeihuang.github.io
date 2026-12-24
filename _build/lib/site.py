@@ -256,6 +256,10 @@ class Page:
         info = self.b.images.get(rel, widths)
         return info["w"] > info["h"]
 
+    def image_size(self, rel):
+        info = self.b.images.get(rel, (480, 960))
+        return f"{info['w']} × {info['h']}"
+
     def image_at(self, rel, widths, keep_png=False, want=1400):
         """One fixed-size copy of an image (webp), for pages that draw it themselves."""
         info = self.b.images.get(rel, widths, keep_png)

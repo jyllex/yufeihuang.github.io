@@ -2,6 +2,24 @@
 
 `main` is live at www.yufeihuang.art since December 2026; `redesign` is where work happens.
 
+## Changes of 25 December 2026, second round (live since 25 Dec 2026, approved by the owner)
+
+- New pages in three languages: /march-2027/, /writing/, /performers/, /press/ (AGENTS.md §3b).
+- Visceral Mechanics: sounds when struck, and an excerpt that marks the current bar in the preview.
+- Awards list on About is public; Nocturnal Misalignment and Visceral Mechanics state their selections.
+- Home: "Composer, Tokyo" and the next concert. No music on the home page (owner).
+- Guitar arrangement PDFs taken off the site and out of the repository (still in its history, and
+  on the owner's computer). Old PDF addresses lead to the guitar list.
+- `/blog/` now leads to /writing/; the essay keeps its address.
+- Fixed: a build on a fresh clone failed because the link-preview images needed fonts that had not
+  been fetched yet; quiet text on tinted blocks was just under 4.5:1; pieces.js left observers
+  behind after a page change.
+
+Live, but still to check with the owner: the drafted texts (biographies, the three March blurbs, captions of the
+four sounds, all Japanese and Chinese), and the bar times in `follow`. The full Visceral Mechanics
+recording on the site begins with about 40 s of tuning; the music starts at about 0:42.
+French Genshin titles (e.g. "Le Souvenir avec le crepuscule") follow the source without accents.
+
 ## Changes of 25 December 2026
 
 - New work: À L’ÉCOUTE for bassoon and piano (selected by the JSCM), with its own mechanism.
@@ -9,11 +27,11 @@
   pages are used. Until an official flyer exists a concert gets a poster made of type
   (`type_poster` in `partials/macros.html`); add `flyer` to its JSON and the flyer replaces it.
 
-## 25 December 2026: rehearsal times (branch `rehearsals`)
+## 25 December 2026: rehearsal times
 
 - New private pages where performers mark when and where (Sengawa, Chofu) they are free, and the
-  owner sees everyone's times, the stretches they share, and sets rehearsals. Needs its storage
-  script deployed once (docs/rehearsals.md) before it opens.
+  owner sees everyone's times, the stretches they share, and sets rehearsals. The storage
+  script runs in the owner's yh.musicworks Google account (project "Rehearsal times", 25 Dec 2026).
 - The menu button no longer breaks onto two lines on phones in Japanese.
 
 ## Changes of 20 December 2026, third round

@@ -8,9 +8,9 @@
  *  - the catalogue filters, concert views, score viewer and composition modules, each
  *    loaded only on the pages that use them.
  */
-import { player, initPlayerUI, trackFromElement } from "./player.js?v=7f3bc63f1e";
-import { initRouter } from "./router.js?v=7f3bc63f1e";
-import { mountMech, initDeck } from "./mech.js?v=7f3bc63f1e";
+import { player, initPlayerUI, trackFromElement } from "./player.js?v=04ddeca26f";
+import { initRouter } from "./router.js?v=04ddeca26f";
+import { mountMech, initDeck } from "./mech.js?v=04ddeca26f";
 
 const BASE = new URL("../../", import.meta.url);      // the site root, wherever it is served
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -231,6 +231,7 @@ function dropEndedEvents(root) {
   // The site is rebuilt from time to time; until then, events that have ended are taken out
   // of "upcoming" lists here so a stale page never advertises a past concert.
   const now = Date.now();
+  root.querySelectorAll(".hero-next[data-end]").forEach((el) => { el.hidden = Date.parse(el.dataset.end) < now; });
   root.querySelectorAll("#view-list .ccards:not(.is-history) [data-end], .live-concerts [data-end]").forEach((el) => {
     if (Date.parse(el.dataset.end) < now) el.closest("li, article").hidden = true;
   });
@@ -247,14 +248,15 @@ function addNativeShare(root) {
 }
 
 const lazy = {
-  catalogue: () => import("./catalogue.js?v=7f3bc63f1e"),
-  concerts: () => import("./concerts.js?v=7f3bc63f1e"),
-  "score-preview": () => import("./score-preview.js?v=7f3bc63f1e"),
-  piece: () => import("./pieces.js?v=7f3bc63f1e"),
-  "guitar-tags": () => import("./guitar-tags.js?v=7f3bc63f1e"),
-  module: () => import("./modules.js?v=7f3bc63f1e"),
-  rehearsals: () => import("./rehearsals.js?v=7f3bc63f1e"),
-  "rehearsals-manage": () => import("./rehearsals-manage.js?v=7f3bc63f1e"),
+  catalogue: () => import("./catalogue.js?v=04ddeca26f"),
+  concerts: () => import("./concerts.js?v=04ddeca26f"),
+  "score-preview": () => import("./score-preview.js?v=04ddeca26f"),
+  piece: () => import("./pieces.js?v=04ddeca26f"),
+  follow: () => import("./follow.js?v=04ddeca26f"),
+  "guitar-tags": () => import("./guitar-tags.js?v=04ddeca26f"),
+  module: () => import("./modules.js?v=04ddeca26f"),
+  rehearsals: () => import("./rehearsals.js?v=04ddeca26f"),
+  "rehearsals-manage": () => import("./rehearsals-manage.js?v=04ddeca26f"),
 };
 async function mountComponents(root) {
   initModes(root);

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import track_row with context %}
+{% block main %}
+{% set works = S.works_in_genre('classical') %}
+<div class="wrap page-head">
+  <h1 class="page-title">{{ p.t('performers.title') }}</h1>
+  <p class="lede">{{ p.t('performers.intro') }}</p>
+</div>
+
+{# the same tag filter as the guitar list (guitar-tags.js); without JavaScript every piece shows #}
+<div class="wrap" data-component="guitar-tags" data-keep-order
+     data-shown="{{ p.t('performers.shown', n='{n}', total=works|length) }}" data-all="{{ p.t('works.count', n=works|length) }}">
+  {% set used = [] %}{% for w in works %}{% for x in w.players %}{% if x.instrument not in used %}{% set _ = used.append(x.instrument) %}{% endif %}{% endfor %}{% endfor %}
+  <div class="gtags" hidden>
+    <div class="gtag-group" role="group" aria-labelledby="pf-ins">
+      <span class="gtag-label" id="pf-ins">{{ p.t('performers.instruments') }}</span>
+      <ul class="gtag-list">{% for i in S.raw.instruments|sort(attribute='order') if i.id in used %}<li><button type="button" class="gtag" data-tag="{{ i.id }}" aria-pressed="false">{{ i.name[p.lang] }} <span class="gtag-n"></span></button></li>{% endfor %}</ul>
+    </div>
+    <div class="gtag-group" role="group" aria-labelledby="pf-len">
+      <span class="gtag-label" id="pf-len">{{ p.t('performers.length') }}</span>
+      <ul class="gtag-list">{% for k in ('short', 'mid', 'long') %}<li><button type="button" class="gtag" data-tag="len-{{ k }}" aria-pressed="false">{{ p.t('performers.len.' ~ k) }} <span class="gtag-n"></span></button></li>{% endfor %}</ul>
+    </div>
+    <p class="gtags-status"><span class="gtags-count" aria-live="polite">{{ p.t('works.count', n=works|length) }}</span>
+      <button type="button" class="gtags-clear link-button" hidden>{{ p.t('guitar.tags.clear') }}</button></p>
+  </div>
+  <ol class="pf-list" data-guitar-list>
+    {% for w in works %}
+    <li class="pf-row" data-tags="{{ w.players|map(attribute='instrument')|join(' ') }}{% if w._length %} len-{{ w._length }}{% endif %}">
+      <span class="pf-title"><a href="{{ p.work_url(w) }}">{{ p.work_title(w) }}</a><span class="pf-for">{{ p.instrumentation(w) }}</span></span>
+      <span class="pf-dur">{{ p.dur(w) or '' }}</span>
+      <span class="pf-links">{% if w._has_score %}<a href="{{ p.href('/works/' ~ w.slug ~ '/', frag='score') }}" aria-label="{{ p.t('performers.pages') }}: {{ w.title.original }}">{{ p.t('performers.pages') }}</a>{% endif %}<a href="{{ p.mailto(p.t('work.requestSubject', title=w.title.original)) }}" aria-label="{{ p.t('performers.ask') }}: {{ w.title.original }}">{{ p.t('performers.ask') }}</a></span>
+    </li>
+    {% endfor %}
+  </ol>
+</div>
+
+{% for w in works if w.sounds %}
+<section class="block block-tint pf-sounds" aria-labelledby="h-sounds">
+  <div class="wrap">
+    <h2 id="h-sounds" class="block-title">{{ p.t('performers.sounds') }}</h2>
+    <p class="pf-sounds-intro">{{ p.t('performers.soundsIntro') }}</p>
+    {# each passage with the bars it is written in, cut from the preview pages #}
+    <ol class="pf-sound-list">
+      {% for x in w.sounds %}{% set bars %}<div class="pf-bars">{{ p.picture(x.image, w.title.original ~ ', ' ~ p.text(x.label), sizes='(min-width: 900px) 520px, 88vw', widths=(480, 1080)) }}</div>{% endset %}{{ track_row(p, w, x, x.text, bars) }}{% endfor %}
+    </ol>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

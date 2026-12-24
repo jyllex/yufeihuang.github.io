@@ -1,0 +1,47 @@
+{
+  "_about": "A shareable page for a run of concerts. Dates, places, performers and links come from the concert files; 'blurbs' are short versions of the owner's programme notes.",
+  "id": "season-2027-03",
+  "route": "/march-2027/",
+  "review": "approved",
+  "title": {
+    "en": "Three premières in March",
+    "ja": "3月、三つの初演",
+    "zh": "三月的三场首演"
+  },
+  "short": {
+    "en": "Three premières in March",
+    "ja": "3月の三つの初演",
+    "zh": "三月的三场首演"
+  },
+  "intro": {
+    "en": "Three of my pieces will be played for the first time between 18 and 25 March 2027, two in Tokyo and one in Toyonaka, Osaka.",
+    "ja": "2027年3月18日から25日にかけて、私の三つの作品が初演されます。二つは東京、一つは大阪・豊中です。",
+    "zh": "2027 年 3 月 18 日至 25 日，我的三部作品将首次上演：两场在东京，一场在大阪丰中。"
+  },
+  "days": [
+    "2027-03-18",
+    "2027-03-25"
+  ],
+  "concerts": [
+    "c-2027-03-18-ec-alpha",
+    "c-2027-03-19-fukushi",
+    "c-2027-03-25-kondo"
+  ],
+  "blurbs": {
+    "c-2027-03-18-ec-alpha": {
+      "en": "A tribute to Thomas Mann’s The Magic Mountain. The “silent sister” is the sanatorium’s thermometer without a scale, and the piano takes its part. The wind players leave their chairs one after another and play into its strings.",
+      "ja": "トーマス・マン『魔の山』へのオマージュ。〈物言わぬ看護婦〉とは療養所の目盛りのない体温計のことで、ピアノがその役を担います。管楽器奏者は一人ずつ席を立ち、ピアノの弦に向かって吹きます。",
+      "zh": "向托马斯·曼《魔山》致敬。“沉默的护士”是疗养院里没有刻度的体温计，由钢琴来扮演。管乐演奏者依次离开座位，对着琴弦吹奏。"
+    },
+    "c-2027-03-19-fukushi": {
+      "en": "The piano’s dampers are raised and the bassoon plays close to the open instrument. The strings that share its partials begin to sound by themselves, and the pianist catches a few of them.",
+      "ja": "ダンパーを上げたピアノのそばで、ファゴットが低い音を吹きます。倍音を共有する弦がひとりでに鳴り始め、ピアニストがそのいくつかを捕まえます。",
+      "zh": "钢琴抬起制音器，大管靠近敞开的琴身吹奏。与它共享泛音的琴弦会自行振响，钢琴家留住其中几根。"
+    },
+    "c-2027-03-25-kondo": {
+      "en": "The title comes from Zhuang Zhou: wind passes through the hollows of trees, and each hollow gives it a different voice. Here it happens inside one horn, while the thumb crosses slowly between its F and B♭ sides.",
+      "ja": "題名は『荘子』の斉物論から。風が木々のうろを吹き抜けると、うろごとに異なる声で鳴ります。それを一本のホルンの中で、F管とB♭管をゆっくり切り替えながら行います。",
+      "zh": "标题出自庄子《齐物论》：风穿过树木的孔窍，每个孔窍发出不同的声音。这里它发生在一支圆号之内，拇指在 F 管与 B♭ 管之间缓慢切换。"
+    }
+  }
+}

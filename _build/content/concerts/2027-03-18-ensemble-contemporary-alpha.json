@@ -34,6 +34,10 @@
   "status": "confirmed",
   "visibility": "public",
   "review": "approved",
-  "source": "Date, time, venue and title: the ensemble's public call for works 2027 page (checked 25 Dec 2026). Flyer, tickets and the rest of the programme not published yet; add them when they are.",
-  "updated": "2026-12-25"
+  "source": "Date, time, venue and title: the ensemble's public call for works 2027 page (checked 25 Dec 2026). Flyer, tickets and the rest of the programme not published yet; add them when they are. Programme: the same page (checked 25 Dec 2026), composers and titles as printed there; it lists 'one selected work from this call' for STUMME SCHWESTER.",
+  "updated": "2026-12-25",
+  "programme": {
+    "en": "<ja>斉木由美：Esprit brisé</ja> (2025), 2 pianos\n<ja>金子仁美：呼吸VI～人体のメカニズム</ja> (2009/2021), percussion and cello\n<ja>鷹羽弘晃：ガンマ・コレクション for two instruments</ja> (2021), clarinet and bassoon\n<ja>我妻英：アンサンブル・コンテンポラリーα委嘱作品（世界初演）</ja>, violin, viola and cello\n<ja>西村朗：オーボエと室内管弦楽のための協奏曲《迦楼羅》</ja> (2000), oboe solo and chamber orchestra\nYufei Huang: *STUMME SCHWESTER*, world première\n\nThe order hasn’t been fixed yet.",
+    "ja": "斉木由美：Esprit brisé（2025） 2台ピアノ\n金子仁美：呼吸VI～人体のメカニズム（2009/2021） 打楽器、チェロ\n鷹羽弘晃：ガンマ・コレクション for two instruments（2021） クラリネット、ファゴット\n我妻英：アンサンブル・コンテンポラリーα委嘱作品（世界初演） ヴァイオリン、ヴィオラ、チェロ\n西村朗：オーボエと室内管弦楽のための協奏曲《迦楼羅》（2000） オーボエ独奏、室内管弦楽\n黄昱斐：STUMME SCHWESTER（世界初演）\n\n曲順は未定です。"
+  }
 }

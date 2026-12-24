@@ -55,10 +55,11 @@ A carefully typeset printed music publication that happens to contain interactiv
   from `tagGroups` — game, composer or singer, genre, players. Tag only what the credit line
   says; never guess a genre or a tie-in.
   Guitar arrangement PDFs come from Guitar Pro 8 itself (stylesheet `yh_guitar_arrangement`,
-  File > Export > PDF); never re-engrave them with another tool. Owner's rule (21 Dec 2026):
-  every guitar arrangement is free — each links its PDF in `media/scores/guitar/<slug>.pdf`;
-  no MyMusicSheet links (the owner is taking those listings down). Every arrangement is
-  credited to Yufei Huang.
+  File > Export > PDF); never re-engrave them with another tool. Owner's rule (25 Dec 2026,
+  replaces "every arrangement is free"): no arrangement PDFs on the site until permission to
+  arrange has been checked; each row links its performance video where one exists
+  (`scoresPublic` in `guitar.json`; `media/scores/guitar/` is in `.gitignore`). No MyMusicSheet
+  links. Every arrangement is credited to Yufei Huang.
 - Original works are never published as full PDFs (owner, 21 Dec 2026). A work's score is a
   few watermarked pages (cover + first music pages) made with `_build/tools/score_preview.py`
   into `media/score-previews/<slug>/`; the build refuses a `file` on an original work's score.
@@ -98,13 +99,31 @@ A carefully typeset printed music publication that happens to contain interactiv
   the two albums (Lullabies for Nini, Higurashi) are a record in its sleeve (owner asked for
   vinyl): it slides out, spins when dragged, and a click plays the album through the site
   player, the record turning while it plays. 8 Variations has no mechanism and no fragment
-  (owner's wish). Visceral Mechanics trembles softly, never jerks. No sound of their own, keyboard
+  (owner's wish). Visceral Mechanics trembles softly, never jerks. No sound of their own, except Visceral Mechanics
+  (owner, 25 Dec 2026): striking it plays attacks cut from the première recording, with a sound
+  switch, silent while the player plays (`piece-sound.js`). Keyboard
   and touch work, the static image is the fallback, reduced motion shows only the image. The
   one-line instruction is `piece.<kind>` in `content/i18n.json`. These are visual metaphors,
   not statements about the music: never describe them as the piece's meaning.
 - Real material only: engraved scores (cut with `_build/tools/score_fragment.py`), the
   owner's photographs, official flyers. Never draw imitation notation. If nothing real is
   available, use type and white space.
+
+- No music on the home page (owner, 25 Dec 2026): no play button, no player there.
+- The home line is "Composer, Tokyo" with the next concert under it; "might be a composer,
+  mostly procrastinating …" is on About (`motto` in `about.json`).
+
+## 3b. Pages added 25 Dec 2026
+
+- `/march-2027/`: a run of concerts (`content/seasons/*.json`). Dates, places, performers and
+  tickets come from the concert files: add `ticketUrl` or `flyer` there, not here. For the next
+  run, copy the file with a new route.
+- `/writing/`: every text in `content/texts/`, newest first, with its `lede` (the text's own words).
+- `/performers/`: classical works filtered by instrument and length (`guitar-tags.js` with
+  `data-keep-order`), and the short passages in a work's `sounds`.
+- `/press/`: `content/press.json`. Quotes must be real, already published, and name their source.
+- Listen and follow on a work page: `follow` in the work's JSON, `follow.js`. Bar times for
+  Visceral Mechanics were set from the attacks in the recording, not checked by the owner yet.
 
 ## 4. How the site is built
 

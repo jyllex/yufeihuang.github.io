@@ -8,6 +8,8 @@
       <li><a href="mailto:{{ S.site.email }}">{{ S.site.email }}</a></li>
       {% for s in S.site.social %}<li><a href="{{ s.href }}" rel="me noopener">{{ p.L(s.labelLong) if s.labelLong else s.label }}</a></li>
       {% endfor %}
+      <li><a href="{{ p.href('/performers/') }}">{{ p.t('performers.title') }}</a></li>
+      {% if S.press %}<li><a href="{{ p.href('/press/') }}">{{ p.t('press.title') }}</a></li>{% endif %}
       <li><a href="{{ p.href('/concerts/subscribe/') }}">{{ p.t('footer.subscribe') }}</a></li>
     </ul>
     <div class="colophon-prefs">
