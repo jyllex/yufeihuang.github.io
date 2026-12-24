@@ -129,7 +129,7 @@ const EFFECTS = {
      breaks into shards that fall and pile up; strike again and they are drawn back into place. */
   shatter(a) {
     const IMG_H = () => a.W * a.img.naturalHeight / a.img.naturalWidth;
-    let shards = [], broken = false, back = 0, hover = null, press = 0, t = 0;
+    let shards = [], broken = false, back = 1, hover = null, press = 0, t = 0;   // back = 1: whole, no cracks drawn
     function build() {
       shards = [];
       const cols = 11, rows = 4, w = a.W / cols, h = IMG_H() / rows;

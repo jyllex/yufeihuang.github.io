@@ -8,7 +8,7 @@
  * Canvas drawing is JavaScript by necessity: every frame depends on pointer position and
  * simple physics. Frames run only while something moves and the stage is on screen.
  */
-import { makeSound } from "./piece-sound.js?v=8972f544d5";
+import { makeSound } from "./piece-sound.js?v=f49753d8d4";
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -129,7 +129,7 @@ const EFFECTS = {
      breaks into shards that fall and pile up; strike again and they are drawn back into place. */
   shatter(a) {
     const IMG_H = () => a.W * a.img.naturalHeight / a.img.naturalWidth;
-    let shards = [], broken = false, back = 0, hover = null, press = 0, t = 0;
+    let shards = [], broken = false, back = 1, hover = null, press = 0, t = 0;   // back = 1: whole, no cracks drawn
     function build() {
       shards = [];
       const cols = 11, rows = 4, w = a.W / cols, h = IMG_H() / rows;

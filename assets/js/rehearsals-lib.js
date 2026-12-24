@@ -47,7 +47,7 @@ export function connect(D) {
   return async function api(a, body = {}) {
     let out;
     if (D.demo) {
-      demo ??= import(new URL("rehearsals-demo.js?v=8972f544d5", import.meta.url));
+      demo ??= import(new URL("rehearsals-demo.js?v=f49753d8d4", import.meta.url));
       out = await (await demo).call({ a, ...body });
     } else {
       if (!D.endpoint) throw Object.assign(new Error("closed"), { code: "closed" });

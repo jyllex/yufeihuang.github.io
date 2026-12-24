@@ -10,6 +10,7 @@
 - The tuning (first 40.5 s) is cut off the full Visceral Mechanics recording (owner), which is now
   8:06, as `visceral-mechanics-premiere.mp3`.
 - Directions and Share menus ran off the right edge on phones.
+- Crack lines flashed over the Visceral Mechanics score while the page loaded.
 - The scroll dial stayed when a wide window was made narrow. The "listen" link on /live/ had no
   target. Low contrast on the 25 March text poster, video buttons and tag counts. Two empty labels
   read out by screen readers on Works.
