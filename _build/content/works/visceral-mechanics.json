@@ -67,7 +67,7 @@
   "source": "Programme note and ca. 8′45″ from the published score (owner's PDF; only watermarked preview pages are public). The old site said 8 min.",
   "moduleIdea": "Three interconnected geometric structures; moving one causes a related change in another (brief §12.5). Not started.",
   "review": "approved",
-  "updated": "2026-12-20",
+  "updated": "2026-12-25",
   "genre": "classical",
   "sortDate": "2026-05-25",
   "recordings": [
@@ -101,6 +101,274 @@
     "zh": "第41届全日本作曲家比赛（东京国际艺术协会） 第二名（2026年）"
   },
   "interaction": {
-    "kind": "shatter"
-  }
+    "kind": "shatter",
+    "sounds": {
+      "_about": "Attacks cut from the premiere recording (4 loud, 12 pizzicati), at their recorded level, with 3 ms / 0.2 s fades; one every 0.9 s in the file.",
+      "src": "media/audio/visceral-mechanics/fragments.mp3",
+      "slot": 0.9,
+      "lead": 0.03,
+      "big": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "small": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  "selections": [
+    {
+      "en": "One of three pieces selected from thirteen for the composition workshop, Suntory Hall Summer Festival 2026",
+      "ja": "サントリーホール サマーフェスティバル 2026 作曲ワークショップ選出（応募13作品中3作品）",
+      "zh": "入选三得利音乐厅夏季音乐节 2026 作曲工作坊（13 部应征作品中选出 3 部）"
+    }
+  ],
+  "follow": {
+    "_about": "Listen and follow: an excerpt of the premiere recording, cut without re-encoding (ffmpeg -c copy) at 2:02.0-3:26.0, and where each bar is heard. t = seconds in the excerpt; x, w, y = fractions of the preview page. Times were set from the attacks in the recording (pizzicati, ffz chords, runs) and are NOT yet checked by the owner; bars 19-21 are the least certain.",
+    "review": "timings not verified by the owner",
+    "track": {
+      "id": "r-visceral-mechanics-letter-a",
+      "audio": "media/audio/visceral-mechanics/visceral-mechanics-excerpt-letter-a.mp3",
+      "durationSeconds": 84,
+      "label": {
+        "en": "From letter A, bars 13–30 and on",
+        "ja": "練習記号Aから（第13〜30小節とその先）",
+        "zh": "从排练号 A 开始（第 13–30 小节及其后）"
+      },
+      "credit": {
+        "en": "Maiko Matsuoka, violin · Sachiko Suda, viola · Aki Kitajima, cello — Blue Rose, Suntory Hall",
+        "ja": "松岡麻衣子（ヴァイオリン）須田祥子（ヴィオラ）北嶋愛季（チェロ）— サントリーホール ブルーローズ",
+        "zh": "松冈麻衣子（小提琴）须田祥子（中提琴）北嶋爱季（大提琴）— 三得利音乐厅 蓝玫瑰厅"
+      }
+    },
+    "also": {
+      "r-visceral-mechanics-suntory": 122.0
+    },
+    "end": 69.2,
+    "pages": [
+      "media/score-previews/visceral-mechanics/p05.jpg",
+      "media/score-previews/visceral-mechanics/p06.jpg",
+      "media/score-previews/visceral-mechanics/p07.jpg"
+    ],
+    "windowHeight": 0.4244,
+    "systems": [
+      {
+        "page": 0,
+        "y": 0.5349,
+        "bars": [
+          {
+            "n": 13,
+            "t": 0.9,
+            "x": 0.4906,
+            "w": 0.1988
+          },
+          {
+            "n": 14,
+            "t": 5.0,
+            "x": 0.6894,
+            "w": 0.2594
+          }
+        ]
+      },
+      {
+        "page": 1,
+        "y": 0.069,
+        "bars": [
+          {
+            "n": 15,
+            "t": 9.0,
+            "x": 0.1062,
+            "w": 0.2069
+          },
+          {
+            "n": 16,
+            "t": 13.0,
+            "x": 0.3131,
+            "w": 0.2325
+          },
+          {
+            "n": 17,
+            "t": 16.45,
+            "x": 0.5456,
+            "w": 0.1956
+          },
+          {
+            "n": 18,
+            "t": 20.1,
+            "x": 0.7412,
+            "w": 0.2075
+          }
+        ]
+      },
+      {
+        "page": 1,
+        "y": 0.5305,
+        "bars": [
+          {
+            "n": 19,
+            "t": 23.6,
+            "x": 0.1062,
+            "w": 0.1969
+          },
+          {
+            "n": 20,
+            "t": 27.7,
+            "x": 0.3031,
+            "w": 0.2075
+          },
+          {
+            "n": 21,
+            "t": 32.6,
+            "x": 0.5106,
+            "w": 0.1894
+          },
+          {
+            "n": 22,
+            "t": 36.5,
+            "x": 0.7,
+            "w": 0.2356
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "y": 0.0548,
+        "bars": [
+          {
+            "n": 23,
+            "t": 40.3,
+            "x": 0.1062,
+            "w": 0.1706
+          },
+          {
+            "n": 24,
+            "t": 42.35,
+            "x": 0.2769,
+            "w": 0.3125
+          },
+          {
+            "n": 25,
+            "t": 46.0,
+            "x": 0.5894,
+            "w": 0.1787
+          },
+          {
+            "n": 26,
+            "t": 49.85,
+            "x": 0.7681,
+            "w": 0.1806
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "y": 0.5287,
+        "bars": [
+          {
+            "n": 27,
+            "t": 53.3,
+            "x": 0.1062,
+            "w": 0.1381
+          },
+          {
+            "n": 28,
+            "t": 57.3,
+            "x": 0.2444,
+            "w": 0.1825
+          },
+          {
+            "n": 29,
+            "t": 61.2,
+            "x": 0.4269,
+            "w": 0.2537
+          },
+          {
+            "n": 30,
+            "t": 65.35,
+            "x": 0.6806,
+            "w": 0.2681
+          }
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    {
+      "id": "r-vm-sound-bars-1-3",
+      "audio": "media/audio/visceral-mechanics/sound-bars-1-3.mp3",
+      "durationSeconds": 18,
+      "image": "media/fragments/visceral-mechanics-sound-bars-1-3.jpg",
+      "label": {
+        "en": "Bars 1–3",
+        "ja": "第1〜3小節",
+        "zh": "第 1–3 小节"
+      },
+      "text": {
+        "en": "The viola repeats the bracketed pattern from silence to ff. Violin and cello slide from sul tasto to sul ponticello.",
+        "ja": "ヴィオラは括弧内の音型を無音からffまで繰り返す。ヴァイオリンとチェロはsul tastoからsul ponticelloへグリッサンドする。",
+        "zh": "中提琴从无声到 ff 重复括号内的音型；小提琴与大提琴从 sul tasto 滑奏到 sul ponticello。"
+      }
+    },
+    {
+      "id": "r-vm-sound-bars-10-12",
+      "audio": "media/audio/visceral-mechanics/sound-bars-10-12.mp3",
+      "durationSeconds": 21,
+      "image": "media/fragments/visceral-mechanics-sound-bars-10-12.jpg",
+      "label": {
+        "en": "Bars 10–12",
+        "ja": "第10〜12小節",
+        "zh": "第 10–12 小节"
+      },
+      "text": {
+        "en": "Tremolo in violin and cello that slows down and fades to nothing, over the viola’s pattern.",
+        "ja": "ヴァイオリンとチェロのトレモロが、ヴィオラの音型の上で遅くなりながら消えていく。",
+        "zh": "小提琴与大提琴的震音在中提琴音型之上逐渐变慢，直至消失。"
+      }
+    },
+    {
+      "id": "r-vm-sound-bar-13",
+      "audio": "media/audio/visceral-mechanics/sound-bar-13.mp3",
+      "durationSeconds": 4,
+      "image": "media/fragments/visceral-mechanics-sound-bar-13.jpg",
+      "label": {
+        "en": "Bar 13",
+        "ja": "第13小節",
+        "zh": "第 13 小节"
+      },
+      "text": {
+        "en": "Snap pizzicato in viola and cello, then the violin’s run and glissando.",
+        "ja": "ヴィオラとチェロのバルトーク・ピツィカート、続いてヴァイオリンの走句とグリッサンド。",
+        "zh": "中提琴与大提琴的巴托克拨弦，随后是小提琴的快速音群与滑奏。"
+      }
+    },
+    {
+      "id": "r-vm-sound-bars-15-17",
+      "audio": "media/audio/visceral-mechanics/sound-bars-15-17.mp3",
+      "durationSeconds": 7,
+      "image": "media/fragments/visceral-mechanics-sound-bars-15-17.jpg",
+      "label": {
+        "en": "Bars 15–17, from the last beat of 15",
+        "ja": "第15小節4拍目〜第17小節",
+        "zh": "第 15 小节最后一拍至第 17 小节"
+      },
+      "text": {
+        "en": "Tremolo on harmonics, a viola run into a glissando, violin pizzicati and an ffz double stop.",
+        "ja": "ハーモニクスのトレモロ、ヴィオラの走句からグリッサンド、ヴァイオリンのピツィカートとffzの重音。",
+        "zh": "泛音震音，中提琴快速音群接滑奏，小提琴拨弦与 ffz 双音。"
+      }
+    }
+  ]
 }

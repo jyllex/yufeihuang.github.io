@@ -65,3 +65,10 @@ or sketch scans, structural diagrams. The site works without any of them.
 - A **private** GitHub repository for unpublished/embargoed content (this one is public).
 - Whether you want an email list later (needs a provider; not set up).
 - Confirm the Instagram and YouTube links in the footer.
+
+## Added 25 December 2026
+
+- Ticket links and flyers for the three March 2027 concerts (none published when checked).
+- A recording of Nocturnal Misalignment // 03:47 AM, if the JSCM allows it.
+- The original wording and source of the reviews of Visceral Mechanics, for /press/.
+- Photo credits for the two portraits.

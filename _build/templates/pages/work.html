@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import concert_row, flags, placeholder, glyph with context %}
+{% from "partials/macros.html" import concert_row, flags, placeholder, glyph, track_row with context %}
 {% block main %}
 {% set is_a = w._interactive %}
 {% set note_html, note_lang = p.md(w.notes, 'prose') %}
@@ -83,7 +83,7 @@
     {% if w.arrangement %}<p class="work-arr">{{ w.arrangement.composer }}</p>{% endif %}
     <p class="work-for">{{ p.for_text(w) }}</p>
     <p class="work-meta">{% if w.year %}<span>{{ w.year }}</span>{% endif %}{% if p.dur(w) %}<span>{{ p.dur(w) }}</span>{% endif %}</p>
-    {% if w.selection %}<p class="work-selection">{{ p.L(w.selection) }}</p>{% endif %}
+    {% for x in ([w.selection] if w.selection else []) + (w.selections or []) %}<p class="work-selection">{{ p.L(x) }}</p>{% endfor %}
     {% if w.note %}<p class="work-note">{% set rw = S.related(w, 1)[0] if w.related else None %}{% if rw %}<a href="{{ p.work_url(rw) }}">{{ p.L(w.note) }}</a>{% else %}{{ p.L(w.note) }}{% endif %}</p>{% endif %}
   </header>
 
@@ -94,9 +94,9 @@
   {% if w.fragment %}{% set mat, mat_alt, mat_w, mat_png = w.fragment.file, p.text(w.fragment.caption), (800, 1400, 2000), True %}
   {% else %}{% set mat, mat_alt, mat_w, mat_png = w.cover.file, p.text(w.cover.alt), (600, 1000), False %}{% endif %}
   <figure class="wrap work-plate plate piece piece-{{ ix.kind }}" data-component="piece" data-kind="{{ ix.kind }}" data-work="{{ w.id }}"
-          data-src="{{ p.image_at(mat, mat_w, mat_png, 1400 if w.fragment else 1000) }}" data-label="{{ mat_alt }} — {{ p.t(ix_how) }}">
+          data-src="{{ p.image_at(mat, mat_w, mat_png, 1400 if w.fragment else 1000) }}" data-label="{{ mat_alt }} — {{ p.t(ix_how) }}"{% if ix.sounds %} data-sounds='{{ p.json({"src": p.asset(ix.sounds.src), "slot": ix.sounds.slot, "lead": ix.sounds.lead, "big": ix.sounds.big, "small": ix.sounds.small}) }}'{% endif %}>
     <div class="piece-stage"><div class="piece-frame">{{ p.picture(mat, mat_alt, sizes='(min-width: 1200px) 1100px, 94vw', widths=mat_w, keep_png=mat_png, lazy=False, cls='notation' if w.fragment else None) }}</div></div>
-    <figcaption><span class="piece-how">{{ p.t(ix_how) }}</span>{% if w.fragment %}{{ p.L(w.fragment.caption) }}{% endif %}</figcaption>
+    <figcaption><span class="piece-how">{{ p.t(ix_how) }}{% if ix.sounds %} <button type="button" class="link-button piece-sound" aria-pressed="true" data-on="{{ p.t('piece.soundOn') }}" data-off="{{ p.t('piece.soundOff') }}">{{ p.t('piece.soundOn') }}</button>{% endif %}</span>{% if w.fragment %}{{ p.L(w.fragment.caption) }}{% endif %}</figcaption>
   </figure>
   {% elif w.fragment and not is_a %}
   <figure class="wrap work-plate plate">
@@ -157,6 +157,24 @@
       </section>
       {% elif not is_a and w.level != 'C' %}
       {{ placeholder(p, 'Recording — none supplied yet. Add one in content/works/' ~ w.slug ~ '.json (recordings).') }}
+      {% endif %}
+
+      {% if w.follow %}
+      {% set F = w.follow %}{% set f0 = F.systems[0] %}
+      <section class="work-section" aria-labelledby="h-follow" id="follow">
+        <h2 id="h-follow" class="section-head">{{ p.t('follow.head') }}</h2>
+        <p class="follow-intro">{{ p.t('follow.intro') }}</p>
+        <div class="follow" data-component="follow" data-follow='{{ p.json({"track": F.track.id, "also": F.also, "end": F.end, "systems": F.systems, "bar": p.t("follow.bar"), "ready": p.t("follow.ready"), "after": p.t("follow.after")}) }}'>
+          <div class="follow-window" style="--h: {{ F.windowHeight }}; --y: {{ f0.y }}">
+            <div class="follow-sheet">
+              {% for img in F.pages %}<div class="follow-page" data-page="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>{{ p.picture(img, w.title.original ~ ' — ' ~ p.t('score.pageN', n=w.scores[0].previewPages[loop.index]), sizes='(max-width: 700px) 230vw, 900px', widths=(900, 1600), ratio=True) }}</div>{% endfor %}
+              <span class="follow-bar" aria-hidden="true" hidden></span>
+            </div>
+          </div>
+          <p class="follow-status"><span data-follow-status>{{ p.t('follow.ready') }}</span></p>
+          <ol class="recordings">{{ track_row(p, w, F.track) }}</ol>
+        </div>
+      </section>
       {% endif %}
 
       {% if note_html %}

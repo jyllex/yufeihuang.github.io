@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import concert_place, cal_menu, maps_menu, status_label with context %}
+{% block main %}
+<div class="wrap page-head">
+  <h1 class="page-title">{{ p.L(s.title) }}</h1>
+  <p class="lede">{{ p.L(s.intro) }}</p>
+</div>
+
+{# the days themselves, one column each, so the gaps between the concerts show #}
+<ol class="wrap season-days" aria-label="{{ p.t('season.days') }}" style="--n: {{ s._days|length }}">
+  {% for d, c in s._days %}
+  <li class="season-day{{ ' has-concert' if c else '' }}">{% if c %}<a href="#{{ c.slug }}"><span class="sd-n">{{ d.day }}</span><span class="sd-w">{{ p.weekday(d, True) }}</span><span class="vh">{{ p.name_of(c.title) }}</span></a>{% else %}<span class="sd-n">{{ d.day }}</span><span class="sd-w">{{ p.weekday(d, True) }}</span>{% endif %}</li>
+  {% endfor %}
+</ol>
+
+{% for c in s._concerts %}
+{% set perf = c.performances[0] %}{% set w = S.work_by_id.get(perf.work) %}
+<article class="season-concert" id="{{ c.slug }}" aria-labelledby="t-{{ c.id }}" data-end="{{ c._t.last.isoformat() }}">
+  <div class="wrap season-grid">
+    <div class="season-when">
+      <time datetime="{{ (c._t.start or c._t.start_date).isoformat() }}">{{ p.date_long(c._t.start_date) }}{% if c._t.start %}<span class="num"> {{ c._t.start.strftime('%H:%M') }}</span>{% endif %}</time>
+      <p class="season-concert-title"><a href="{{ p.concert_url(c) }}">{{ p.name_of(c.title) }}</a></p>
+      <p class="season-place">{{ concert_place(p, c) }}</p>
+    </div>
+    <div class="season-piece">
+      <h2 class="season-title" id="t-{{ c.id }}"><a href="{{ p.work_url(w) }}">{{ p.work_title(w) }}</a></h2>
+      <p class="work-for">{{ p.for_text(w) }}</p>
+      {% set ps = S.performers_of(perf) %}{% if ps %}<p class="season-who">{% for x in ps %}{{ p.name_of(x.name) }}{% if x.role %}<span class="quiet">{{ ', ' if p.lang == 'en' else '（' }}{{ p.L(x.role) }}{{ '' if p.lang == 'en' else '）' }}</span>{% endif %}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}
+      {% if s.blurbs[c.id] %}<p class="season-blurb">{{ p.L(s.blurbs[c.id]) }}</p>{% endif %}
+      {% if w.fragment %}<figure class="plate season-plate">{{ p.picture(w.fragment.file, p.text(w.fragment.caption), sizes='(min-width: 900px) 760px, 92vw', widths=(800, 1400), keep_png=True, cls='notation') }}<figcaption>{{ p.L(w.fragment.caption) }}</figcaption></figure>{% endif %}
+      <div class="actions">
+        {% if c.ticketUrl and not c._past and c.status not in ('cancelled', 'postponed') %}<a class="action action-primary" href="{{ c.ticketUrl }}" rel="noopener">{{ p.t('event.tickets') }}</a>{% endif %}
+        {% if c.status != 'cancelled' and not c._past %}{{ cal_menu(p, c) }}{% endif %}
+        {{ maps_menu(p, c) }}
+        {% if c.officialUrl %}<a class="action" href="{{ c.officialUrl }}" rel="noopener">{{ p.t('season.official') }}</a>{% endif %}
+      </div>
+      {% if not c.ticketUrl and not c._past %}<p class="quiet small season-tickets">{{ p.t('season.noTickets') }}</p>{% endif %}
+    </div>
+  </div>
+</article>
+{% endfor %}
+<p class="wrap back"><a href="{{ p.href('/concerts/') }}">{{ p.t('event.back') }}</a></p>
+{% endblock %}

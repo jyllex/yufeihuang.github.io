@@ -1,4 +1,5 @@
-/* Guitar arrangements by tag (owner, Dec 2026). With no tag chosen the list is alphabetical;
+/* A list narrowed by tags: the guitar arrangements, and the pieces on For performers (which
+ * keeps its own order: data-keep-order). Guitar arrangements by tag (owner, Dec 2026). With no tag chosen the list is alphabetical;
  * each chosen tag narrows it (an arrangement shows only if it has every chosen tag). Tags that
  * would leave nothing are dimmed. The list itself is in the page, so it reads the same without
  * JavaScript; this only adds the tag row. */
@@ -18,7 +19,7 @@ export function mount(el) {
   // alphabetical in the reader's language (pinyin for Chinese, gojūon for Japanese)
   const coll = new Intl.Collator(lang, { sensitivity: "base", numeric: true });
   const key = (r) => r.dataset.sort || r.textContent;   // the title as this page shows it
-  rows.sort((a, b) => coll.compare(key(a), key(b))).forEach((r) => list.append(r));
+  if (!("keepOrder" in el.dataset)) rows.sort((a, b) => coll.compare(key(a), key(b))).forEach((r) => list.append(r));
 
   function update() {
     let shown = 0;

@@ -183,17 +183,24 @@ class Builder:
             self.render("pages/about.html", P("/about/", kind="about", title=self.strings.t("about.title", lang), section="about", jsonld=[self.ld_person()]))
             self.render("pages/contact.html", P("/contact/", kind="contact", title=self.strings.t("contact.title", lang), section="contact"))
             self.render("pages/live.html", P("/live/", kind="live", title=self.strings.t("live.title", lang), body_class="is-live"))
+            self.render("pages/writing.html", P("/writing/", kind="writing", title=self.strings.t("writing.title", lang), section="writing", description=self.strings.t("writing.intro", lang)))
             for t in S.texts:
-                self.render("pages/text.html", P(t["route"], kind="text", title=t["title"]["en"], section="works"), t=t)
+                self.render("pages/text.html", P(t["route"], kind="text", title=t["title"]["en"], section="writing"), t=t)
+            self.render("pages/performers.html", P("/performers/", kind="performers", title=self.strings.t("performers.title", lang), section="works", description=self.strings.t("performers.intro", lang)))
+            if S.press:
+                self.render("pages/press.html", P("/press/", kind="press", title=self.strings.t("press.title", lang), section="about", description=self.strings.t("press.intro", lang)))
+            for s in S.seasons:
+                pg = P(s["route"], kind="season", section="concerts", og=f"assets/og/{s['id']}.jpg")
+                pg.page_title, pg._description = pg.text(s["title"]), pg.text(s["intro"])
+                pg.jsonld = [self.ld_event(c, pg) | {"url": pg.abs(f"/concerts/{c['slug']}/")} for c in s["_concerts"]]
+                self.render("pages/season.html", pg, s=s)
         self.render("pages/404.html", Page(self, "/404.html", "en", kind="404", title="Page not found", noindex=True, langs=["en"]))
         # redirects from the old site's addresses
         red = {"/home/": "/", "/en/": "/", "/classicalarr/": "/works/?cat=arrangements"}
         for w in S.works:
             for old in w.get("legacy", []):
                 red[old] = f"/works/{w['slug']}/"
-        for t in S.texts:
-            if t["route"].startswith("/blog/"):
-                red["/blog/"] = t["route"]
+        red["/blog/"] = "/writing/"
         for old, new in red.items():
             pg = Page(self, old, "en", kind="redirect", title="Moved", noindex=True, langs=["en"])
             q = ""
@@ -369,7 +376,10 @@ class Builder:
                  lines=[i18n.date_range(t["start_date"], t["end_date"], "en"), place, works], side=side, side_kind="flyer" if side else None)
             qr(self.base_url + f"/concerts/{c['slug']}/", self.out / "assets" / "qr" / f"concert-{c['slug']}")
             self.generated_extra |= {f"assets/qr/concert-{c['slug']}.svg", f"assets/qr/concert-{c['slug']}.png"}
-        for name, route in [("site", "/"), ("concerts", "/concerts/"), ("subscribe", "/concerts/subscribe/"), ("live", "/live/")]:
+        for s in S.seasons:
+            days = i18n.date_range(s["_concerts"][0]["_t"]["start_date"], s["_concerts"][-1]["_t"]["start_date"], "en")
+            make(f"{s['id']}.jpg", title=s["title"]["en"], kicker="Yufei Huang", lines=[days] + [self.store.works_all[c["performances"][0]["work"]]["title"]["original"] for c in s["_concerts"]])
+        for name, route in [(s["id"], s["route"]) for s in S.seasons] + [("site", "/"), ("concerts", "/concerts/"), ("subscribe", "/concerts/subscribe/"), ("live", "/live/")]:
             qr(self.base_url + route, self.out / "assets" / "qr" / name)
             self.generated_extra |= {f"assets/qr/{name}.svg", f"assets/qr/{name}.png"}
 
@@ -413,7 +423,10 @@ class Builder:
     def build_seo(self):
         S = self.store
         urls = []
-        listed = [("/", None), ("/works/", None), ("/concerts/", None), ("/concerts/subscribe/", None), ("/about/", None), ("/contact/", None), ("/live/", None)]
+        listed = [("/", None), ("/works/", None), ("/concerts/", None), ("/concerts/subscribe/", None), ("/about/", None), ("/contact/", None), ("/live/", None),
+                  ("/writing/", None), ("/performers/", None)]
+        listed += [("/press/", None)] if S.press else []
+        listed += [(s["route"], None) for s in S.seasons]
         listed += [(f"/works/{w['slug']}/", w.get("updated")) for w in S.listed_works()]
         listed += [(f"/concerts/{c['slug']}/", c.get("updated")) for c in S.listed_concerts()]
         listed += [(t["route"], t.get("date")) for t in S.texts]
@@ -488,6 +501,7 @@ class Builder:
             shutil.rmtree(self.out)
         self.out.mkdir(parents=True, exist_ok=True)
         self.generated_extra = set()
+        fonts.fetch(BUILD / ".cache" / "fonts")   # link-preview images need the faces before the subsets are built
         self.build_score_covers()
         self.build_calendars()
         self.build_og_and_qr()

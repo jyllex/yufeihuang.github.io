@@ -11,6 +11,7 @@
   --ink: #252420;
   --ink-2: #6F6A61;
   --ink-3: #827D73;
+  --ink-2-tint: #67625A;   /* quiet ink on paper-2: 4.5:1 or better */
   --accent: #783B38;
   --accent-2: #5D2929;
   --rule: #CBC4B6;
@@ -70,7 +71,7 @@
     --paper-2: #252624;
     --ink: #ECE6D9;
     --ink-2: #B4ADA0;
-    --ink-3: #8F897E;
+    --ink-3: #8F897E; --ink-2-tint: #B4ADA0;
     --accent: #C89083;
     --accent-2: #DDA99D;
     --rule: #454640;
@@ -91,7 +92,7 @@
   --paper-2: #252624;
   --ink: #ECE6D9;
   --ink-2: #B4ADA0;
-  --ink-3: #8F897E;
+  --ink-3: #8F897E; --ink-2-tint: #B4ADA0;
   --accent: #C89083;
   --accent-2: #DDA99D;
   --rule: #454640;

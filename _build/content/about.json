@@ -20,7 +20,7 @@
     }
   },
   "awards": {
-    "review": "draft",
+    "review": "approved",
     "items": [
       {
         "year": 2026,
@@ -74,9 +74,9 @@
         "year": 2026,
         "kind": "selection",
         "text": {
-          "en": "Visceral Mechanics selected for the composition workshop of the Suntory Hall Summer Festival 2026 (Suntory Hall International Composition Commission Series No. 48)",
-          "ja": "《Visceral Mechanics》サントリーホール サマーフェスティバル 2026 作曲ワークショップ（サントリーホール国際作曲委嘱シリーズ No.48）選出",
-          "zh": "《Visceral Mechanics》入选 三得利音乐厅夏季音乐节 2026 作曲工作坊"
+          "en": "Visceral Mechanics, one of three pieces selected from thirteen for the composition workshop of the Suntory Hall Summer Festival 2026 (Suntory Hall International Program for Music Composition No. 48)",
+          "ja": "《Visceral Mechanics》サントリーホール サマーフェスティバル 2026 作曲ワークショップ（サントリーホール国際作曲委嘱シリーズ No.48）選出（応募13作品中3作品）",
+          "zh": "《Visceral Mechanics》入选三得利音乐厅夏季音乐节 2026 作曲工作坊（13 部应征作品中选出 3 部）"
         },
         "concert": "c-2026-08-25-suntory"
       },
@@ -91,5 +91,14 @@
         "concert": "c-2026-12-02-jscm"
       }
     ]
+  },
+  "motto": {
+    "review": "approved",
+    "source": "The home page line until 25 Dec 2026, moved here.",
+    "text": {
+      "en": "might be a composer, mostly procrastinating …",
+      "ja": "作曲家かもしれない。だいたい先延ばし中……",
+      "zh": "也许算个作曲家，大部分时间在拖延……"
+    }
   }
 }

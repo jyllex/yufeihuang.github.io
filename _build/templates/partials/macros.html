@@ -209,3 +209,16 @@
   </span>
 </li>
 {%- endmacro %}
+
+{# ------------------------------------------------------------ one playable recording or passage #}
+{% macro track_row(p, w, r, text=None, figure=None) -%}
+<li class="rec" data-track='{{ p.json({"id": r.id, "src": p.asset(r.audio), "title": w.title.original, "label": p.text(r.label), "workUrl": p.work_url(w), "workId": w.id, "duration": r.durationSeconds}) }}'>
+  <button class="rec-play" type="button" data-action="play-track" aria-label="{{ p.t('rec.play') }}: {{ p.text(r.label) }}">
+    <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.75v10.5L13 8z" fill="currentColor"/></svg>
+    <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.75h2.6v10.5H4zM9.4 2.75H12v10.5H9.4z" fill="currentColor"/></svg>
+  </button>
+  <div class="rec-text"><span class="rec-label">{{ p.L(r.label) }}</span>{% if text or r.credit %}<span class="rec-credit">{{ p.L(text or r.credit) }}</span>{% endif %}</div>
+  <span class="rec-dur">{{ (r.durationSeconds // 60) ~ ':' ~ '%02d'|format(r.durationSeconds % 60) }}</span>
+  {% if figure %}{{ figure }}{% endif %}
+</li>
+{%- endmacro %}

@@ -6,7 +6,7 @@
 <div class="wrap page-head">
   <h1 class="page-title">{{ p.t('concerts.title') }}</h1>
   <p class="lede">{{ p.t('concerts.intro') }}</p>
-  <p class="page-head-aside"><a href="{{ p.href('/concerts/subscribe/') }}">{{ p.t('concerts.subscribe') }}</a></p>
+  <p class="page-head-aside">{% if S.current_season %}<a href="{{ p.href(S.current_season.route) }}">{{ p.L(S.current_season.short) }}</a><span class="more-sep"></span>{% endif %}<a href="{{ p.href('/concerts/subscribe/') }}">{{ p.t('concerts.subscribe') }}</a></p>
 </div>
 
 <div class="wrap concerts" data-component="concerts">

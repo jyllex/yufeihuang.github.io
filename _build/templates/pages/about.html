@@ -4,6 +4,7 @@
 {% set A = S.about %}
 <div class="wrap about-head">
   <h1 class="page-title">{{ p.t('about.title') }}</h1>
+  {% if A.motto and (A.motto.review == 'approved' or p.preview) %}<p class="intro about-motto">{{ p.L(A.motto.text) }}</p>{% endif %}
 </div>
 <div class="wrap about-grid">
   <figure class="about-portrait">
@@ -39,7 +40,7 @@
 
   <section class="band-grid about-sec">
     <h2 class="band-label">{{ p.t('nav.contact') }}</h2>
-    <p><a href="mailto:{{ S.site.email }}">{{ S.site.email }}</a> <span class="more-sep"></span><a href="{{ p.href('/contact/') }}">{{ p.t('contact.title') }}</a></p>
+    <p><a href="mailto:{{ S.site.email }}">{{ S.site.email }}</a> <span class="more-sep"></span><a href="{{ p.href('/contact/') }}">{{ p.t('contact.title') }}</a>{% if S.press %}<span class="more-sep"></span><a href="{{ p.href('/press/') }}">{{ p.t('press.title') }}</a>{% endif %}</p>
   </section>
 </div>
 {% endblock %}

@@ -44,9 +44,9 @@
   ],
   "home": {
     "intro": {
-      "en": "might be a composer, mostly procrastinating …",
-      "ja": "作曲家かもしれない。だいたい先延ばし中……",
-      "zh": "也许算个作曲家，大部分时间在拖延……"
+      "en": "Composer, Tokyo",
+      "ja": "作曲。東京在住。",
+      "zh": "作曲，现居东京。"
     },
     "visual": {
       "kind": "photo",
@@ -196,9 +196,9 @@
         "zh": "吉他编曲"
       },
       "note": {
-        "en": "Songs and game music I arranged for one to four guitars, in standard notation with tablature, engraved in Guitar Pro. All of them are free to download.",
-        "ja": "1〜4本のギターのために編曲した歌やゲーム音楽です。五線譜とタブ譜で、Guitar Pro で浄書しました。すべて無料でダウンロードできます。",
-        "zh": "我为一至四把吉他改编的歌曲和游戏音乐，五线谱加六线谱，用 Guitar Pro 制谱。全部可免费下载。"
+        "en": "Songs and game music I arranged for one to four guitars. Where I’ve recorded one, it links to the video.",
+        "ja": "1〜4本のギターのために編曲した歌やゲーム音楽です。演奏動画があるものはリンクしています。",
+        "zh": "我为一至四把吉他改编的歌曲和游戏音乐。录过视频的曲目附有链接。"
       }
     }
   ]

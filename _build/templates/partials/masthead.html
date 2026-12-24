@@ -6,7 +6,7 @@
     <div class="site-menu" id="site-menu">
       <nav class="nav" aria-label="{{ p.t('nav.main') }}">
         <ul>
-          {% for key, route in [('works', '/works/'), ('concerts', '/concerts/'), ('about', '/about/'), ('contact', '/contact/')] %}
+          {% for key, route in [('works', '/works/'), ('concerts', '/concerts/'), ('writing', '/writing/'), ('about', '/about/'), ('contact', '/contact/')] %}
           <li><a href="{{ p.href(route) }}"{% if p.section == key %} aria-current="{{ 'page' if p.route == route else 'true' }}"{% endif %}>{{ p.t('nav.' ~ key) }}</a></li>
           {% endfor %}
         </ul>

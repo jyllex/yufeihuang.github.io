@@ -8,9 +8,9 @@
  *  - the catalogue filters, concert views, score viewer and composition modules, each
  *    loaded only on the pages that use them.
  */
-import { player, initPlayerUI, trackFromElement } from "./player.js?v=2322f71e6c";
-import { initRouter } from "./router.js?v=2322f71e6c";
-import { mountMech, initDeck } from "./mech.js?v=2322f71e6c";
+import { player, initPlayerUI, trackFromElement } from "./player.js?v=5c9bdc6fbf";
+import { initRouter } from "./router.js?v=5c9bdc6fbf";
+import { mountMech, initDeck } from "./mech.js?v=5c9bdc6fbf";
 
 const BASE = new URL("../../", import.meta.url);      // the site root, wherever it is served
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -231,6 +231,7 @@ function dropEndedEvents(root) {
   // The site is rebuilt from time to time; until then, events that have ended are taken out
   // of "upcoming" lists here so a stale page never advertises a past concert.
   const now = Date.now();
+  root.querySelectorAll(".hero-next[data-end]").forEach((el) => { el.hidden = Date.parse(el.dataset.end) < now; });
   root.querySelectorAll("#view-list .ccards:not(.is-history) [data-end], .live-concerts [data-end]").forEach((el) => {
     if (Date.parse(el.dataset.end) < now) el.closest("li, article").hidden = true;
   });
@@ -247,12 +248,13 @@ function addNativeShare(root) {
 }
 
 const lazy = {
-  catalogue: () => import("./catalogue.js?v=2322f71e6c"),
-  concerts: () => import("./concerts.js?v=2322f71e6c"),
-  "score-preview": () => import("./score-preview.js?v=2322f71e6c"),
-  piece: () => import("./pieces.js?v=2322f71e6c"),
-  "guitar-tags": () => import("./guitar-tags.js?v=2322f71e6c"),
-  module: () => import("./modules.js?v=2322f71e6c"),
+  catalogue: () => import("./catalogue.js?v=5c9bdc6fbf"),
+  concerts: () => import("./concerts.js?v=5c9bdc6fbf"),
+  "score-preview": () => import("./score-preview.js?v=5c9bdc6fbf"),
+  piece: () => import("./pieces.js?v=5c9bdc6fbf"),
+  follow: () => import("./follow.js?v=5c9bdc6fbf"),
+  "guitar-tags": () => import("./guitar-tags.js?v=5c9bdc6fbf"),
+  module: () => import("./modules.js?v=5c9bdc6fbf"),
 };
 async function mountComponents(root) {
   initModes(root);

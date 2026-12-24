@@ -496,7 +496,7 @@
 
 /* ---------------------------------------------------------------- blocks (full-width bands of colour) */
 .block { padding-block: var(--band); }
-.block-tint { background: var(--paper-2); }
+.block-tint { background: var(--paper-2); --ink-2: var(--ink-2-tint); }
 .block:not(.block-tint) + .block:not(.block-tint) { border-top: 1px solid var(--rule); }
 .block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .75rem 2rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .block-title { --latin: var(--latin-display); font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.05; font-weight: 400; margin: 0; }

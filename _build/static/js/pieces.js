@@ -3,10 +3,13 @@
  * analog, mechanical feel — things that strike, hinge, ratchet, swing and settle.
  *
  * Each interaction draws on a canvas over the static image, which stays in the page as the
- * fallback (no JavaScript, reduced motion, or a failed image). Nothing makes a sound.
+ * fallback (no JavaScript, reduced motion, or a failed image). Only Visceral Mechanics makes a
+ * sound, and only when struck (piece-sound.js).
  * Canvas drawing is JavaScript by necessity: every frame depends on pointer position and
  * simple physics. Frames run only while something moves and the stage is on screen.
  */
+import { makeSound } from "./piece-sound.js?v=__V__";
+
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const css = (el, name, fb) => getComputedStyle(el).getPropertyValue(name).trim() || fb;
@@ -28,10 +31,13 @@ export function mount(el, site = {}) {
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", el.dataset.label || "");
   const ctx = canvas.getContext("2d");
-  let fx = null, W = 0, H = 0, dpr = 1, raf = 0, visible = false, last = 0, dead = false, ro = null, io = null;
+  let fx = null, W = 0, H = 0, dpr = 1, raf = 0, visible = false, last = 0, dead = false, ro = null, io = null, mo = null;
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const recolor = () => { readColors(); draw(); };
 
+  const sound = el.dataset.sounds ? makeSound(el, site.player) : null;
   const api = {
-    ctx, img, el, canvas, site,
+    ctx, img, el, canvas, site, sound,
     get W() { return W; }, get H() { return H; },
     colors: {},
     wake() { if (!raf && visible && !dead) { last = performance.now(); raf = requestAnimationFrame(frame); } },
@@ -89,7 +95,7 @@ export function mount(el, site = {}) {
   function bind() {
     on("pointerdown", (e) => { canvas.setPointerCapture?.(e.pointerId); fx.down && fx.down(...pos(e), e); api.wake(); });
     on("pointermove", (e) => { fx.move && fx.move(...pos(e), e); api.wake(); });
-    on("pointerup", (e) => { fx.up && fx.up(...pos(e), e); api.wake(); });
+    on("pointerup", (e) => { sound?.unlock(); fx.up && fx.up(...pos(e), e); api.wake(); });
     on("pointercancel", (e) => { fx.up && fx.up(...pos(e), e); api.wake(); });
     on("pointerleave", (e) => { fx.leave && fx.leave(e); api.wake(); });
     on("keydown", (e) => { if (fx.key && fx.key(e)) { e.preventDefault(); api.wake(); } });
@@ -104,15 +110,15 @@ export function mount(el, site = {}) {
     bind();
     ro = new ResizeObserver(size);
     ro.observe(stage);
-    io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) api.wake(); }, { rootMargin: "80px" });
+    io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { api.wake(); sound?.load(); } }, { rootMargin: "80px" });
     io.observe(el);
     size();
-    const mq = matchMedia("(prefers-color-scheme: dark)");
-    mq.addEventListener?.("change", () => { readColors(); draw(); });
-    new MutationObserver(() => { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    dark.addEventListener?.("change", recolor);
+    mo = new MutationObserver(recolor);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }, { once: true });
 
-  return { destroy() { dead = true; fx?.destroy?.(); cancelAnimationFrame(raf); ro?.disconnect(); io?.disconnect(); canvas.remove(); el.classList.remove("is-live"); } };
+  return { destroy() { dead = true; fx?.destroy?.(); sound?.destroy(); cancelAnimationFrame(raf); ro?.disconnect(); io?.disconnect(); mo?.disconnect(); dark.removeEventListener?.("change", recolor); canvas.remove(); el.classList.remove("is-live"); } };
 }
 
 /* ======================================================================== the interactions */
@@ -145,6 +151,7 @@ const EFFECTS = {
     }
     function strike(px, py) {
       broken = true; back = 0;
+      a.sound?.strike(px / a.W);
       for (const s of shards) {
         const dx = s.hx - px, dy = s.hy - py, d = Math.hypot(dx, dy) + 30;
         const f = 2600 / Math.sqrt(d);
@@ -172,6 +179,7 @@ const EFFECTS = {
             const low = Math.max(...s.t.map(([x, y]) => x * Math.sin(s.r) + y * Math.cos(s.r)));
             if (s.y + low > floor) {
               s.y = floor - low;
+              a.sound?.land(s.x / a.W, s.vy);
               s.vy *= -.28; s.vx *= .55; s.vr *= .5;
               if (Math.abs(s.vy) < 40) { s.vy = 0; if (Math.abs(s.vx) < 8) { s.rest = true; continue; } }
             }

@@ -1592,9 +1592,9 @@
       "zh": "关闭"
     },
     "piece.shatter": {
-      "en": "Press on it. Strike it to break it apart (click, tap or Enter); strike again and it goes back together.",
-      "ja": "押さえてみてください。叩くと砕けます（クリック・タップ・Enter）。もう一度叩くと元に戻ります。",
-      "zh": "按住它试试。敲一下会碎开（点击、轻触或 Enter），再敲一下就会复原。"
+      "en": "Strike it to break it apart (click, tap or Enter); strike again and it goes back together. The sounds are cut from the première recording.",
+      "ja": "叩くと砕けます（クリック・タップ・Enter）。もう一度叩くと元に戻ります。音は初演の録音から切り出したものです。",
+      "zh": "敲一下会碎开（点击、轻触或 Enter），再敲一下就会复原。声音截取自首演录音。"
     },
     "piece.cells": {
       "en": "Four cells behind bars. Point at one to raise its grille (keys 1–4).",
@@ -1705,6 +1705,191 @@
       "en": "A text poster for now. The official flyer will go here when it’s out.",
       "ja": "文字だけの仮ポスターです。公式チラシができ次第、差し替えます。",
       "zh": "暂用文字海报，正式传单公布后会替换。"
+    },
+    "nav.writing": {
+      "en": "Writing",
+      "ja": "文章",
+      "zh": "文字"
+    },
+    "home.next": {
+      "en": "Next",
+      "ja": "次の演奏会",
+      "zh": "下一场"
+    },
+    "writing.title": {
+      "en": "Writing",
+      "ja": "文章",
+      "zh": "文字"
+    },
+    "writing.intro": {
+      "en": "Notes on pieces, rehearsals and premières.",
+      "ja": "作品やリハーサル、初演についてのメモです。",
+      "zh": "关于作品、排练和首演的笔记。"
+    },
+    "writing.about": {
+      "en": "About",
+      "ja": "関連作品",
+      "zh": "相关作品"
+    },
+    "follow.head": {
+      "en": "Follow the score",
+      "ja": "楽譜を追いながら聴く",
+      "zh": "跟着乐谱听"
+    },
+    "follow.intro": {
+      "en": "Press play and the current bar is marked in the preview pages.",
+      "ja": "再生すると、演奏中の小節がプレビューの譜面に示されます。",
+      "zh": "播放时，预览乐谱上会标出当前的小节。"
+    },
+    "follow.bar": {
+      "en": "Bar {n}",
+      "ja": "第{n}小節",
+      "zh": "第 {n} 小节"
+    },
+    "follow.ready": {
+      "en": "Bars 13–30. Bar positions are approximate.",
+      "ja": "第13〜30小節。小節の位置はおおよそです。",
+      "zh": "第 13–30 小节，小节位置为大致标注。"
+    },
+    "follow.after": {
+      "en": "The preview pages end here. The music goes on.",
+      "ja": "プレビューの譜面はここまでです。音楽は続きます。",
+      "zh": "预览页到此为止，音乐还在继续。"
+    },
+    "piece.soundOn": {
+      "en": "Sound: on",
+      "ja": "音：オン",
+      "zh": "声音：开"
+    },
+    "piece.soundOff": {
+      "en": "Sound: off",
+      "ja": "音：オフ",
+      "zh": "声音：关"
+    },
+    "season.days": {
+      "en": "18 to 25 March 2027",
+      "ja": "2027年3月18日〜25日",
+      "zh": "2027 年 3 月 18 日至 25 日"
+    },
+    "season.noTickets": {
+      "en": "Tickets haven’t been announced yet. They will be linked here.",
+      "ja": "チケット情報はまだ発表されていません。発表され次第、ここに掲載します。",
+      "zh": "票务信息尚未公布，公布后会在此附上链接。"
+    },
+    "season.official": {
+      "en": "Organiser’s page",
+      "ja": "主催者のページ",
+      "zh": "主办方页面"
+    },
+    "performers.title": {
+      "en": "For performers",
+      "ja": "演奏家の方へ",
+      "zh": "给演奏者"
+    },
+    "performers.intro": {
+      "en": "My pieces by instrument and length. Write to me for a full score or parts.",
+      "ja": "楽器と長さから作品を探せます。フルスコアやパート譜はお問い合わせください。",
+      "zh": "按乐器和时长查找我的作品。需要总谱或分谱请写信给我。"
+    },
+    "performers.instruments": {
+      "en": "Instruments",
+      "ja": "楽器",
+      "zh": "乐器"
+    },
+    "performers.length": {
+      "en": "Length",
+      "ja": "長さ",
+      "zh": "时长"
+    },
+    "performers.len.short": {
+      "en": "up to 6′",
+      "ja": "6′まで",
+      "zh": "6′以内"
+    },
+    "performers.len.mid": {
+      "en": "6′ to 10′",
+      "ja": "6′〜10′",
+      "zh": "6′至10′"
+    },
+    "performers.len.long": {
+      "en": "over 10′",
+      "ja": "10′以上",
+      "zh": "10′以上"
+    },
+    "performers.shown": {
+      "en": "{n} of {total} works",
+      "ja": "{total}作品中{n}作品",
+      "zh": "{total} 部作品中的 {n} 部"
+    },
+    "performers.pages": {
+      "en": "Score pages",
+      "ja": "楽譜の一部",
+      "zh": "乐谱片段"
+    },
+    "performers.ask": {
+      "en": "Ask for the score",
+      "ja": "楽譜を問い合わせる",
+      "zh": "索取乐谱"
+    },
+    "performers.sounds": {
+      "en": "Some of the sounds",
+      "ja": "音の例",
+      "zh": "部分音响"
+    },
+    "performers.soundsIntro": {
+      "en": "Four short passages from Visceral Mechanics, as played at the première.",
+      "ja": "《Visceral Mechanics》から短い四つの箇所。初演の録音です。",
+      "zh": "《Visceral Mechanics》中的四个短片段，取自首演录音。"
+    },
+    "press.title": {
+      "en": "Press",
+      "ja": "プレス",
+      "zh": "媒体资料"
+    },
+    "press.intro": {
+      "en": "Biographies and photos for programmes and announcements.",
+      "ja": "プログラムや告知にお使いいただける略歴と写真です。",
+      "zh": "可用于节目单和宣传的简介与照片。"
+    },
+    "press.name": {
+      "en": "Name",
+      "ja": "名前の表記",
+      "zh": "姓名"
+    },
+    "press.short": {
+      "en": "Short biography",
+      "ja": "略歴（短）",
+      "zh": "简短简介"
+    },
+    "press.long": {
+      "en": "Longer biography",
+      "ja": "略歴（長）",
+      "zh": "详细简介"
+    },
+    "press.photos": {
+      "en": "Photos",
+      "ja": "写真",
+      "zh": "照片"
+    },
+    "press.download": {
+      "en": "Download",
+      "ja": "ダウンロード",
+      "zh": "下载"
+    },
+    "press.quotes": {
+      "en": "What people said",
+      "ja": "評",
+      "zh": "评价"
+    },
+    "press.quoteFrom": {
+      "en": "quoted in my notes after the première",
+      "ja": "初演後のメモより",
+      "zh": "引自我的首演后笔记"
+    },
+    "press.copied": {
+      "en": "Text copied",
+      "ja": "コピーしました",
+      "zh": "已复制"
     }
   }
 }

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block main %}
+{% set R = S.press %}
+<div class="wrap page-head">
+  <h1 class="page-title">{{ p.t('press.title') }}</h1>
+  <p class="lede">{{ p.t('press.intro') }}</p>
+</div>
+<div class="wrap">
+  <section class="band-grid about-sec">
+    <h2 class="band-label">{{ p.t('press.name') }}</h2>
+    <p class="press-name"><span lang="en">Yufei Huang</span><span lang="zh-Hans">黄昱斐</span><span lang="ja">コウ・イクヒ</span></p>
+  </section>
+  {% for key in ('short', 'long') %}
+  <section class="band-grid about-sec" aria-labelledby="h-{{ key }}">
+    <h2 class="band-label" id="h-{{ key }}">{{ p.t('press.' ~ key) }}</h2>
+    <div data-component="copy">
+      <div class="prose">{{ p.L(R[key], block=True) }}</div>
+      <textarea id="bio-{{ key }}" class="vh" readonly tabindex="-1" aria-hidden="true">{{ p.text(R[key]) }}</textarea>
+      <button type="button" class="action" data-copy="#bio-{{ key }}" data-done="{{ p.t('press.copied') }}">{{ p.t('about.copyText') }}</button>
+    </div>
+  </section>
+  {% endfor %}
+  <section class="band-grid about-sec" aria-labelledby="h-photos">
+    <h2 class="band-label" id="h-photos">{{ p.t('press.photos') }}</h2>
+    <ul class="press-photos">
+      {% for x in R.photos %}<li><figure>{{ p.picture(x.file, p.text(x.alt), sizes='(min-width: 900px) 440px, 92vw', widths=(480, 960)) }}
+        <figcaption><a href="{{ p.asset(x.file) }}" download aria-label="{{ p.t('press.download') }}: {{ p.text(x.alt) }}">{{ p.t('press.download') }}</a> <span class="num">{{ p.image_size(x.file) }}</span></figcaption></figure></li>{% endfor %}
+    </ul>
+  </section>
+  {% if R.quotes %}
+  <section class="band-grid about-sec" aria-labelledby="h-quotes">
+    <h2 class="band-label" id="h-quotes">{{ p.t('press.quotes') }}</h2>
+    <div>{% for q in R.quotes %}{% set w = S.work_by_id.get(q.work) %}{% set t = S.text_by_slug.get(q.text_ref) %}
+      <figure class="press-quote"><blockquote lang="en"><p>“{{ q.text }}”</p></blockquote>
+        <figcaption>{{ q.who }}{{ p.t('misc.listSep') }}<a href="{{ p.work_url(w) }}">{{ w.title.original }}</a>{% if t %} (<a href="{{ p.text_url(t) }}">{{ p.t('press.quoteFrom') }}</a>){% endif %}</figcaption></figure>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <section class="band-grid about-sec">
+    <h2 class="band-label">{{ p.t('nav.contact') }}</h2>
+    <p><a href="mailto:{{ S.site.email }}">{{ S.site.email }}</a><span class="more-sep"></span><a href="{{ p.href('/performers/') }}">{{ p.t('performers.title') }}</a></p>
+  </section>
+</div>
+{% endblock %}

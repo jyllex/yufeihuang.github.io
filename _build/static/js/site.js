@@ -231,6 +231,7 @@ function dropEndedEvents(root) {
   // The site is rebuilt from time to time; until then, events that have ended are taken out
   // of "upcoming" lists here so a stale page never advertises a past concert.
   const now = Date.now();
+  root.querySelectorAll(".hero-next[data-end]").forEach((el) => { el.hidden = Date.parse(el.dataset.end) < now; });
   root.querySelectorAll("#view-list .ccards:not(.is-history) [data-end], .live-concerts [data-end]").forEach((el) => {
     if (Date.parse(el.dataset.end) < now) el.closest("li, article").hidden = true;
   });
@@ -251,6 +252,7 @@ const lazy = {
   concerts: () => import("./concerts.js?v=__V__"),
   "score-preview": () => import("./score-preview.js?v=__V__"),
   piece: () => import("./pieces.js?v=__V__"),
+  follow: () => import("./follow.js?v=__V__"),
   "guitar-tags": () => import("./guitar-tags.js?v=__V__"),
   module: () => import("./modules.js?v=__V__"),
 };

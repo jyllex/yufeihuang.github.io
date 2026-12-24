@@ -1,0 +1,135 @@
+/* ---------------------------------------------------------------- pages added on 25 December 2026
+   Writing, For performers, Press, a run of concerts, and listen-and-follow on a work page. */
+
+/* home: the next concert, under the name */
+.hero-next { margin: .7rem 0 0; font-size: var(--t-meta); color: inherit; }
+.hero-next a { text-decoration-color: currentColor; display: inline-block; padding-block: .35rem; }
+.hero-mark .hero-next { text-shadow: 0 1px 12px rgb(0 0 0 / .45); }
+.hero-mark .hero-next a:hover { color: inherit; text-decoration-thickness: 2px; }
+.hero-mark .intro { max-width: none; }
+.about-motto { margin-top: 1rem; max-width: none; color: var(--ink-2); }
+
+/* awards: more than one line under a title */
+.work-selection + .work-selection { margin-top: .25rem; }
+
+/* ---------------------------------------------------------------- writing */
+.writing-list { border: 0; }
+.writing-item {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  column-gap: var(--col-gap);
+  padding-block: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.writing-item time { --latin: var(--latin-mono); font-size: var(--t-mono); color: var(--ink-2); padding-top: .6rem; }
+.writing-title { --latin: var(--latin-display); font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.15; margin: 0; }
+.writing-title a { text-decoration-color: transparent; }
+.writing-title a:hover { text-decoration-color: currentColor; }
+.writing-lede { margin: .8rem 0 0; max-width: var(--measure); }
+@media (max-width: 860px) { .writing-item { grid-template-columns: minmax(0, 1fr); row-gap: .5rem; } }
+
+/* ---------------------------------------------------------------- a run of concerts
+   The week is drawn as it is: one column a day, so the gap before the third date is a real gap. */
+.season-days { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-block: clamp(8px, 2vw, 24px) var(--band); }
+.season-day { border-top: 1px solid var(--rule); padding-top: .7rem; color: var(--ink-2); }
+.season-day.has-concert { border-top: 3px solid var(--accent); margin-top: -2px; color: var(--ink); }
+.season-day a { display: block; text-decoration: none; }
+.sd-n { display: block; --latin: var(--latin-display); font-size: clamp(1rem, 2.2vw, 1.75rem); line-height: 1; font-variant-numeric: lining-nums; height: clamp(2.6rem, 8.6vw, 7.5rem); display: flex; align-items: flex-end; }
+.has-concert .sd-n { font-size: clamp(2.1rem, 8.4vw, 7.25rem); letter-spacing: -.045em; line-height: .84; }
+.sd-w { display: block; margin-top: .5rem; font-size: var(--t-small); color: var(--ink-2); }
+
+.season-concert { border-top: 1px solid var(--rule); padding-block: var(--band); scroll-margin-top: 0; }
+.season-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--col-gap); align-items: start; }
+.season-when { font-size: var(--t-meta); line-height: 1.45; }
+.season-when p { margin: .5rem 0 0; }
+.season-place { color: var(--ink-2); }
+.season-place .city::before { content: ", "; }
+:lang(ja) .season-place .city::before, :lang(zh) .season-place .city::before { content: "、"; }
+.season-title { --latin: var(--latin-display); font-size: clamp(2.1rem, 5vw, 4.25rem); line-height: 1; letter-spacing: -.012em; margin: 0; }
+.season-title a { text-decoration: none; }
+.season-title a:hover { color: var(--accent); }
+.season-who { margin: .9rem 0 0; font-size: var(--t-meta); }
+.season-blurb { margin: 1.4rem 0 0; max-width: var(--measure); }
+.season-plate { margin-top: 1.75rem; max-width: 780px; }
+.season-tickets { margin: .8rem 0 0; }
+@media (max-width: 860px) { .season-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; } }
+
+/* ---------------------------------------------------------------- for performers */
+.pf-list { border-top: 1px solid var(--ink); margin-bottom: var(--band); }
+.pf-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem 15rem;
+  gap: .25rem var(--col-gap);
+  align-items: baseline;
+  padding-block: .9rem;
+  border-bottom: 1px solid var(--rule);
+}
+.pf-row[hidden] { display: none; }
+.pf-title a { --latin: var(--latin-display); font-size: 1.3125rem; line-height: 1.25; text-decoration: none; }
+.pf-for { display: block; font-style: italic; color: var(--ink-2); font-size: var(--t-meta); }
+:lang(ja) .pf-for, :lang(zh) .pf-for { font-style: normal; }
+.pf-dur { --latin: var(--latin-mono); font-size: var(--t-mono); color: var(--ink-2); text-align: right; white-space: nowrap; }
+.pf-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.25rem; font-size: var(--t-small); }
+.pf-links a { padding-block: .35rem; }
+.pf-sounds-intro { margin: 1rem 0 2rem; max-width: var(--measure); color: var(--ink-2); }
+.pf-sound-list { border-top: 1px solid var(--rule); }
+.pf-sound-list .rec { grid-template-columns: 44px minmax(0, 1fr) auto minmax(0, 32rem); align-items: start; padding-block: 1.5rem; }
+.pf-sound-list .rec-text { max-width: 26em; }
+.pf-sound-list .rec-dur { padding-top: .2rem; }
+.pf-bars picture { display: grid; place-items: center; background: #fff; border: 1px solid var(--rule); }
+.pf-bars img { width: auto; max-width: 100%; max-height: 260px; }
+@media (max-width: 900px) {
+  .pf-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .pf-links { grid-column: 1 / -1; justify-content: flex-start; }
+  .pf-links a { padding-block: .6rem; }
+  .pf-sound-list .rec { grid-template-columns: 44px minmax(0, 1fr) auto; }
+  .pf-bars { grid-column: 1 / -1; }
+}
+
+/* ---------------------------------------------------------------- press */
+.press-name { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin: 0; --latin: var(--latin-display); font-size: 1.625rem; line-height: 1.4; }
+.press-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 2rem var(--col-gap); align-items: start; }
+.press-photos figcaption { display: flex; justify-content: space-between; margin-top: .5rem; font-size: var(--t-small); }
+.press-photos .num { --latin: var(--latin-mono); font-size: var(--t-mono); color: var(--ink-2); }
+.press-quote blockquote { margin: 0; --latin: var(--latin-display); font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.25; }
+.press-quote blockquote p { margin: 0; }
+.press-quote figcaption { margin-top: .6rem; color: var(--ink-2); font-size: var(--t-meta); }
+
+/* ---------------------------------------------------------------- listen and follow (follow.js)
+   The window shows one system of the preview page. --y, --x and --w are fractions of the page
+   (the system's top, the bar's left edge and width); on a narrow screen the page is enlarged
+   and the window also follows the bar sideways. Only the sheet's transform is animated. */
+.follow-intro { margin: -.4rem 0 1rem; max-width: var(--measure); color: var(--ink-2); }
+.follow { container-type: inline-size; }
+.follow-window {
+  --zoom: 1; --x: 0; --w: 0;
+  position: relative;
+  overflow: hidden;
+  background: #fff;                                    /* the preview pages are white in both appearances */
+  border: 1px solid var(--rule);
+  aspect-ratio: 1600 / calc(var(--h) * 1131 * var(--zoom));
+}
+.follow-sheet {
+  position: absolute; left: 0; top: 0;
+  width: calc(100% * var(--zoom));
+  aspect-ratio: 1600 / 1131;
+  transform: translate(
+    clamp(100cqi - 100cqi * var(--zoom), 50cqi - 100cqi * var(--zoom) * (var(--x) + var(--w) / 2), 0px),
+    calc(var(--y) * -100%));
+}
+@media (prefers-reduced-motion: no-preference) { .follow-sheet { transition: transform 420ms var(--ease-carriage); } }
+.follow-page { position: absolute; inset: 0; }
+.follow-page[hidden], .follow-bar[hidden] { display: none; }
+.follow-page picture, .follow-page img { width: 100%; height: 100%; }
+.follow-bar {
+  position: absolute;
+  left: calc(var(--x) * 100%); width: calc(var(--w) * 100%);
+  top: calc(var(--y) * 100%); height: calc(var(--h) * 100%);
+  background: rgb(120 59 56 / .09);
+  border-top: 3px solid #783B38;                       /* the light-mode burgundy: the page stays white */
+}
+.follow-status { margin: .55rem 0 .9rem; min-height: 1.5em; font-size: var(--t-small); color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+@container (max-width: 640px) { .follow-window { --zoom: 2.3; } }
+
+/* the sound switch beside Visceral Mechanics' instruction */
+.piece-sound { font-size: inherit; margin-left: .6em; padding-block: .35rem; white-space: nowrap; color: var(--ink-2); }

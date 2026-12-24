@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap page-head">
+  <h1 class="page-title">{{ p.t('writing.title') }}</h1>
+  <p class="lede">{{ p.t('writing.intro') }}</p>
+</div>
+<ol class="wrap writing-list">
+  {% for t in S.texts|sort(attribute='date', reverse=True) %}
+  {% set w = S.work_by_id.get(t.work) if t.work else None %}
+  <li class="writing-item">
+    <time datetime="{{ t.date }}">{{ p.date_short(t.date) }}</time>
+    <div lang="{{ p.html_lang_of(t.lang) }}">
+      <h2 class="writing-title"><a href="{{ p.text_url(t) }}">{{ t.title[t.lang] }}</a></h2>
+      {% if t.lede %}<p class="writing-lede">{{ t.lede[t.lang] }}</p>{% endif %}
+      {% if t.lang != p.lang %}<p class="quiet small" lang="{{ p.html_lang }}">{{ p.t('work.noteFallback', language=p.lang_name(t.lang)) }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% endblock %}
