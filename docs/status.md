@@ -2,7 +2,7 @@
 
 `main` is live at www.yufeihuang.art since December 2026; `redesign` is where work happens.
 
-## Changes of 25 December 2026, second round (branch `stronger-site`, awaiting the owner's approval)
+## Changes of 25 December 2026, second round (live since 25 Dec 2026, approved by the owner)
 
 - New pages in three languages: /march-2027/, /writing/, /performers/, /press/ (AGENTS.md §3b).
 - Visceral Mechanics: sounds when struck, and an excerpt that marks the current bar in the preview.
@@ -15,7 +15,7 @@
   been fetched yet; quiet text on tinted blocks was just under 4.5:1; pieces.js left observers
   behind after a page change.
 
-To check with the owner: the drafted texts (biographies, the three March blurbs, captions of the
+Live, but still to check with the owner: the drafted texts (biographies, the three March blurbs, captions of the
 four sounds, all Japanese and Chinese), and the bar times in `follow`. The full Visceral Mechanics
 recording on the site begins with about 40 s of tuning; the music starts at about 0:42.
 French Genshin titles (e.g. "Le Souvenir avec le crepuscule") follow the source without accents.
