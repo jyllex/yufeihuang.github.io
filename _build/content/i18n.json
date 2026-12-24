@@ -2217,9 +2217,9 @@
       "zh": "{n}位演奏者都有空的时间。"
     },
     "reh.m.freeSome": {
-      "en": "All {n} ticked performers are free at these times ({all} on the list).",
-      "ja": "チェックした{n}人全員が空いている時間です（リストは{all}人）。",
-      "zh": "勾选的{n}人都有空的时间（名单共{all}人）。"
+      "en": "All {n} ticked performers are free at these times ({all} in total).",
+      "ja": "チェックした{n}人全員が空いている時間です（全{all}人）。",
+      "zh": "勾选的{n}人都有空的时间（共{all}人）。"
     },
     "reh.m.closest": {
       "en": "No time works for all {n}. These work for {best}.",

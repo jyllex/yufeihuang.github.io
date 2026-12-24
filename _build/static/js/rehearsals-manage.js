@@ -107,7 +107,7 @@ export function mount(el, { announce }) {
     const top = `<h2 class="section-head">${T("m.free")}</h2>`;
     if (!who.length) { box.innerHTML = `${top}<p class="reh-empty">${T("m.noneYet")}</p>`; return; }
     const { everyone, best, list } = overlaps(call, answers, who, min, tokyoToday());
-    const say = everyone ? (who.length === call.people.length ? T("m.freeAll", { n: who.length }) : T("m.freeSome", { n: who.length, all: call.people.length }))
+    const say = everyone ? (who.length >= Math.max(call.size, call.people.length) ? T("m.freeAll", { n: who.length }) : T("m.freeSome", { n: who.length, all: Math.max(call.size, call.people.length) }))
       : best ? T("m.closest", { n: who.length, best }) : T("m.nothing");
     box.innerHTML = `${top}<div class="reh-ask"><label class="field field-inline"><span class="field-label">${T("m.length")}</span><select data-min>${lengths.map((n) => `<option value="${n}"${n === min ? " selected" : ""}>${hoursText(T, n)}</option>`).join("")}</select></label></div>
       <p class="reh-how" role="status">${say}</p>

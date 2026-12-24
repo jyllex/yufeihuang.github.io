@@ -8,9 +8,9 @@
  *  - the catalogue filters, concert views, score viewer and composition modules, each
  *    loaded only on the pages that use them.
  */
-import { player, initPlayerUI, trackFromElement } from "./player.js?v=06059928bc";
-import { initRouter } from "./router.js?v=06059928bc";
-import { mountMech, initDeck } from "./mech.js?v=06059928bc";
+import { player, initPlayerUI, trackFromElement } from "./player.js?v=7f3bc63f1e";
+import { initRouter } from "./router.js?v=7f3bc63f1e";
+import { mountMech, initDeck } from "./mech.js?v=7f3bc63f1e";
 
 const BASE = new URL("../../", import.meta.url);      // the site root, wherever it is served
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -247,14 +247,14 @@ function addNativeShare(root) {
 }
 
 const lazy = {
-  catalogue: () => import("./catalogue.js?v=06059928bc"),
-  concerts: () => import("./concerts.js?v=06059928bc"),
-  "score-preview": () => import("./score-preview.js?v=06059928bc"),
-  piece: () => import("./pieces.js?v=06059928bc"),
-  "guitar-tags": () => import("./guitar-tags.js?v=06059928bc"),
-  module: () => import("./modules.js?v=06059928bc"),
-  rehearsals: () => import("./rehearsals.js?v=06059928bc"),
-  "rehearsals-manage": () => import("./rehearsals-manage.js?v=06059928bc"),
+  catalogue: () => import("./catalogue.js?v=7f3bc63f1e"),
+  concerts: () => import("./concerts.js?v=7f3bc63f1e"),
+  "score-preview": () => import("./score-preview.js?v=7f3bc63f1e"),
+  piece: () => import("./pieces.js?v=7f3bc63f1e"),
+  "guitar-tags": () => import("./guitar-tags.js?v=7f3bc63f1e"),
+  module: () => import("./modules.js?v=7f3bc63f1e"),
+  rehearsals: () => import("./rehearsals.js?v=7f3bc63f1e"),
+  "rehearsals-manage": () => import("./rehearsals-manage.js?v=7f3bc63f1e"),
 };
 async function mountComponents(root) {
   initModes(root);

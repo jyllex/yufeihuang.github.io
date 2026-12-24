@@ -6,7 +6,7 @@
  * Everything here only adds motion to markup that is already complete: the page reads the
  * same without it. Visitors who ask for reduced motion get none of it. Nothing makes a sound.
  */
-import { player, mediaElement } from "./player.js?v=06059928bc";
+import { player, mediaElement } from "./player.js?v=7f3bc63f1e";
 
 const RM = matchMedia("(prefers-reduced-motion: reduce)");
 const moving = () => !RM.matches;
