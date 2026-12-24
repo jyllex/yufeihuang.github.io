@@ -488,6 +488,12 @@ main:focus { outline: none; }
   border: 1px solid var(--ink);
   padding: .35rem 0;
 }
+/* on a phone a menu opens across the whole row of buttons, so it never runs off the screen */
+@media (max-width: 640px) {
+  .actions { position: relative; }
+  .actions .menu { position: static; }
+  .actions .menu-list { top: auto; margin-top: 4px; left: 0; right: 0; min-width: 0; }
+}
 .menu-list a, .menu-list .link-button {
   display: block;
   width: 100%;
@@ -823,7 +829,7 @@ main:focus { outline: none; }
 }
 .video-facade svg { width: 30px; height: 30px; align-self: start; }
 .video-title { font-size: var(--t-meta); }
-.video-cta { font-size: var(--t-small); color: var(--ink-2); }
+.video-cta { font-size: var(--t-small); color: var(--ink-2-tint); }
 .video-facade:hover { border-color: var(--accent); }
 .video-facade:hover svg, .video-facade:hover .video-cta { color: var(--accent); }
 .video figcaption { font-size: .8125rem; color: var(--ink-2); margin-top: .35rem; }
@@ -836,7 +842,7 @@ main:focus { outline: none; }
 /* A concert without a flyer yet gets a poster of type alone: the date as the picture. Sizes
    follow the poster's own width, so it reads the same as a card, on a phone and on its page. */
 .poster-type {
-  --pt-ink: var(--ink); --pt-quiet: var(--ink-2); --pt-bg: var(--paper-2); --pt-mark: var(--accent);
+  --pt-ink: var(--ink); --pt-quiet: var(--ink-2-tint); --pt-bg: var(--paper-2); --pt-mark: var(--accent);
   container-type: inline-size;
   aspect-ratio: 1 / 1.414;
   display: flex; flex-direction: column; justify-content: space-between;
@@ -1048,7 +1054,7 @@ main:has(> .block:last-child) + .colophon { margin-top: 0; }
   border: 1px solid var(--rule); border-radius: 0; padding: .28rem .6rem .3rem; min-height: 32px;
   transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease, transform 70ms linear;
 }
-.gtag-n { --latin: var(--latin-mono); font-family: var(--latin), monospace; font-size: .78em; color: var(--ink-3); margin-left: .15rem; font-variant-numeric: tabular-nums; }
+.gtag-n { --latin: var(--latin-mono); font-family: var(--latin), monospace; font-size: .78em; color: var(--ink-2); margin-left: .15rem; font-variant-numeric: tabular-nums; }
 @media (hover: hover) { .gtag:not(:disabled):hover { border-color: var(--ink-2); } }
 .gtag:active:not(:disabled) { transform: translateY(1px); }
 .gtag[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
@@ -1704,6 +1710,7 @@ input[type="range"].pl-seek, input[type="range"].pl-vol {
   transition: opacity 300ms steps(3, end);
 }
 .dial.is-on { opacity: 1; }
+@media (max-width: 1179px) { .dial { display: none; } }   /* also when a wide window is made narrow */
 .dial-scale { position: absolute; inset: 0; border-right: 1px solid var(--rule); }
 .dial-tick { position: absolute; right: 0; width: 4px; height: 1px; background: var(--ink-3); }
 .dial-tick.is-mid { width: 7px; }

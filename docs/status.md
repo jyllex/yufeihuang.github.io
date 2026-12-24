@@ -2,6 +2,19 @@
 
 `main` is live at www.yufeihuang.art since December 2026; `redesign` is where work happens.
 
+## 25 December 2026: bugs fixed
+
+- Visceral Mechanics' strike sounds could go unheard on a phone: the quiet pizzicati are left out
+  and the rest brought to a similar level, an iPhone on silent no longer mutes them, and a strike
+  made before the sound has loaded is answered as soon as it has.
+- The tuning (first 40.5 s) is cut off the full Visceral Mechanics recording (owner), which is now
+  8:06, as `visceral-mechanics-premiere.mp3`.
+- Directions and Share menus ran off the right edge on phones.
+- The scroll dial stayed when a wide window was made narrow. The "listen" link on /live/ had no
+  target. Low contrast on the 25 March text poster, video buttons and tag counts. Two empty labels
+  read out by screen readers on Works.
+- Tested in Chromium and in WebKit (Safari's engine, WebKitGTK), not on an actual iPhone.
+
 ## Changes of 25 December 2026, second round (live since 25 Dec 2026, approved by the owner)
 
 - New pages in three languages: /march-2027/, /writing/, /performers/, /press/ (AGENTS.md §3b).
@@ -16,8 +29,7 @@
   behind after a page change.
 
 Live, but still to check with the owner: the drafted texts (biographies, the three March blurbs, captions of the
-four sounds, all Japanese and Chinese), and the bar times in `follow`. The full Visceral Mechanics
-recording on the site begins with about 40 s of tuning; the music starts at about 0:42.
+four sounds, all Japanese and Chinese), and the bar times in `follow`.
 French Genshin titles (e.g. "Le Souvenir avec le crepuscule") follow the source without accents.
 
 ## Changes of 25 December 2026

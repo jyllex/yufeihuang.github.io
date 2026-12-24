@@ -32,7 +32,7 @@ apply; their equivalents (state, cleanup, writes per frame, input data) are revi
 ## Recommendations
 | # | Issue | File(s) | Why | Fix |
 |---|-------|---------|-----|-----|
-| 1 | Not run in Safari or Firefox | all | Those engines could not be installed here | Try the strike sound and the follow view on an iPhone |
+| 1 | Not run in Firefox or on an iPhone | all | Run later in WebKitGTK (sound and following work); Firefox could not be installed here | Try the strike sound and the follow view on an iPhone |
 | 2 | Bar times set from the audio only | `visceral-mechanics.json` | Bars 19-21 are the least certain | Owner checks by ear |
 | 3 | `dial()` measures in a scroll handler | `mech.js` | Older code, untouched here | Move to observers when next edited |
 

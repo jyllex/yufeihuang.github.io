@@ -94,7 +94,7 @@
   {% if w.fragment %}{% set mat, mat_alt, mat_w, mat_png = w.fragment.file, p.text(w.fragment.caption), (800, 1400, 2000), True %}
   {% else %}{% set mat, mat_alt, mat_w, mat_png = w.cover.file, p.text(w.cover.alt), (600, 1000), False %}{% endif %}
   <figure class="wrap work-plate plate piece piece-{{ ix.kind }}" data-component="piece" data-kind="{{ ix.kind }}" data-work="{{ w.id }}"
-          data-src="{{ p.image_at(mat, mat_w, mat_png, 1400 if w.fragment else 1000) }}" data-label="{{ mat_alt }} — {{ p.t(ix_how) }}"{% if ix.sounds %} data-sounds='{{ p.json({"src": p.asset(ix.sounds.src), "slot": ix.sounds.slot, "lead": ix.sounds.lead, "big": ix.sounds.big, "small": ix.sounds.small}) }}'{% endif %}>
+          data-src="{{ p.image_at(mat, mat_w, mat_png, 1400 if w.fragment else 1000) }}" data-label="{{ mat_alt }} — {{ p.t(ix_how) }}"{% if ix.sounds %} data-sounds='{{ p.json({"src": p.asset(ix.sounds.src), "slot": ix.sounds.slot, "lead": ix.sounds.lead, "big": ix.sounds.big, "small": ix.sounds.small, "gain": ix.sounds.gain}) }}'{% endif %}>
     <div class="piece-stage"><div class="piece-frame">{{ p.picture(mat, mat_alt, sizes='(min-width: 1200px) 1100px, 94vw', widths=mat_w, keep_png=mat_png, lazy=False, cls='notation' if w.fragment else None) }}</div></div>
     <figcaption><span class="piece-how">{{ p.t(ix_how) }}{% if ix.sounds %} <button type="button" class="link-button piece-sound" aria-pressed="true" data-on="{{ p.t('piece.soundOn') }}" data-off="{{ p.t('piece.soundOff') }}">{{ p.t('piece.soundOn') }}</button>{% endif %}</span>{% if w.fragment %}{{ p.L(w.fragment.caption) }}{% endif %}</figcaption>
   </figure>
@@ -151,7 +151,7 @@
 
     <div class="work-main">
       {% if not is_a and (w._has_recording or w._recordings) %}
-      <section class="work-section" aria-labelledby="h-listen">
+      <section class="work-section" aria-labelledby="h-listen" id="listen">
         <h2 id="h-listen" class="section-head">{{ p.t('work.listen') }}</h2>
         {{ recordings_block() }}
       </section>

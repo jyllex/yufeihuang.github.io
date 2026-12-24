@@ -8,7 +8,7 @@
  * Canvas drawing is JavaScript by necessity: every frame depends on pointer position and
  * simple physics. Frames run only while something moves and the stage is on screen.
  */
-import { makeSound } from "./piece-sound.js?v=04ddeca26f";
+import { makeSound } from "./piece-sound.js?v=8972f544d5";
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -95,7 +95,8 @@ export function mount(el, site = {}) {
   function bind() {
     on("pointerdown", (e) => { canvas.setPointerCapture?.(e.pointerId); fx.down && fx.down(...pos(e), e); api.wake(); });
     on("pointermove", (e) => { fx.move && fx.move(...pos(e), e); api.wake(); });
-    on("pointerup", (e) => { sound?.unlock(); fx.up && fx.up(...pos(e), e); api.wake(); });
+    if (sound) for (const type of ["pointerup", "touchend", "click"]) on(type, () => sound.unlock());
+    on("pointerup", (e) => { fx.up && fx.up(...pos(e), e); api.wake(); });
     on("pointercancel", (e) => { fx.up && fx.up(...pos(e), e); api.wake(); });
     on("pointerleave", (e) => { fx.leave && fx.leave(e); api.wake(); });
     on("keydown", (e) => { if (fx.key && fx.key(e)) { e.preventDefault(); api.wake(); } });

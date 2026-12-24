@@ -112,6 +112,7 @@
   transition: opacity 300ms steps(3, end);
 }
 .dial.is-on { opacity: 1; }
+@media (max-width: 1179px) { .dial { display: none; } }   /* also when a wide window is made narrow */
 .dial-scale { position: absolute; inset: 0; border-right: 1px solid var(--rule); }
 .dial-tick { position: absolute; right: 0; width: 4px; height: 1px; background: var(--ink-3); }
 .dial-tick.is-mid { width: 7px; }

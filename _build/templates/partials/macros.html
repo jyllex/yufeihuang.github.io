@@ -1,9 +1,9 @@
 {# ------------------------------------------------------------ small marks #}
 {% macro glyph(kind, label) -%}
 {%- if kind == 'recording' -%}
-<svg class="glyph glyph-rec" viewBox="0 0 12 12" role="img" aria-label="{{ label }}"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg>
+<svg class="glyph glyph-rec" viewBox="0 0 12 12" {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %}><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg>
 {%- elif kind == 'score' -%}
-<svg class="glyph glyph-score" viewBox="0 0 12 12" role="img" aria-label="{{ label }}"><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg>
+<svg class="glyph glyph-score" viewBox="0 0 12 12" {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %}><path d="M1 2.5h10M1 4.75h10M1 7h10M1 9.25h10" stroke="currentColor" stroke-width=".9"/></svg>
 {%- elif kind == 'interactive' -%}
 <svg class="glyph glyph-int" viewBox="0 0 12 12" role="img" aria-label="{{ label }}"><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width=".9"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/></svg>
 {%- endif -%}

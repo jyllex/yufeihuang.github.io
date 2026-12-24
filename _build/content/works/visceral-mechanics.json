@@ -78,8 +78,8 @@
         "p-sachiko-suda",
         "p-aki-kitajima"
       ],
-      "audio": "media/audio/visceral-mechanics/visceral-mechanics-2026-08-25.mp3",
-      "durationSeconds": 526,
+      "audio": "media/audio/visceral-mechanics/visceral-mechanics-premiere.mp3",
+      "durationSeconds": 486,
       "label": {
         "en": "First performance, 25 August 2026",
         "ja": "初演 2026年8月25日",
@@ -92,7 +92,7 @@
       },
       "concert": "c-2026-08-25-suntory",
       "visibility": "public",
-      "master": "260525_visceral mechanics_yh.6/performance_recordings.m4a, 2:24.0–11:10.3 (the introduction, applause and the talk after the performance removed; 0.3 s / 0.4 s fades over room tone at the cuts; no other processing). MP3 VBR ~180 kbps."
+      "master": "260525_visceral mechanics_yh.6/performance_recordings.m4a, 2:24.0–11:10.3 (the introduction, applause and the talk after the performance removed; 0.3 s / 0.4 s fades over room tone at the cuts; no other processing). MP3 VBR ~180 kbps. 25 Dec 2026, for the owner: the tuning at the start (first 40.5 s) cut off the MP3 without re-encoding."
     }
   ],
   "selection": {
@@ -103,30 +103,36 @@
   "interaction": {
     "kind": "shatter",
     "sounds": {
-      "_about": "Attacks cut from the premiere recording (4 loud, 12 pizzicati), at their recorded level, with 3 ms / 0.2 s fades; one every 0.9 s in the file.",
+      "_about": "Attacks cut from the premiere recording, with 3 ms / 0.2 s fades; one every 0.9 s in the file. Only the clearest ones are used, and 'gain' brings them to a similar level when played (the quiet pizzicati could not be heard on a phone).",
       "src": "media/audio/visceral-mechanics/fragments.mp3",
       "slot": 0.9,
       "lead": 0.03,
       "big": [
         0,
         1,
-        2,
         3
       ],
       "small": [
-        4,
-        5,
-        6,
-        7,
         8,
         9,
         10,
         11,
         12,
-        13,
         14,
         15
-      ]
+      ],
+      "gain": {
+        "0": 1.43,
+        "1": 1.58,
+        "3": 1.53,
+        "8": 2.61,
+        "9": 1.76,
+        "10": 1.58,
+        "11": 2.14,
+        "12": 3.33,
+        "14": 2.0,
+        "15": 2.4
+      }
     }
   },
   "selections": [
@@ -155,7 +161,7 @@
       }
     },
     "also": {
-      "r-visceral-mechanics-suntory": 122.0
+      "r-visceral-mechanics-suntory": 81.5
     },
     "end": 69.2,
     "pages": [
