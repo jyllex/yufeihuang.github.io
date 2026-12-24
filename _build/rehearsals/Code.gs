@@ -15,7 +15,7 @@
  * 0 not free, 1 free for Sengawa, 2 free for Chofu, 3 free for either.
  */
 var SITE = 'https://www.yufeihuang.art/';
-var LIMIT = { people: 40, dates: 62, rehearsals: 40, name: 60, title: 120, note: 600, bytes: 8800 };
+var LIMIT = { people: 40, profiles: 300, dates: 62, rehearsals: 40, name: 60, title: 120, note: 600, bytes: 8800 };
 
 function setup() {
   var p = PropertiesService.getScriptProperties();
@@ -57,7 +57,7 @@ var PERFORMER = {
   open: function (m) {
     var call = getCall(m.c), all = allAnswers(call.id);
     return { call: { id: call.id, title: call.title, note: call.note, dates: call.dates, from: call.from, to: call.to,
-      rehearsals: call.rehearsals,
+      rehearsals: call.rehearsals, size: call.size || 0,
       people: call.people.map(function (x) { return { id: x.id, name: x.name, part: x.part, answered: !!all[x.id] }; }) } };
   },
   mine: function (m) {
@@ -65,19 +65,26 @@ var PERFORMER = {
     if (!person(call, m.p)) fail('person');
     return { answer: read(answerKey(call.id, m.p)) };
   },
+  // Performers write their own name and part once; the id made on their phone comes along, so
+  // the next piece knows them without typing. A name already on the list is that person.
   send: function (m) {
-    var call = getCall(m.c), who = person(call, m.p);
+    var call = getCall(m.c), id = isId(m.p) ? m.p : '', name = text(m.name, LIMIT.name), part = text(m.part, LIMIT.name);
+    var who = id ? person(call, id) : null, changed = false;
     if (!who) {
-      var name = text(m.name, LIMIT.name);
       if (!name) fail('person');
       who = call.people.filter(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })[0];
-      if (!who) {
-        if (call.people.length >= LIMIT.people) fail('full');
-        who = { id: newId(6), name: name, part: text(m.part, LIMIT.name) };
-        call.people.push(who);
-        write('call:' + call.id, call);
-      }
     }
+    if (!who) {
+      if (call.people.length >= LIMIT.people) fail('full');
+      who = { id: id || newId(10), name: name, part: part };
+      call.people.push(who);
+      changed = true;
+    } else if (name && (who.name !== name || (part && who.part !== part))) {
+      who.name = name; who.part = part || who.part;
+      changed = true;
+    }
+    if (changed) write('call:' + call.id, call);
+    remember([who]);
     var answer = { times: cleanTimes(m.times, call), note: text(m.note, LIMIT.note), at: new Date().toISOString() };
     write(answerKey(call.id, who.id), answer);
     return { p: who.id, answer: answer };
@@ -92,12 +99,20 @@ var OWNER = {
     Object.keys(all).forEach(function (k) {
       if (k.indexOf('call:') !== 0) return;
       var c = JSON.parse(all[k]);
-      calls.push({ id: c.id, title: c.title, dates: c.dates, created: c.created, rehearsals: c.rehearsals,
+      calls.push({ id: c.id, title: c.title, dates: c.dates, created: c.created, rehearsals: c.rehearsals, size: c.size || 0,
         people: c.people.map(function (x) { return { id: x.id, name: x.name, part: x.part, answered: !!all[answerKey(c.id, x.id)] }; }) });
     });
     calls.sort(function (a, b) { return a.created < b.created ? 1 : -1; });
     return { calls: calls };
   },
+  // everyone who has ever been on a list, to pick from when a new piece is made
+  known: function () {
+    var all = PropertiesService.getScriptProperties().getProperties(), out = [];
+    Object.keys(all).forEach(function (k) { if (k.indexOf('who:') === 0) { var p = JSON.parse(all[k]); out.push({ id: k.slice(4), name: p.name, part: p.part }); } });
+    out.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    return { people: out };
+  },
+  forget: function (m) { if (isId(m.p)) drop('who:' + m.p); return { ok: true }; },
   full: function (m) {
     var call = getCall(m.c);
     return { call: call, answers: allAnswers(call.id) };
@@ -109,13 +124,15 @@ var OWNER = {
     call.note = text(x.note, LIMIT.note);
     call.dates = (x.dates || []).filter(isDate).sort().filter(function (d, i, a) { return d !== a[i - 1]; });
     call.from = slot(x.from); call.to = slot(x.to);
+    call.size = Math.min(LIMIT.people, Math.max(0, Math.floor(Number(x.size)) || 0));
     var before = old ? old.people : [];
     call.people = (x.people || []).map(function (p) {
-      return { id: before.some(function (b) { return b.id === p.id; }) ? p.id : newId(6), name: text(p.name, LIMIT.name), part: text(p.part, LIMIT.name) };
+      return { id: isId(p.id) ? p.id : newId(10), name: text(p.name, LIMIT.name), part: text(p.part, LIMIT.name) };
     }).filter(function (p) { return p.name; });
     if (!call.title || !call.dates.length || call.from >= call.to) fail('invalid');
     if (call.dates.length > LIMIT.dates || call.people.length > LIMIT.people) fail('toobig');
     write('call:' + call.id, call);
+    remember(call.people);
     before.forEach(function (b) { if (!person(call, b.id)) drop(answerKey(call.id, b.id)); });
     return { call: call };
   },
@@ -136,7 +153,7 @@ var OWNER = {
     return { ok: true };
   }
 };
-OWNER.save.writes = OWNER.rehearsals.writes = OWNER.remove.writes = true;
+OWNER.save.writes = OWNER.forget.writes = OWNER.rehearsals.writes = OWNER.remove.writes = true;
 
 /* ---------------------------------------------------------------- storage and checks */
 function fail(code) { var e = new Error(code); e.code = code; throw e; }
@@ -153,6 +170,20 @@ function getCall(id) {
   var call = /^[0-9a-z]{4,32}$/.test(String(id || '')) ? read('call:' + id) : null;
   if (!call) fail('gone');
   return call;
+}
+function isId(id) { return /^[0-9a-z]{2,32}$/.test(String(id || '')); }
+/* Name and part only, so nobody has to be typed in twice. */
+function remember(people) {
+  var p = PropertiesService.getScriptProperties(), known = null;
+  people.forEach(function (x) {
+    var k = 'who:' + x.id, v = JSON.stringify({ name: x.name, part: x.part }), old = p.getProperty(k);
+    if (old === v) return;
+    if (!old) {
+      if (known === null) known = Object.keys(p.getProperties()).filter(function (q) { return q.indexOf('who:') === 0; }).length;
+      if (known++ >= LIMIT.profiles) return;
+    }
+    p.setProperty(k, v);
+  });
 }
 function person(call, id) { return call.people.filter(function (x) { return x.id === id; })[0] || null; }
 function allAnswers(c) {

@@ -387,19 +387,35 @@
 .poster-link { display: block; text-decoration: none; }
 .poster-link img { border: 1px solid var(--rule); transition: border-color var(--dur) var(--ease); }
 .poster-link:hover img { border-color: var(--ink); }
+/* A concert without a flyer yet gets a poster of type alone: the date as the picture. Sizes
+   follow the poster's own width, so it reads the same as a card, on a phone and on its page. */
 .poster-type {
+  --pt-ink: var(--ink); --pt-quiet: var(--ink-2); --pt-bg: var(--paper-2); --pt-mark: var(--accent);
+  container-type: inline-size;
   aspect-ratio: 1 / 1.414;
-  display: flex;
-  flex-direction: column;
-  padding: 1.2rem 1rem;
-  background: var(--paper-2);
-  border: 1px solid var(--rule);
-  gap: .6rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--pt-bg); color: var(--pt-ink);
+  overflow: hidden;
 }
-.pt-date { --latin: var(--latin-mono); font-size: .75rem; color: var(--ink-2); }
-.pt-title { --latin: var(--latin-display); font-size: 1.35rem; line-height: 1.2; }
-.pt-works { font-style: italic; color: var(--ink-2); font-size: var(--t-small); }
-.pt-name { margin-top: auto; --latin: var(--latin-display); font-size: 1rem; }
+.poster-type.tone-2 { --pt-ink: #F5F1E8; --pt-quiet: #BDB5A7; --pt-bg: #252420; --pt-mark: #D9A79F; }
+.poster-type.tone-3 { --pt-ink: #F5F1E8; --pt-quiet: #DEC6C0; --pt-bg: #5D2929; --pt-mark: #F5F1E8; }
+.poster-type > span { display: block; margin-inline: 7cqw; }
+.poster-type > .pt-top { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 4cqw; }
+.pt-day { --latin: var(--latin-display); font-size: 44cqw; line-height: .86; letter-spacing: -.045em; margin-left: -.03em; padding-top: .06em; font-variant-numeric: lining-nums; }
+.pt-when { display: flex; flex-direction: column; padding-top: 4.2cqw; font-size: 4.6cqw; line-height: 1.35; text-align: right; white-space: nowrap; }
+.pt-time { --latin: var(--latin-mono); font-size: 4.2cqw; margin-top: 1.4cqw; color: var(--pt-mark); }
+.pt-work { display: block; }
+.pt-work + .pt-work { margin-top: 4cqw; }
+.pt-worktitle { display: block; --latin: var(--latin-display); font-size: 10.6cqw; line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+.pt-worktitle.is-long { font-size: 9.6cqw; }
+.pt-for { display: block; margin-top: 2.6cqw; font-size: 4.2cqw; line-height: 1.4; color: var(--pt-quiet); }
+.poster-type > .pt-foot { border-top: 1px solid currentColor; padding-top: 3.2cqw; margin-bottom: 5cqw; }
+.pt-title { display: block; font-size: 5.4cqw; line-height: 1.3; }
+.pt-place { display: block; font-size: 4.2cqw; line-height: 1.45; color: var(--pt-quiet); margin-top: .8cqw; }
+.pt-place .city { display: block; }
+:lang(ja) .ccard-place .city::before, :lang(zh) .ccard-place .city::before { content: "、"; }
+.pt-name { display: block; --latin: var(--latin-display); font-size: 4.8cqw; margin-top: 2.6cqw; }
+.flyer-type .poster-type { border: 1px solid var(--rule); }
 .poster-caption { display: block; margin-top: .6rem; font-size: var(--t-small); line-height: 1.35; }
 .pc-date { display: block; --latin: var(--latin-mono); font-size: .75rem; color: var(--ink-2); }
 
@@ -522,6 +538,7 @@ main:has(> .block:last-child) + .colophon { margin-top: 0; }
 .ccard-status { margin: .5rem 0 0; font-size: var(--t-small); }
 .ccard.is-cancelled .ccard-title { text-decoration: line-through; }
 .ccards + .list-head { margin-top: 3.5rem; }
+.list-head + .ccards { margin-top: 1.1rem; }
 @media (max-width: 980px) { .ccards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
   .ccards { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }

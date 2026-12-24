@@ -214,7 +214,7 @@ class Builder:
         return {"lang": p.lang, "strings": words, "months": i18n.MONTHS_EN,
                 "weekdays": {l: [i18n.weekday(dt.date(2024, 1, d), l, short=True) for d in range(1, 8)] for l in i18n.LANGS},
                 "email": self.store.site["email"], "endpoint": self.store.site.get("rehearsals", {}).get("endpoint", ""),
-                "demo": self.preview, "root": p.rel(".") + "/",
+                "demo": self.preview, "instruments": {k: v["name"] for k, v in sorted(self.store.instruments.items(), key=lambda kv: kv[1]["order"]) if k != "orchestra"}, "root": p.rel(".") + "/",
                 "works": [w["title"]["original"] for w in self.store.listed_works() if w.get("genre") == "classical"]}
 
     def work_description(self, w, lang):

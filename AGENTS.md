@@ -92,7 +92,8 @@ A carefully typeset printed music publication that happens to contain interactiv
   drawn by `_build/static/js/pieces.js` on a canvas from the work's real engraved fragment, or
   its cover for the two albums): Visceral Mechanics shatters when struck; The Fourfold Prison
   has four barred cells; Fantasia "Labyrinth" is cut into turning rings; String Quartet No. 1
-  sits on a balance beam; Four Pieces for Piano is a row of hammers; STUMME SCHWESTER has felt dampers to lift; The Pipes of Heaven and
+  sits on a balance beam; Four Pieces for Piano is a row of hammers; STUMME SCHWESTER has felt dampers to lift; À L’ÉCOUTE holds a
+  bassoon note until the piano's strings answer (`resonance`); The Pipes of Heaven and
   Earth has swell-box shutters; Nocturnal Misalignment is three print plates out of register;
   the two albums (Lullabies for Nini, Higurashi) are a record in its sleeve (owner asked for
   vinyl): it slides out, spins when dragged, and a click plays the album through the site

@@ -1,9 +1,9 @@
 /* Rehearsal times, the owner's page (/rehearsals/manage/): the pieces, who has answered,
- * when everyone is free, and the day-by-day view laid out like a full score — players
- * above one another, time from left to right, the shared time along the bottom.
+ * when everyone is free, a calendar of how many are free when, and the chosen day laid out
+ * like a full score — players above one another, time from left to right, the shared time below.
  * The owner's key arrives once in the private link (#key=…) and stays in this browser. */
-import { PLACES, connect, copy, dateText, dayText, errorText, esc, hoursText, keepHash, key, lanes, nextDay, overlaps, pageData, placeText,
-  rehearsalLine, ruler, span, store, timeOptions, together, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=c683186d96";
+import { PLACES, calendar, connect, copy, dateText, dayText, errorText, esc, headcount, hoursText, keepHash, key, lanes, nextDay, overlaps, pageData, pager, pages, partId, partText, placeText,
+  rehearsalLine, ruler, runs, span, store, timeOptions, together, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=06059928bc";
 
 const KEY = "yh-reh-key";
 const SHOWN = 8;
@@ -12,7 +12,7 @@ export function mount(el, { announce }) {
   const D = pageData(), { T } = D, send = connect(D);
   const life = new AbortController(), on = { signal: life.signal };
   const title = document.querySelector("[data-reh-title]"), plainTitle = title.textContent;
-  let secret = null, call, answers, counted, min = 4, all = false, picked = null, form = null, visit = 0;
+  let secret = null, call, answers, counted, min = 4, all = false, picked = null, form = null, visit = 0, leaves = [], at = 0, day = null, known = [];
 
   const api = (a, body) => send(a, { key: secret, ...body });
   const name = (id) => call.people.find((p) => p.id === id)?.name || "";
@@ -42,9 +42,9 @@ export function mount(el, { announce }) {
         if (mine !== visit || life.signal.aborted) return;
         ({ call, answers } = got);
         counted = new Set(call.people.filter((p) => answers[p.id]).map((p) => p.id));
-        all = false; picked = null;
-        if (q.has("edit")) drawForm(); else drawCall();
-      } else if (q.has("new")) { call = null; drawForm(); } else {
+        all = false; picked = null; day = null;
+        if (q.has("edit")) { known = (await api("known")).people; if (mine === visit) drawForm(); } else drawCall();
+      } else if (q.has("new")) { call = null; known = (await api("known")).people; if (mine === visit) drawForm(); } else {
         const got = await api("list");
         if (mine === visit && !life.signal.aborted) drawList(got.calls);
       }
@@ -63,11 +63,11 @@ export function mount(el, { announce }) {
   }
 
   /* ---------------------------------------------------------------- all pieces */
-  const answeredText = (people) => T("m.answered", { n: people.filter((p) => p.answered).length, all: people.length });
+  const answeredText = (people, size) => { const n = people.filter((p) => p.answered).length, of = Math.max(size, people.length); return size ? T("m.answered", { n, all: of }) : T("m.answeredN", { n }); };
   function drawList(calls) {
     head();
     el.innerHTML = `<p class="actions reh-top"><a class="action action-primary" href="#new">${T("m.new")}</a></p>
-      ${calls.length ? `<ul class="reh-list">${calls.map((c) => `<li><a href="#c=${c.id}">${esc(c.title)}</a><span>${answeredText(c.people)}</span><span class="reh-sub">${dateText(D, c.dates[0])}${c.dates.length > 1 ? ` – ${dateText(D, c.dates[c.dates.length - 1])}` : ""}</span></li>`).join("")}</ul>`
+      ${calls.length ? `<ul class="reh-list">${calls.map((c) => `<li><a href="#c=${c.id}">${esc(c.title)}</a><span>${answeredText(c.people, c.size)}</span><span class="reh-sub">${dateText(D, c.dates[0])}${c.dates.length > 1 ? ` – ${dateText(D, c.dates[c.dates.length - 1])}` : ""}</span></li>`).join("")}</ul>`
         : `<p class="reh-empty">${T("m.empty")}</p>`}
       ${D.demo ? "" : `<p class="reh-foot"><button type="button" class="link-button" data-do="forget">${T("m.forget")}</button></p>`}`;
   }
@@ -83,13 +83,13 @@ export function mount(el, { announce }) {
         <a class="reh-see" href="${esc(performerUrl(D.lang))}">${T("m.see")}</a></div></section>
       <div data-part="set"></div>
       <section class="reh-part"><h2 class="section-head">${T("m.players")}</h2>
-        <p class="reh-how">${missing.length ? T("m.waiting", { names: esc(listText(missing.map((p) => p.name))) }) : T("m.allIn")}</p>
-        <ul class="reh-people is-owner">${call.people.map((p) => { const a = answers[p.id]; return `<li><label class="check"><input type="checkbox" data-count="${p.id}"${counted.has(p.id) ? " checked" : ""}${a ? "" : " disabled"}><span><span class="reh-name">${esc(p.name)}</span> <span class="reh-sub">${esc(p.part)}</span></span></label>
+        <p class="reh-how">${esc(answeredText(call.people.map((p) => ({ answered: answers[p.id] })), call.size))}. ${missing.length ? T("m.waiting", { names: esc(listText(missing.map((p) => p.name))) }) : ""} ${T("m.tick")}</p>
+        <ul class="reh-people is-owner">${call.people.map((p) => { const a = answers[p.id]; return `<li><label class="check"><input type="checkbox" data-count="${p.id}"${counted.has(p.id) ? " checked" : ""}${a ? "" : " disabled"}><span><span class="reh-name">${esc(p.name)}</span> <span class="reh-sub">${esc(partText(D, p.part))}</span></span></label>
           <span class="reh-state">${a ? T("m.answeredOn", { date: dateText(D, new Date(Date.parse(a.at) + 324e5).toISOString().slice(0, 10)) }) : T("m.noAnswer")}${a?.note ? `<q>${esc(a.note)}</q>` : ""}</span>
           <a href="${esc(performerUrl(D.lang, `&p=${p.id}`))}">${a ? T("m.change") : T("m.enter")}</a></li>`; }).join("")}</ul></section>
       <section class="reh-part" data-part="free"></section>
-      <section class="reh-part" data-part="score"></section>`;
-    drawSet(); drawFree(); drawScore();
+      <section class="reh-part" data-part="days"></section>`;
+    drawSet(); drawFree(); drawDays();
   }
   const part = (n) => el.querySelector(`[data-part="${n}"]`);
   const ids = () => call.people.map((p) => p.id).filter((id) => counted.has(id));
@@ -123,19 +123,31 @@ export function mount(el, { announce }) {
     <label class="field"><span class="field-label">${T("m.room")}</span><input type="text" name="room" maxlength="60"></label>
     <span class="reh-type-do"><button class="action action-primary">${T("m.set")}</button></span></form>`;
 
+  /* The calendar: in each half hour, how many of the ticked people are free, Sengawa left and
+     Chofu right; burgundy where it is all of them. A day opens below, player by player. */
+  function drawDays() {
+    const today = tokyoToday(), who = ids(), box = part("days"), dates = call.dates.filter((d) => d >= today);
+    if (!who.length || !dates.length) { box.innerHTML = ""; return; }
+    leaves = pages(dates);
+    if (!day || !dates.includes(day)) day = part("free").found?.[0]?.date || dates.find((d) => who.some((id) => answers[id].times[d])) || dates[0];
+    at = leaves.findIndex((l) => l.includes(day));
+    box.innerHTML = `<h2 class="section-head">${T("m.days")}</h2><p class="reh-how">${T("m.daysHow")}</p>${key(T)}<div data-part="cal" class="is-count"></div><div data-part="score"></div>`;
+    drawCal();
+  }
+  function drawCal() {
+    const who = ids(), { from, to } = call;
+    part("cal").innerHTML = pager(T, D, leaves, at) + calendar(D, call, leaves[at], (d) => headcount(answers, who, d).map((n, k) =>
+      `<span class="lane lane-${PLACES[k].id}">${runs(n, from, to, (v) => v).map(([a, b, v]) => `<i class="${v === who.length ? "is-all" : ""}" style="--a:${a - from};--b:${b - from};--c:${v / who.length}">${v}</i>`).join("")}</span>`).join(""), "data-day");
+    drawScore();
+  }
   function drawScore() {
-    const today = tokyoToday(), who = ids(), n = call.to - call.from, box = part("score");
-    const days = call.dates.filter((d) => d >= today), shown = call.people.filter((p) => answers[p.id]);
-    if (!shown.length) { box.innerHTML = ""; return; }
-    const say = (label, day) => `${label}: ${dayText(T, day, call.from, call.to) || T("nothing")}`;
-    box.innerHTML = `<h2 class="section-head">${T("m.score")}</h2>${key(T)}
-      <div class="reh-score" style="--n:${n}"><div class="reh-tools">${ruler(call.from, call.to)}</div>${days.map((d) => {
-        const rows = shown.map((p) => [p, unpack(answers[p.id].times[d])]);
-        const none = rows.every(([, day]) => !day.some(Boolean));
-        const sum = together(answers, who, d);
-        return `<section class="reh-system${none ? " is-none" : ""}"><h3 class="reh-day">${dateText(D, d)}</h3>${none ? `<p class="reh-text is-empty">${T("m.noneFree")}</p>` : `<ul>${rows.map(([p, day]) => `<li class="${counted.has(p.id) ? "" : "is-out"}"><span class="reh-name">${esc(p.name)}</span><span class="reh-strip" role="img" aria-label="${esc(say(p.name, day))}">${lanes(day, call.from, call.to)}</span></li>`).join("")}
-          <li class="is-sum"><span class="reh-name">${T("m.together")}</span><span class="reh-strip" role="img" aria-label="${esc(say(T("m.together"), sum))}">${lanes(sum, call.from, call.to)}</span></li></ul>`}</section>`;
-      }).join("")}</div>`;
+    const who = ids(), shown = call.people.filter((p) => answers[p.id]), sum = together(answers, who, day);
+    el.querySelectorAll("[data-part=cal] [data-day]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.day === day)));
+    el.querySelectorAll("[data-part=cal] [data-col]").forEach((c) => c.classList.toggle("is-open", c.dataset.col === day));
+    const say = (label, marks) => `${label}: ${dayText(T, marks, call.from, call.to) || T("nothing")}`;
+    const line = (label, marks, cls) => `<li class="${cls}"><span class="reh-name">${esc(label)}</span><span class="reh-strip" role="img" aria-label="${esc(say(label, marks))}">${lanes(marks, call.from, call.to)}</span></li>`;
+    part("score").innerHTML = `<div class="reh-score" style="--n:${call.to - call.from}"><h3 class="reh-day">${dateText(D, day)}</h3>${ruler(call.from, call.to)}
+      <ul>${shown.map((p) => line(p.name, unpack(answers[p.id].times[day]), counted.has(p.id) ? "" : "is-out")).join("")}${line(T("m.together"), sum, "is-sum")}</ul></div>`;
   }
 
   /* ---------------------------------------------------------------- what to send people */
@@ -156,14 +168,12 @@ export function mount(el, { announce }) {
     const c = call, first = c ? c.dates[0] : nextDay(tokyoToday()), last = c ? c.dates[c.dates.length - 1] : Array(13).fill(0).reduce(nextDay, first);
     form = { first, last, days: c ? new Set(c.dates.map(weekdayOf)) : new Set([0, 1, 2, 3, 4, 5, 6]), off: new Set() };
     if (c) candidates().forEach((d) => { if (!c.dates.includes(d)) form.off.add(d); });
-    const people = c ? c.people : [{ name: "Yufei Huang", part: T("m.composer") }, {}, {}, {}];
+    const people = c ? c.people : [{ id: "owner", name: "Yufei Huang", part: "composer" }];
     head(c ? c.title : T("m.new"));
     el.innerHTML = `<p class="running-head"><a href="${c ? `#c=${c.id}` : "#"}">${c ? T("m.back") : T("m.all")}</a></p>
       <form class="reh-form" data-form="save">
       <label class="field field-wide"><span class="field-label">${T("m.piece")}</span><input type="text" name="title" required maxlength="120" list="reh-works" value="${esc(c?.title)}"></label>
       <datalist id="reh-works">${D.works.map((w) => `<option value="${esc(w)}">`).join("")}</datalist>
-      <fieldset><legend class="small-head">${T("m.players")}</legend><p class="reh-how">${T("m.playersHow")}</p><ul class="reh-edit">${people.map(personRow).join("")}</ul>
-        <p><button type="button" class="link-button" data-do="add">${T("m.add")}</button></p></fieldset>
       <fieldset><legend class="small-head">${T("m.dates")}</legend>
         <div class="reh-range"><label class="field"><span class="field-label">${T("m.first")}</span><input type="date" name="first" required value="${first}"></label>
         <label class="field"><span class="field-label">${T("m.last")}</span><input type="date" name="last" required value="${last}"></label>
@@ -171,13 +181,24 @@ export function mount(el, { announce }) {
         <div data-part="dates" role="group" aria-label="${T("m.dates")}"></div>
         <div class="reh-range"><label class="field"><span class="field-label">${T("m.from")}</span><select name="from">${timeOptions(0, 46, c ? c.from : 18, 2)}</select></label>
         <label class="field"><span class="field-label">${T("m.to")}</span><select name="to">${timeOptions(2, 48, c ? c.to : 44, 2)}</select></label></div></fieldset>
+      <fieldset><legend class="small-head">${T("m.players")}</legend><p class="reh-how">${T("m.playersHow")}</p>
+        <label class="field"><span class="field-label">${T("m.size")}</span><select name="size"><option value="0">${T("m.sizeNone")}</option>${Array.from({ length: 39 }, (_, i) => `<option value="${i + 2}"${c?.size === i + 2 ? " selected" : ""}>${i + 2}</option>`).join("")}</select></label>
+        <ul class="reh-edit">${people.map(personRow).join("")}</ul>
+        <div data-part="known"></div>
+        <p><button type="button" class="link-button" data-do="add">${T("m.add")}</button></p></fieldset>
       <label class="field field-wide"><span class="field-label">${T("m.note")}</span><input type="text" name="note" maxlength="600" value="${esc(c?.note)}"></label>
       <p class="actions"><button class="action action-primary">${c ? T("m.save") : T("m.create")}</button>${c ? `<button type="button" class="link-button" data-do="delete">${T("m.delete")}</button>` : ""}</p>
-      <p class="reh-problem" role="alert"></p></form>`;
-    drawDates();
+      <p class="reh-problem" role="alert"></p>
+      <datalist id="reh-parts">${Object.keys(D.instruments).map((id) => `<option value="${esc(partText(D, id))}">`).join("")}</datalist></form>`;
+    drawDates(); drawKnown();
   }
-  const personRow = (p = {}) => `<li data-id="${p.id || ""}"><label class="field"><span class="field-label">${T("name")}</span><input type="text" name="pname" maxlength="60" value="${esc(p.name)}"></label>
-    <label class="field"><span class="field-label">${T("part")}</span><input type="text" name="ppart" maxlength="60" value="${esc(p.part)}"></label><button type="button" class="link-button" data-do="drop">${T("m.drop")}</button></li>`;
+  const personRow = (p = {}) => `<li data-id="${p.id || ""}"><label class="field"><span class="field-label">${T("m.name")}</span><input type="text" name="pname" maxlength="60" value="${esc(p.name)}"></label>
+    <label class="field"><span class="field-label">${T("instrument")}</span><input type="text" name="ppart" maxlength="60" list="reh-parts" data-part-id="${esc(p.part)}" value="${esc(partText(D, p.part))}"></label><button type="button" class="link-button" data-do="drop">${T("m.drop")}</button></li>`;
+  /* People from earlier pieces, one tap to put on the list. */
+  function drawKnown() {
+    const on = new Set([...el.querySelectorAll(".reh-edit li")].map((li) => li.dataset.id)), rest = known.filter((p) => !on.has(p.id));
+    part("known").innerHTML = rest.length ? `<p class="field-label">${T("m.known")}</p><ul class="reh-names">${rest.map((p) => `<li><button type="button" class="action" data-known="${p.id}">${esc(p.name)} <span class="reh-sub">${esc(partText(D, p.part))}</span></button></li>`).join("")}</ul>` : "";
+  }
   function candidates() {
     const out = [];
     if (form.first && form.last) for (let d = form.first; d <= form.last && out.length < 200; d = nextDay(d)) if (form.days.has(weekdayOf(d))) out.push(d);
@@ -188,15 +209,16 @@ export function mount(el, { announce }) {
     const list = candidates(), n = chosen().length;
     part("dates").innerHTML = list.length ? `<p class="reh-how">${T("m.datesHow", { n })}</p><div class="reh-dates">${list.map((d) => `<button type="button" data-date="${d}" aria-pressed="${!form.off.has(d)}">${dateText(D, d)}</button>`).join("")}</div>` : `<p class="reh-how">${T("m.datesNone")}</p>`;
   }
+  const partOf = (input) => (input.value.trim() === partText(D, input.dataset.partId) ? input.dataset.partId : partId(D, input.value));
   async function saveForm(f) {
     const v = f.elements, problem = f.querySelector(".reh-problem"), button = f.querySelector(".action-primary");
-    const people = [...f.querySelectorAll(".reh-edit li")].map((li) => ({ id: li.dataset.id, name: li.querySelector("[name=pname]").value.trim(), part: li.querySelector("[name=ppart]").value.trim() })).filter((p) => p.name);
+    const people = [...f.querySelectorAll(".reh-edit li")].map((li) => ({ id: li.dataset.id, name: li.querySelector("[name=pname]").value.trim(), part: partOf(li.querySelector("[name=ppart]")) })).filter((p) => p.name);
     const dates = chosen(), from = +v.from.value, to = +v.to.value;
     problem.textContent = !dates.length ? T("m.datesNone") : dates.length > 62 ? T("m.datesMany") : to <= from ? T("order") : "";
     if (problem.textContent) return;
     button.disabled = true;
     try {
-      const out = await api("save", { call: { id: call?.id, title: v.title.value, note: v.note.value, people, dates, from, to } });
+      const out = await api("save", { call: { id: call?.id, title: v.title.value, note: v.note.value, people, dates, from, to, size: +v.size.value } });
       if (!life.signal.aborted) location.hash = `c=${out.call.id}`;
     } catch (err) { problem.textContent = errorText(T, err); button.disabled = false; }
   }
@@ -223,12 +245,14 @@ export function mount(el, { announce }) {
   }, on);
   el.addEventListener("change", (e) => {
     const t = e.target;
-    if (t.matches("[data-count]")) { t.checked ? counted.add(t.dataset.count) : counted.delete(t.dataset.count); picked = null; drawFree(); drawScore(); }
+    if (t.matches("[data-count]")) { t.checked ? counted.add(t.dataset.count) : counted.delete(t.dataset.count); picked = null; drawFree(); drawDays(); }
     if (t.matches("[data-min]")) { min = +t.value; picked = null; drawFree(); el.querySelector("[data-min]").focus(); }
     if (form && (t.name === "first" || t.name === "last")) { form[t.name] = t.value; drawDates(); }
     if (form && t.dataset.weekday) { t.checked ? form.days.add(+t.dataset.weekday) : form.days.delete(+t.dataset.weekday); drawDates(); }
   }, on);
   el.addEventListener("click", async (e) => {
+    const col = e.target.closest("[data-part=cal] [data-col]");
+    if (col) { day = col.dataset.col; drawScore(); return; }
     const b = e.target.closest("button");
     if (!b) return;
     const d = b.dataset;
@@ -240,7 +264,10 @@ export function mount(el, { announce }) {
     else if (d.do === "all") { all = true; drawFree(); }
     else if (d.do === "forget") { store.set(KEY, null); secret = null; route(); }
     else if (d.do === "add") { const ul = el.querySelector(".reh-edit"); ul.insertAdjacentHTML("beforeend", personRow()); ul.lastElementChild.querySelector("input").focus(); }
-    else if (d.do === "drop") b.closest("li").remove();
+    else if (d.do === "drop") { b.closest("li").remove(); drawKnown(); }
+    else if (d.known) { el.querySelector(".reh-edit").insertAdjacentHTML("beforeend", personRow(known.find((p) => p.id === d.known))); drawKnown(); }
+    else if (d.day) { day = d.day; drawScore(); }
+    else if (d.page) { at = +d.page; day = leaves[at].includes(day) ? day : leaves[at][0]; drawCal(); }
     else if (d.do === "delete") { b.outerHTML = `<span class="reh-sure">${T("m.sure")} <button type="button" class="action" data-do="delete-yes">${T("m.deleteYes")}</button> <button type="button" class="link-button" data-do="delete-no">${T("m.deleteNo")}</button></span>`; el.querySelector('[data-do="delete-no"]').focus(); }
     else if (d.do === "delete-no") b.closest(".reh-sure").outerHTML = `<button type="button" class="link-button" data-do="delete">${T("m.delete")}</button>`;
     else if (d.do === "delete-yes") {

@@ -1,0 +1,45 @@
+{
+  "slug": "2027-03-19-mariko-fukushi-bassoon-recital",
+  "id": "c-2027-03-19-fukushi",
+  "title": {
+    "original": "福士マリ子ファゴットリサイタル",
+    "originalLang": "ja",
+    "en": "Mariko Fukushi Bassoon Recital"
+  },
+  "series": {
+    "original": "演奏家＋作曲家コラボレーションシリーズ",
+    "originalLang": "ja",
+    "en": "Performer + Composer Collaboration Series"
+  },
+  "start": {
+    "date": "2027-03-19",
+    "time": "19:00"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "v-bechstein-centrum-tokyo",
+  "eventType": [],
+  "performances": [
+    {
+      "work": "w-a-lecoute",
+      "premiere": "world",
+      "performers": [
+        "p-mariko-fukushi",
+        "p-kaori-ohsuga"
+      ]
+    }
+  ],
+  "organizer": {
+    "name": {
+      "original": "日本現代音楽協会",
+      "originalLang": "ja",
+      "en": "Japan Society for Contemporary Music"
+    },
+    "url": "https://www.jscm.net/"
+  },
+  "officialUrl": "https://www.jscm.net/fukushi_fg_lecture/",
+  "status": "confirmed",
+  "visibility": "public",
+  "review": "approved",
+  "source": "Date, time, venue and performers: the JSCM's public page (checked 25 Dec 2026; the recital consists of first performances). Flyer and tickets not published yet.",
+  "updated": "2026-12-25"
+}

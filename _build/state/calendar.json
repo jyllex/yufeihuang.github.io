@@ -23,5 +23,20 @@
   "hash": "6e9928be52e7c4b2",
   "sequence": 1,
   "stamp": "20261220T073815Z"
+ },
+ "c-2027-03-18-ec-alpha": {
+  "hash": "f050d85bd93eb612",
+  "sequence": 1,
+  "stamp": "20261224T164505Z"
+ },
+ "c-2027-03-19-fukushi": {
+  "hash": "1c627f67d2bbd62a",
+  "sequence": 0,
+  "stamp": "20261224T164238Z"
+ },
+ "c-2027-03-25-kondo": {
+  "hash": "5c8f12f85ea89843",
+  "sequence": 0,
+  "stamp": "20261224T164238Z"
  }
 }

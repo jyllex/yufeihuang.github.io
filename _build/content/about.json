@@ -47,7 +47,18 @@
           "en": "STUMME SCHWESTER selected in the Ensemble Contemporary α Call for Works 2027",
           "ja": "《STUMME SCHWESTER》アンサンブル・コンテンポラリーα 作品公募2027 選出",
           "zh": "《STUMME SCHWESTER》入选 Ensemble Contemporary α 2027 年作品征集"
-        }
+        },
+        "concert": "c-2027-03-18-ec-alpha"
+      },
+      {
+        "year": 2026,
+        "kind": "selection",
+        "text": {
+          "en": "À L’ÉCOUTE selected for Mariko Fukushi’s bassoon recital (JSCM)",
+          "ja": "《À L’ÉCOUTE》日本現代音楽協会「福士マリ子ファゴットリサイタル」上演作品に選出",
+          "zh": "《À L’ÉCOUTE》入选日本现代音乐协会福士マリ子大管独奏会上演作品"
+        },
+        "concert": "c-2027-03-19-fukushi"
       },
       {
         "year": 2026,
@@ -56,7 +67,8 @@
           "en": "The Pipes of Heaven and Earth selected for Kei Kondo’s horn recital (JSCM, 現音in関西)",
           "ja": "《The Pipes of Heaven and Earth》日本現代音楽協会「現音in関西」近藤圭ホルンリサイタル 上演作品に選出",
           "zh": "《The Pipes of Heaven and Earth》入选日本现代音乐协会近藤圭圆号独奏会上演作品"
-        }
+        },
+        "concert": "c-2027-03-25-kondo"
       },
       {
         "year": 2026,

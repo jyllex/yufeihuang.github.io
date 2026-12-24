@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import date_block, concert_place, concert_works, concert_time, status_label, cal_menu, maps_menu, flags, placeholder with context %}
+{% from "partials/macros.html" import date_block, concert_place, concert_works, concert_time, status_label, cal_menu, maps_menu, flags, placeholder, type_poster with context %}
 {% block main %}
 {% set t = c._t %}
 {% set v = S.venues.get(c.venue) if c.venue else None %}
@@ -94,6 +94,8 @@
         <figcaption>{{ p.t('event.flyer') }} <button type="button" class="link-button" data-lightbox-open>{{ p.t('event.enlarge') }}</button></figcaption>
         {% if c.flyer.description %}<details class="flyer-text"><summary>{{ p.t('event.flyerText') }}</summary><p>{{ p.L(c.flyer.description) }}</p></details>{% endif %}
       </figure>
+      {% elif live %}
+      <figure class="flyer flyer-type"><div aria-hidden="true">{{ type_poster(p, c) }}</div><figcaption>{{ p.t('event.posterNote') }}</figcaption></figure>
       {% elif b.preview and not c.demo %}{{ placeholder(p, 'Flyer — none supplied; a typographic version is used in the poster view.') }}
       {% endif %}
     </aside>

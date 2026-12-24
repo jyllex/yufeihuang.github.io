@@ -5,6 +5,14 @@ owner's page. Both exist in English, Japanese and Chinese, are `noindex`, and ar
 menu nor the sitemap. Two places: Sengawa (仙川) and Chofu (調布), set in `rehearsals-lib.js`
 (`PLACES`) and `Code.gs`.
 
+- Most performers use a phone, so everything is made for one first. Their page asks for a name
+  and an instrument once (kept in the phone as `yh-reh-me`, and by the script as `who:<id>`), then
+  shows a calendar, days across and hours down, sized to fit one screen: drag to mark, tap a day's
+  name for the whole day, "Same as the week before", Undo. Next pieces open straight to it.
+- The owner need not type anyone in: performers join the list when they send their times. People
+  from earlier pieces can be added with one tap. The owner's own id is always `owner`.
+- The owner's calendar counts who is free per half hour (burgundy = everyone ticked); a chosen day
+  opens as a score, player by player.
 - Performers: `_build/static/js/rehearsals.js`. Owner: `rehearsals-manage.js`. Shared drawing,
   overlap search, dates: `rehearsals-lib.js`. Styles: `10-rehearsals.css`. Words: `reh.*` in
   `content/i18n.json` (`reh.msg.*` are the messages the owner copies).
@@ -31,5 +39,5 @@ stays the same. `resetOwnerKey` makes a new private link.
 
 - The owner's key opens everything. It is sent in the request body, never in an address.
 - Anyone with a piece's link can read its title, the performers' names and the set rehearsals, and
-  can open or change the times under any name on the list. That keeps it free of accounts; if a
+  can open or change the times under any name on the list (two people with the same full name count as one). That keeps it free of accounts; if a
   link gets out, delete the piece and make a new one.

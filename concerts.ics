@@ -95,4 +95,48 @@ URL:https://www.yufeihuang.art/concerts/2026-12-02-jscm-composer-award-fina
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:c-2027-03-18-ec-alpha@yufeihuang.art
+DTSTAMP:20261224T164505Z
+LAST-MODIFIED:20261224T164505Z
+SEQUENCE:1
+DTSTART;TZID=Asia/Tokyo:20270318T190000
+SUMMARY:Ensemble Contemporary α: Regular Concert 2027
+LOCATION:Tokyo Opera City Recital Hall\, Tokyo
+DESCRIPTION:Yufei Huang: STUMME SCHWESTER (for flute\, oboe\, clarinet\, ba
+ ssoon\, horn and piano) — World première\nEnsemble Contemporary α
+URL:https://www.yufeihuang.art/concerts/2027-03-18-ensemble-contemporary-al
+ pha/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:c-2027-03-19-fukushi@yufeihuang.art
+DTSTAMP:20261224T164238Z
+LAST-MODIFIED:20261224T164238Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Tokyo:20270319T190000
+SUMMARY:Mariko Fukushi Bassoon Recital
+LOCATION:Bechstein Centrum Tokyo\, Hibiya\, Tokyo
+DESCRIPTION:Yufei Huang: À L’ÉCOUTE (for bassoon and piano) — World p
+ remière\nMariko Fukushi\, Kaori Ohsuga
+URL:https://www.yufeihuang.art/concerts/2027-03-19-mariko-fukushi-bassoon-r
+ ecital/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:c-2027-03-25-kondo@yufeihuang.art
+DTSTAMP:20261224T164238Z
+LAST-MODIFIED:20261224T164238Z
+SEQUENCE:0
+DTSTART;TZID=Asia/Tokyo:20270325T190000
+SUMMARY:Kei Kondo Horn Recital
+LOCATION:Small Hall\, Toyonaka Performing Arts Center\, Toyonaka\, Osaka
+DESCRIPTION:Yufei Huang: The Pipes of Heaven and Earth (for F/B♭ double h
+ orn) — World première\nKei Kondo
+URL:https://www.yufeihuang.art/concerts/2027-03-25-kei-kondo-horn-recital/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
 END:VCALENDAR

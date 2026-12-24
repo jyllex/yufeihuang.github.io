@@ -33,6 +33,14 @@ export const nextDay = (iso) => new Date(Date.parse(iso + "T00:00:00Z") + 864e5)
 export const placeText = (T, bits) => (bits === BOTH ? T("either") : T(bits === 1 ? "sengawa" : "chofu"));
 export const hoursText = (T, slots) => T("hours", { n: slots / 2 });
 
+export const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join("");
+/* A part is an instrument's id where we have one, so everyone reads it in their own language. */
+export const partText = (D, part) => D.instruments[part]?.[D.lang] || (part === "composer" ? D.say(D.lang)("composer") : part || "");
+export function partId(D, text) {
+  const t = text.trim().toLowerCase();
+  return Object.keys(D.instruments).find((id) => Object.values(D.instruments[id]).some((n) => n.toLowerCase() === t)) || text.trim();
+}
+
 /* ---------------------------------------------------------------- the server */
 export function connect(D) {
   let demo;
@@ -86,6 +94,42 @@ export const timeOptions = (from, to, chosen, step = 1) => {
   return out;
 };
 export const key = (T) => `<p class="reh-key"><span><i class="swatch swatch-sengawa"></i>${T("sengawa")}</span><span><i class="swatch swatch-chofu"></i>${T("chofu")}</span></p>`;
+
+/* ---------------------------------------------------------------- the calendar: days across, hours down
+ * At most seven days to a page, broken at Mondays; short weeks share a page. It is sized to fit
+ * one phone screen, so the hours are always in view beside the days. */
+export function pages(dates) {
+  const weeks = [];
+  dates.forEach((d, i) => {
+    const monday = Date.parse(d + "T00:00:00Z") - weekdayOf(d) * 864e5;
+    if (i && weeks[weeks.length - 1].monday === monday) weeks[weeks.length - 1].days.push(d);
+    else weeks.push({ monday, days: [d] });
+  });
+  const out = [];
+  for (const { days } of weeks) {
+    const last = out[out.length - 1];
+    if (last && last.length + days.length <= 7) last.push(...days); else out.push([...days]);
+  }
+  return out;
+}
+const short = (D, iso) => { const [, m, d] = iso.split("-").map(Number); return D.lang === "en" ? `${d} ${D.months[m - 1].slice(0, 3)}` : `${m}月${d}日`; };
+export const pageText = (D, days) => (days.length === 1 ? dateText(D, days[0]) : `${short(D, days[0])} – ${short(D, days[days.length - 1])}`);
+/* cells(date) gives a column's two lanes; head is the attribute that makes the day's name a button. */
+export function calendar(D, call, days, cells, head) {
+  const n = call.to - call.from;
+  let hours = "";
+  for (let s = call.from; s <= call.to; s += 2) hours += `<span style="--a:${s - call.from}">${s >> 1}</span>`;
+  return `<div class="wk" style="--n:${n};--days:${days.length}"><div class="wk-heads">${days.map((d) => {
+    const we = weekdayOf(d);
+    return `<button type="button" ${head}="${d}" aria-label="${esc(dateText(D, d))}"${we === 6 ? ' class="is-sunday"' : ""}><span>${D.weekdays[D.lang][we].replace("周", "")}</span><b>${+d.slice(8)}</b></button>`;
+  }).join("")}</div><div class="wk-hours" aria-hidden="true">${hours}</div><div class="wk-cols" aria-hidden="true">${days.map((d) => `<div class="wk-col" data-col="${d}">${cells(d)}</div>`).join("")}</div></div>`;
+}
+/* How many of these people are free in each half hour, per place. */
+export function headcount(answers, ids, date) {
+  const days = ids.map((id) => unpack(answers[id]?.times[date]));
+  return PLACES.map(({ bit }) => blankDay().map((_, i) => days.filter((d) => d[i] & bit).length));
+}
+export const pager = (T, D, all, at) => (all.length < 2 ? "" : `<div class="wk-pager" style="--days:${all[at].length}"><button type="button" class="action" data-page="${at - 1}"${at ? "" : " disabled"} aria-label="${esc(T("earlier"))}">‹</button><span>${pageText(D, all[at])}</span><button type="button" class="action" data-page="${at + 1}"${at < all.length - 1 ? "" : " disabled"} aria-label="${esc(T("later"))}">›</button></div>`);
 
 /* ---------------------------------------------------------------- when are they all free?
  * Slide a window of the wanted length along every day, for each place, and note who is free

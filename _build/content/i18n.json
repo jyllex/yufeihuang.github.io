@@ -1696,6 +1696,16 @@
       "ja": "ここでは一部のみ試聴できます。2曲とも、シングル『{link}』で全曲をお聴きいただけます。",
       "zh": "此处仅提供片段试听。两首乐曲的完整版收录于单曲《{link}》。"
     },
+    "piece.resonance": {
+      "en": "Hold one of the bassoon’s low notes and the piano’s strings begin to stir. Let go, and only the four caught ones keep ringing (← → and Space).",
+      "ja": "ファゴットの低い音を押し続けると、ピアノの弦が震えはじめます。離すと、捕らえられた四本だけが残ります（← → とスペースキーでも）。",
+      "zh": "按住大管的低音，钢琴的弦会开始颤动。松开后，只有被留住的四根弦继续振动（也可用 ← → 和空格键）。"
+    },
+    "event.posterNote": {
+      "en": "A text poster for now. The official flyer will go here when it’s out.",
+      "ja": "文字だけの仮ポスターです。公式チラシができ次第、差し替えます。",
+      "zh": "暂用文字海报，正式传单公布后会替换。"
+    },
     "reh.title": {
       "en": "Rehearsal times",
       "ja": "リハーサル日程",
@@ -1732,7 +1742,7 @@
       "zh": "调布"
     },
     "reh.both": {
-      "en": "Both places",
+      "en": "Both",
       "ja": "どちらでも",
       "zh": "两处都可以"
     },
@@ -1773,28 +1783,13 @@
     },
     "reh.who": {
       "en": "Who are you?",
-      "ja": "お名前を選んでください",
-      "zh": "请选择你的名字"
-    },
-    "reh.answered": {
-      "en": "Already sent",
-      "ja": "送信済み",
-      "zh": "已提交"
-    },
-    "reh.notListed": {
-      "en": "My name is not here",
-      "ja": "名前が見つからない場合",
-      "zh": "没有我的名字"
+      "ja": "お名前と楽器",
+      "zh": "你是哪位？"
     },
     "reh.name": {
-      "en": "Name",
-      "ja": "お名前",
-      "zh": "姓名"
-    },
-    "reh.part": {
-      "en": "Part",
-      "ja": "パート",
-      "zh": "声部"
+      "en": "Full name",
+      "ja": "お名前（フルネーム）",
+      "zh": "姓名（全名）"
     },
     "reh.continue": {
       "en": "Continue",
@@ -1802,9 +1797,9 @@
       "zh": "继续"
     },
     "reh.notMe": {
-      "en": "Not me",
-      "ja": "別の名前を選ぶ",
-      "zh": "不是我"
+      "en": "I am someone else",
+      "ja": "別の人が使う",
+      "zh": "我是其他人"
     },
     "reh.when": {
       "en": "When are you free?",
@@ -1812,12 +1807,12 @@
       "zh": "你什么时候有空？"
     },
     "reh.how": {
-      "en": "Drag across a day to mark the time you are free. A click marks one hour. Drag over marked time to clear it.",
-      "ja": "空いている時間を横になぞってください。軽く押すと1時間分つきます。もう一度なぞると消えます。",
-      "zh": "在日期条上横向拖动，标出你有空的时间。点一下标记一小时，在已标记处再拖一次即可清除。"
+      "en": "Drag down the hours you are free. Tap a day’s name to mark the whole day.",
+      "ja": "空いている時間を縦になぞってください。曜日を押すと1日分つきます。",
+      "zh": "向下拖动，标出你有空的时间。点击日期可标记一整天。"
     },
     "reh.pen": {
-      "en": "Marking for",
+      "en": "Place",
       "ja": "場所",
       "zh": "地点"
     },
@@ -1827,14 +1822,9 @@
       "zh": "此页面上的日期都已过去。"
     },
     "reh.type": {
-      "en": "Type a time",
-      "ja": "時刻を入力",
-      "zh": "输入时间"
-    },
-    "reh.typeFor": {
-      "en": "Type a time for {day}",
-      "ja": "{day}の時刻を入力",
-      "zh": "输入{day}的时间"
+      "en": "Type a time instead",
+      "ja": "時刻で入力",
+      "zh": "改为输入时间"
     },
     "reh.nothing": {
       "en": "Nothing marked",
@@ -1925,6 +1915,116 @@
       "en": "{hours} on 1 day",
       "ja": "1日、計{hours}",
       "zh": "1天，共{hours}"
+    },
+    "reh.instrument": {
+      "en": "Instrument",
+      "ja": "楽器",
+      "zh": "乐器"
+    },
+    "reh.other": {
+      "en": "Other",
+      "ja": "その他",
+      "zh": "其他"
+    },
+    "reh.otherPart": {
+      "en": "Which?",
+      "ja": "楽器・役割",
+      "zh": "具体是？"
+    },
+    "reh.saveMe": {
+      "en": "Save",
+      "ja": "保存",
+      "zh": "保存"
+    },
+    "reh.change": {
+      "en": "Change",
+      "ja": "変更",
+      "zh": "修改"
+    },
+    "reh.once": {
+      "en": "You enter this only once. Next time, this phone opens straight to the calendar.",
+      "ja": "入力は最初の1回だけです。次回からは、この端末ですぐにカレンダーが開きます。",
+      "zh": "只需填写一次。下次在这台手机上会直接打开日历。"
+    },
+    "reh.onList": {
+      "en": "Already on the list? Tap your name.",
+      "ja": "リストにお名前があれば、押すだけで始められます。",
+      "zh": "名单上已有你的名字？直接点击即可。"
+    },
+    "reh.undo": {
+      "en": "Undo",
+      "ja": "元に戻す",
+      "zh": "撤销"
+    },
+    "reh.same": {
+      "en": "Same as the week before",
+      "ja": "前の週と同じ",
+      "zh": "与前一周相同"
+    },
+    "reh.day": {
+      "en": "Day",
+      "ja": "日付",
+      "zh": "日期"
+    },
+    "reh.earlier": {
+      "en": "Earlier days",
+      "ja": "前の日程",
+      "zh": "前面的日期"
+    },
+    "reh.later": {
+      "en": "Later days",
+      "ja": "次の日程",
+      "zh": "后面的日期"
+    },
+    "reh.next": {
+      "en": "Next days ({n}/{all})",
+      "ja": "次の日程へ（{n}/{all}）",
+      "zh": "后面的日期（{n}/{all}）"
+    },
+    "reh.composer": {
+      "en": "composer",
+      "ja": "作曲",
+      "zh": "作曲"
+    },
+    "reh.m.tick": {
+      "en": "Tick who has to be there.",
+      "ja": "参加が必要な人にチェックを入れてください。",
+      "zh": "请勾选必须到场的人。"
+    },
+    "reh.m.answeredN": {
+      "en": "{n} answered",
+      "ja": "{n}人が回答",
+      "zh": "{n}人已回复"
+    },
+    "reh.m.days": {
+      "en": "Calendar",
+      "ja": "カレンダー",
+      "zh": "日历"
+    },
+    "reh.m.daysHow": {
+      "en": "The numbers say how many of the ticked people are free, Sengawa on the left and Chofu on the right. Burgundy is everyone. Tap a day to see who.",
+      "ja": "数字はチェックした人のうち空いている人数です（左が仙川、右が調布）。赤は全員です。日付を押すと、誰が空いているか見られます。",
+      "zh": "数字表示勾选的人中有几位有空，左边是仙川，右边是调布。红色表示所有人都有空。点击某一天可查看是谁。"
+    },
+    "reh.m.known": {
+      "en": "From earlier pieces, one tap to add",
+      "ja": "以前の曲の奏者（押すと追加）",
+      "zh": "以前曲目的演奏者（点击添加）"
+    },
+    "reh.m.size": {
+      "en": "How many people, you included",
+      "ja": "人数（自分を含む）",
+      "zh": "人数（包括你自己）"
+    },
+    "reh.m.sizeNone": {
+      "en": "Not sure",
+      "ja": "未定",
+      "zh": "不确定"
+    },
+    "reh.m.name": {
+      "en": "Name",
+      "ja": "名前",
+      "zh": "姓名"
     },
     "reh.err.gone": {
       "en": "This link no longer works. Write to me and I will send you a new one.",
@@ -2072,14 +2172,9 @@
       "zh": "演奏者"
     },
     "reh.m.waiting": {
-      "en": "Waiting for {names}. Tick who has to be there.",
-      "ja": "未回答：{names}。参加が必要な人にチェックを入れてください。",
-      "zh": "等待回复：{names}。请勾选必须到场的人。"
-    },
-    "reh.m.allIn": {
-      "en": "Everyone has answered. Tick who has to be there.",
-      "ja": "全員が回答しました。参加が必要な人にチェックを入れてください。",
-      "zh": "所有人都已回复。请勾选必须到场的人。"
+      "en": "Waiting for {names}.",
+      "ja": "未回答：{names}。",
+      "zh": "等待回复：{names}。"
     },
     "reh.m.answeredOn": {
       "en": "Answered {date}",
@@ -2176,16 +2271,6 @@
       "ja": "保存しました",
       "zh": "已保存"
     },
-    "reh.m.score": {
-      "en": "Day by day",
-      "ja": "日ごとの一覧",
-      "zh": "逐日查看"
-    },
-    "reh.m.noneFree": {
-      "en": "Nobody is free",
-      "ja": "空いている人なし",
-      "zh": "无人有空"
-    },
     "reh.m.together": {
       "en": "Together",
       "ja": "全員",
@@ -2196,15 +2281,10 @@
       "ja": "曲名",
       "zh": "曲目"
     },
-    "reh.m.composer": {
-      "en": "composer",
-      "ja": "作曲",
-      "zh": "作曲"
-    },
     "reh.m.playersHow": {
-      "en": "Performers pick their name from this list. Leave yourself on it if you want to be there.",
-      "ja": "奏者はこのリストから自分の名前を選びます。自分も参加する場合は残しておいてください。",
-      "zh": "演奏者会从此名单中选择自己的名字。如果你也要到场，请保留你的名字。"
+      "en": "You do not have to type anyone in: performers add themselves when they open the link. Add a name only if you want to see that they have not answered yet.",
+      "ja": "名前の入力は不要です。奏者がリンクを開いて自分で登録します。未回答かどうかを確認したい人だけ、ここで追加してください。",
+      "zh": "无需输入任何人：演奏者打开链接后会自己登记。只有想看到谁还没回复时，才需要在这里添加名字。"
     },
     "reh.m.add": {
       "en": "Add a performer",
@@ -2292,9 +2372,9 @@
       "zh": "保留"
     },
     "reh.msg.invite": {
-      "en": "Hello,\n\nI would like to find rehearsal times for “{title}”. Could you mark when you are free, and whether Sengawa or Chofu works for you?\n\n{url}\n\nThank you,\nYufei",
-      "ja": "お世話になっております。黄昱斐です。\n\n「{title}」のリハーサル日程を調整しております。お手数ですが、下記のページからご都合のよい日時と場所（仙川・調布）をお知らせいただけますでしょうか。\n\n{url}\n\nどうぞよろしくお願いいたします。",
-      "zh": "你好！\n\n我在安排《{title}》的排练时间。麻烦在下面的页面标出你有空的时间，以及方便的地点（仙川或调布）：\n\n{url}\n\n谢谢！\n黄昱斐"
+      "en": "Hello,\n\nI would like to find rehearsal times for “{title}”. Could you open this page and drag over the hours you are free, at Sengawa or Chofu? You only need your name and instrument.\n\n{url}\n\nThank you,\nYufei",
+      "ja": "お世話になっております。黄昱斐です。\n\n「{title}」のリハーサル日程を調整しております。お手数ですが、下記のページからご都合のよい日時と場所（仙川・調布）をお知らせいただけますでしょうか。お名前と楽器を入れて、空いている時間をなぞるだけです。\n\n{url}\n\nどうぞよろしくお願いいたします。",
+      "zh": "你好！\n\n我在安排《{title}》的排练时间。麻烦打开下面的页面，在日历上划出你有空的时间，以及方便的地点（仙川或调布）。只需填写姓名和乐器：\n\n{url}\n\n谢谢！\n黄昱斐"
     },
     "reh.msg.set": {
       "en": "Hello,\n\nThe rehearsals for “{title}” are set:\n\n{lines}\n\nThey are also here: {url}\n\nThank you,\nYufei",

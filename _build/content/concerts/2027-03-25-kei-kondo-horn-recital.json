@@ -1,0 +1,43 @@
+{
+  "slug": "2027-03-25-kei-kondo-horn-recital",
+  "id": "c-2027-03-25-kondo",
+  "title": {
+    "original": "近藤圭ホルンリサイタル",
+    "originalLang": "ja",
+    "en": "Kei Kondo Horn Recital"
+  },
+  "series": {
+    "original": "現音in関西",
+    "originalLang": "ja"
+  },
+  "start": {
+    "date": "2027-03-25",
+    "time": "19:00"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "v-toyonaka-small-hall",
+  "eventType": [],
+  "performances": [
+    {
+      "work": "w-pipes-of-heaven-and-earth",
+      "premiere": "world",
+      "performers": [
+        "p-kei-kondo"
+      ]
+    }
+  ],
+  "organizer": {
+    "name": {
+      "original": "日本現代音楽協会",
+      "originalLang": "ja",
+      "en": "Japan Society for Contemporary Music"
+    },
+    "url": "https://www.jscm.net/"
+  },
+  "officialUrl": "https://www.jscm.net/kondo_hr_lecture/",
+  "status": "confirmed",
+  "visibility": "public",
+  "review": "approved",
+  "source": "Date, time and venue: the JSCM's public page (checked 25 Dec 2026). Flyer and tickets not published yet.",
+  "updated": "2026-12-25"
+}

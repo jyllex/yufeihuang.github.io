@@ -100,6 +100,46 @@
       "url": null,
       "accessibility": null,
       "mapsQuery": "東京オペラシティ リサイタルホール"
+    },
+    {
+      "id": "v-bechstein-centrum-tokyo",
+      "name": {
+        "original": "ベヒシュタイン・セントラム東京",
+        "originalLang": "ja",
+        "en": "Bechstein Centrum Tokyo"
+      },
+      "city": {
+        "en": "Hibiya, Tokyo",
+        "ja": "東京・日比谷",
+        "zh": "东京日比谷"
+      },
+      "country": "JP",
+      "address": null,
+      "station": null,
+      "access": null,
+      "url": null,
+      "accessibility": null,
+      "mapsQuery": "ベヒシュタイン・セントラム東京"
+    },
+    {
+      "id": "v-toyonaka-small-hall",
+      "name": {
+        "original": "豊中市立文化芸術センター 小ホール",
+        "originalLang": "ja",
+        "en": "Small Hall, Toyonaka Performing Arts Center"
+      },
+      "city": {
+        "en": "Toyonaka, Osaka",
+        "ja": "大阪・豊中",
+        "zh": "大阪丰中"
+      },
+      "country": "JP",
+      "address": null,
+      "station": null,
+      "access": null,
+      "url": null,
+      "accessibility": null,
+      "mapsQuery": "豊中市立文化芸術センター"
     }
   ]
 }

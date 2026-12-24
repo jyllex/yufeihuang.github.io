@@ -120,6 +120,57 @@
         "ja": "コントラバス",
         "zh": "低音提琴"
       }
+    },
+    {
+      "id": "p-mariko-fukushi",
+      "kind": "person",
+      "name": {
+        "original": "福士マリ子",
+        "originalLang": "ja",
+        "en": "Mariko Fukushi"
+      },
+      "role": {
+        "en": "bassoon",
+        "ja": "ファゴット",
+        "zh": "大管"
+      }
+    },
+    {
+      "id": "p-kaori-ohsuga",
+      "kind": "person",
+      "name": {
+        "original": "大須賀かおり",
+        "originalLang": "ja",
+        "en": "Kaori Ohsuga"
+      },
+      "role": {
+        "en": "piano",
+        "ja": "ピアノ",
+        "zh": "钢琴"
+      }
+    },
+    {
+      "id": "p-kei-kondo",
+      "kind": "person",
+      "name": {
+        "original": "近藤圭",
+        "originalLang": "ja",
+        "en": "Kei Kondo"
+      },
+      "role": {
+        "en": "horn",
+        "ja": "ホルン",
+        "zh": "圆号"
+      }
+    },
+    {
+      "id": "p-ensemble-contemporary-alpha",
+      "kind": "ensemble",
+      "name": {
+        "original": "アンサンブル・コンテンポラリーα",
+        "originalLang": "ja",
+        "en": "Ensemble Contemporary α"
+      }
     }
   ]
 }

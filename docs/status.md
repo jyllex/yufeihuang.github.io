@@ -1,6 +1,13 @@
 # Status — December 2026 redesign (branch `redesign`)
 
-The live site on `main` is unchanged until the owner approves merging.
+`main` is live at www.yufeihuang.art since December 2026; `redesign` is where work happens.
+
+## Changes of 25 December 2026
+
+- New work: À L’ÉCOUTE for bassoon and piano (selected by the JSCM), with its own mechanism.
+- Three upcoming concerts (18, 19 and 25 March 2027). Only facts from the organisers' public
+  pages are used. Until an official flyer exists a concert gets a poster made of type
+  (`type_poster` in `partials/macros.html`); add `flyer` to its JSON and the flyer replaces it.
 
 ## 25 December 2026: rehearsal times (branch `rehearsals`)
 
