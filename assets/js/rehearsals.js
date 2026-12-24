@@ -3,7 +3,7 @@
  * the phone for every later piece; then draw the free hours down a calendar and send.
  * Marks stay in this browser until they are sent. */
 import { BOTH, PLACES, calendar, calendarLinks, connect, dateText, dayText, errorText, esc, hoursText, keepHash, lanes, newId, pack, pageData,
-  pager, pages, partText, rehearsalLine, saveFile, span, store, timeOptions, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=f49753d8d4";
+  pager, pages, partText, rehearsalLine, saveFile, span, store, timeOptions, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=cb4f94efd9";
 
 const PROFILE = "yh-reh-me";
 

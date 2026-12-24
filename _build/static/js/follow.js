@@ -30,7 +30,7 @@ export function mount(el, { player }) {
     mark.hidden = !bar;
     status.textContent = bar ? conf.bar.replace("{n}", bar.n) : conf[state];
     if (state === "after") return;                     // leave the last system in view
-    const at = bar || { ...bars[0], x: 0, w: 0 };
+    const at = bar || bars[0];                         // before it starts: the first bar, unmarked
     pages.forEach((p, i) => { p.hidden = i !== at.page; });
     win.style.setProperty("--y", at.y);
     win.style.setProperty("--x", at.x);
