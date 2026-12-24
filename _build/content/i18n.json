@@ -1695,6 +1695,16 @@
       "en": "These are short previews. Both pieces can be heard in full on the single {link}.",
       "ja": "ここでは一部のみ試聴できます。2曲とも、シングル『{link}』で全曲をお聴きいただけます。",
       "zh": "此处仅提供片段试听。两首乐曲的完整版收录于单曲《{link}》。"
+    },
+    "piece.resonance": {
+      "en": "Hold one of the bassoon’s low notes and the piano’s strings begin to stir. Let go, and only the four caught ones keep ringing (← → and Space).",
+      "ja": "ファゴットの低い音を押し続けると、ピアノの弦が震えはじめます。離すと、捕らえられた四本だけが残ります（← → とスペースキーでも）。",
+      "zh": "按住大管的低音，钢琴的弦会开始颤动。松开后，只有被留住的四根弦继续振动（也可用 ← → 和空格键）。"
+    },
+    "event.posterNote": {
+      "en": "A text poster for now. The official flyer will go here when it’s out.",
+      "ja": "文字だけの仮ポスターです。公式チラシができ次第、差し替えます。",
+      "zh": "暂用文字海报，正式传单公布后会替换。"
     }
   }
 }

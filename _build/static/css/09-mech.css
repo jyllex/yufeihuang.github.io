@@ -199,7 +199,7 @@
 .piece-canvas { display: block; width: 100%; cursor: grab; outline: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .piece-canvas:active { cursor: grabbing; }
 .piece-cells .piece-canvas, .piece-louvres .piece-canvas, .piece-hammers .piece-canvas, .piece-balance .piece-canvas { cursor: crosshair; }
-.piece-shatter .piece-canvas, .piece-dampers .piece-canvas { cursor: pointer; }
+.piece-shatter .piece-canvas, .piece-dampers .piece-canvas, .piece-resonance .piece-canvas { cursor: pointer; }
 .piece-canvas:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
 .piece.is-live .piece-frame > picture { display: none; }
 .piece-how { display: none; }

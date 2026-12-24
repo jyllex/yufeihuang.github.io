@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//yufeihuang.art//Concerts//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+BEGIN:STANDARD
+DTSTART:20260101T000000
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:c-2027-03-18-ec-alpha@yufeihuang.art
+DTSTAMP:20261224T164505Z
+LAST-MODIFIED:20261224T164505Z
+SEQUENCE:1
+DTSTART;TZID=Asia/Tokyo:20270318T190000
+SUMMARY:Ensemble Contemporary α: Regular Concert 2027
+LOCATION:Tokyo Opera City Recital Hall\, Tokyo
+DESCRIPTION:Yufei Huang: STUMME SCHWESTER (for flute\, oboe\, clarinet\, ba
+ ssoon\, horn and piano) — World première\nEnsemble Contemporary α
+URL:https://www.yufeihuang.art/concerts/2027-03-18-ensemble-contemporary-al
+ pha/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

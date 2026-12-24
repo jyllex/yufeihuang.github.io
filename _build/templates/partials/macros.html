@@ -131,6 +131,27 @@
 </li>
 {%- endmacro %}
 
+{# ------------------------------------------------------------ a poster made of type only, until the official flyer exists #}
+{% macro type_poster(p, c) -%}
+{%- set t = c._t -%}
+<span class="poster-type tone-{{ (t.start_date.day % 4) }}">
+  <span class="pt-top">
+    <span class="pt-day">{{ t.start_date.day }}</span>
+    <span class="pt-when"><span>{{ p.month(t.start_date.month) }}</span><span>{{ t.start_date.year }}</span><span>{{ p.weekday(t.start_date) }}</span>{% if t.start %}<span class="pt-time">{{ t.start.strftime('%H:%M') }}</span>{% endif %}</span>
+  </span>
+  <span class="pt-works">
+    {%- for perf in c.performances %}{% set w = S.work_by_id.get(perf.work) %}{% if w %}
+    <span class="pt-work"><span class="pt-worktitle{{ ' is-long' if w.title.original|length > 18 else '' }}"{% if w.title.originalLang %} lang="{{ p.html_lang_of(w.title.originalLang) }}"{% else %} lang="en"{% endif %}>{{ w.title.original }}</span><span class="pt-for">{{ p.instrumentation(w) }}{% if perf.premiere %}<br>{{ p.t('event.premiere.' ~ perf.premiere) }}{% endif %}</span></span>
+    {%- endif %}{% endfor %}
+  </span>
+  <span class="pt-foot">
+    <span class="pt-title">{{ p.name_of(c.title) }}</span>
+    <span class="pt-place">{{ concert_place(p, c) }}</span>
+    <span class="pt-name">Yufei Huang{% if p.lang != 'en' %} 黄昱斐{% endif %}</span>
+  </span>
+</span>
+{%- endmacro %}
+
 {# ------------------------------------------------------------ poster cards (concert lists, home) #}
 {% macro concert_card(p, c, heading='h3') -%}
 {%- set t = c._t -%}
@@ -141,12 +162,7 @@
     {%- if pimg -%}
     {{ p.picture(pimg, '', sizes='(min-width: 1100px) 330px, (min-width: 640px) 30vw, 86vw', widths=(360, 720, 1080), ratio=False) }}
     {%- else -%}
-    <span class="poster-type">
-      <span class="pt-date">{{ p.date_long(t.start_date, False) }}</span>
-      <span class="pt-title">{{ p.name_of(c.title) }}</span>
-      <span class="pt-works">{% for perf in c.performances %}{% if perf.work in S.work_by_id %}{{ S.work_by_id[perf.work].title.original }}{{ p.t('misc.listSep') if not loop.last }}{% endif %}{% endfor %}</span>
-      <span class="pt-name">Yufei Huang</span>
-    </span>
+    {{ type_poster(p, c) }}
     {%- endif -%}
   </a>
   <div class="ccard-text">

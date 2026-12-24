@@ -1,0 +1,39 @@
+{
+  "slug": "2027-03-18-ensemble-contemporary-alpha",
+  "id": "c-2027-03-18-ec-alpha",
+  "title": {
+    "original": "アンサンブル・コンテンポラリーα 定期公演2027",
+    "originalLang": "ja",
+    "en": "Ensemble Contemporary α: Regular Concert 2027"
+  },
+  "start": {
+    "date": "2027-03-18",
+    "time": "19:00"
+  },
+  "timeZone": "Asia/Tokyo",
+  "venue": "v-tokyo-opera-city-recital-hall",
+  "eventType": [],
+  "performances": [
+    {
+      "work": "w-stumme-schwester",
+      "premiere": "world",
+      "performers": [
+        "p-ensemble-contemporary-alpha"
+      ]
+    }
+  ],
+  "organizer": {
+    "name": {
+      "original": "アンサンブル・コンテンポラリーα",
+      "originalLang": "ja",
+      "en": "Ensemble Contemporary α"
+    },
+    "url": "https://www.contemporary-alpha.com/"
+  },
+  "officialUrl": "https://www.contemporary-alpha.com/callforworks2027",
+  "status": "confirmed",
+  "visibility": "public",
+  "review": "approved",
+  "source": "Date, time, venue and title: the ensemble's public call for works 2027 page (checked 25 Dec 2026). Flyer, tickets and the rest of the programme not published yet; add them when they are.",
+  "updated": "2026-12-25"
+}

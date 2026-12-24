@@ -531,6 +531,148 @@ const EFFECTS = {
     };
   },
 
+  /* À L’ÉCOUTE — the piano's strings under the opening of the score. Hold one of the bassoon's
+     two low notes (B♭1, E♭2): the dampers rise and the strings that share its partials stir.
+     Four keys are pressed without a hammer; let go, the dampers fall, and only those four go
+     on ringing — the chord the score writes on its Resonance staff, which inks itself in.
+     Pitches are read from the score; which strings answer is the harmonic series against
+     equal temperament, so partials that fall between the keys (7, 11, 13) wake nothing. */
+  resonance(a) {
+    const SW = 2222, SH = 930;                       // the fragment's own pixel grid
+    const NOTES = [
+      { midi: 34, x: 362, y: 224, from: 500, to: 1577, keys: [70, 72, 77, 82] },   // B♭1: B♭4 C5 F5 B♭5
+      { midi: 39, x: 1621, y: 200, from: 1760, to: SW, keys: [70, 75, 77, 82] },   // E♭2: B♭4 E♭5 F5 B♭5
+    ];
+    const LO = 21, N = 88, FREE = 90;                // above F♯6 a piano has no dampers
+    const CATCH = .45, MIN = .95;                    // seconds: the silent keys go down; the shortest breath
+    const black = (m) => [1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
+    for (const n of NOTES) {
+      n.res = new Float32Array(N); n.late = new Float32Array(N);
+      for (let h = 1; h <= 20; h++) {
+        const at = n.midi + 12 * Math.log2(h), k = Math.round(at), cents = (at - k) * 100;
+        if (k < LO || k >= LO + N) continue;
+        n.res[k - LO] = Math.max(n.res[k - LO], Math.exp(-Math.pow(cents / 13, 2)) / Math.pow(h, .28));
+        n.late[k - LO] = h * .025;
+      }
+    }
+    const amp = new Float32Array(N), lift = new Float32Array(N), fall = new Float32Array(N), press = new Float32Array(N);
+    const trace = [0, 0];
+    let sel = 0, on = false, finger = false, hover = false, t = 0, clock = 0, caught = null, narrow = false;
+    let xs = [], ww = 0, view = { x: 0, y: 0, w: SW, h: SH };
+
+    const width = () => a.canvas.parentElement?.clientWidth || a.W;
+    const pick = (w) => (w < 560 ? { x: 0, y: 20, w: 964, h: 850 } : { x: 0, y: 0, w: SW, h: SH });
+    const start = (i) => { sel = i; on = finger = true; t = 0; caught = null; };
+    const release = () => { on = false; caught = new Set(NOTES[sel].keys.map((k) => k - LO)); };
+    const near = (x) => (narrow || x < a.W * .5 ? 0 : 1);
+
+    return {
+      get ratio() { const w = width(), v = pick(w); return v.h / v.w + (w < 560 ? .46 : .235); },
+      resize() {
+        narrow = a.W < 560; view = pick(a.W); if (narrow) sel = 0;
+        ww = a.W / 52; xs = []; let c = 0;
+        for (let i = 0; i < N; i++) { if (black(i + LO)) xs[i] = c * ww; else { xs[i] = (c + .5) * ww; c++; } }
+      },
+      move(x) { hover = true; if (!on) sel = near(x); },
+      down(x) { start(near(x)); },
+      up() { finger = false; if (on && t >= MIN) release(); },
+      leave() { hover = false; },
+      key(e) {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") { if (!on && !narrow) sel = e.key === "ArrowRight" ? 1 : 0; hover = true; return true; }
+        if (e.key === " " || e.key === "Enter") { hover = true; if (!e.repeat && !finger) start(sel); return true; }
+        return false;
+      },
+      keyup(e) { if (e.key === " " || e.key === "Enter") { finger = false; if (on && t >= MIN) release(); return true; } return false; },
+      step(dt) {
+        clock += dt;
+        const n = NOTES[sel];
+        if (on) { t += dt; if (!finger && t >= MIN) release(); }
+        const down = on && t > CATCH ? n.keys : null;
+        let ring = 0, moving = on;
+        for (let i = 0; i < N; i++) {
+          const kept = caught ? caught.has(i) : false, free = i + LO > FREE;
+          const up = on || kept;
+          if (up) { lift[i] += (1 - lift[i]) * Math.min(1, dt * 11); fall[i] = 0; }
+          else if (lift[i] > 0 || fall[i]) { fall[i] += 9 * dt; lift[i] -= fall[i] * dt * 2; if (lift[i] < 0) { lift[i] = 0; fall[i] = fall[i] > .8 ? -fall[i] * .2 : 0; } moving = true; }
+          const p = (down && down.includes(i + LO)) || kept ? 1 : 0;
+          press[i] += (p - press[i]) * Math.min(1, dt * 14);
+          if (on) amp[i] += (n.res[i] * (1 - Math.exp(-Math.max(0, t - n.late[i]) * 2.6)) - amp[i]) * Math.min(1, dt * 7);
+          else amp[i] *= Math.exp(-dt * (kept ? .3 : free ? 5 : 16 * (1 - lift[i]) + 1));
+          if (amp[i] < .004) amp[i] = 0; else moving = true;
+          if (Math.abs(press[i] - p) > .01) moving = true;
+          if (kept) ring = Math.max(ring, amp[i]);
+        }
+        if (caught && ring < .045) { caught = null; moving = true; }
+        for (let k = 0; k < 2; k++) {
+          const goal = k === sel && (down || caught) ? (caught ? clamp(ring * 3.2, 0, 1) : 1) : 0;
+          trace[k] += (goal - trace[k]) * Math.min(1, dt * (goal > trace[k] ? 4 : 2));
+          if (Math.abs(goal - trace[k]) > .004) moving = true; else trace[k] = goal;
+        }
+        return moving;
+      },
+      draw() {
+        const ctx = a.ctx, C = a.colors, s = a.W / view.w, k = a.img.naturalWidth / SW, nh = view.h * s;
+        const put = (x0, y0, x1, y1, dy = 0) => ctx.drawImage(a.img, x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k, (x0 - view.x) * s, (y0 - view.y) * s + dy, (x1 - x0) * s, (y1 - y0) * s);
+        const right = view.x + view.w;
+        a.paper(); a.ink();
+        // everything but the Resonance staff, which is not played: it stays pale until it is caught
+        put(view.x, view.y, right, 330); put(view.x, 330, 320, 444); put(view.x, 444, right, view.y + view.h);
+        a.ink(false); ctx.fillStyle = C.bg;
+        const marks = [[503, 592], [1762, 1850]];
+        marks.forEach(([x0, x1], i) => { if (x0 < right) { ctx.globalAlpha = .78 * (1 - trace[i]); ctx.fillRect((x0 - view.x) * s, (446 - view.y) * s, (x1 - x0) * s, 38 * s); } });
+        a.ink();
+        const band = (x0, x1, v, shake) => {
+          x1 = Math.min(x1, right); if (x0 >= x1) return;
+          ctx.globalAlpha = .22 + .78 * v;
+          if (shake < .05) { put(x0, 330, x1, 444); return; }
+          for (let x = x0; x < x1; x += 12) put(x, 330, Math.min(x1, x + 12), 444, Math.sin(x * .021 + clock * 19) * shake);
+        };
+        band(320, 500, 0, 0); band(1577, 1760, 0, 0);
+        NOTES.forEach((n, i) => band(n.from, n.to, trace[i], i === sel && (caught || on) ? trace[i] * Math.min(1.1, 1.6 * s) : 0));
+        ctx.globalAlpha = 1;
+        // the two low notes you can hold
+        NOTES.forEach((n, i) => {
+          if (n.x > right) return;
+          const x = (n.x - view.x) * s, y = (n.y - view.y) * s, live = i === sel && (on || hover);
+          a.ink(); ctx.fillStyle = C.accent; ctx.beginPath(); ctx.ellipse(x, y, 9.5 * s, 5 * s, -.5, 0, TAU); ctx.fill(); a.ink(false);
+          ctx.strokeStyle = C.accent; ctx.lineWidth = 1.25; ctx.globalAlpha = live ? 1 : .45;
+          const r = Math.max(13, 30 * s) + (on && i === sel ? 2.5 + Math.sin(clock * 24) * 1.1 : 0);
+          ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1;
+        });
+        // the keyboard, the dampers and the strings behind it
+        const y0 = nh + a.W * (narrow ? .035 : .014), kh = narrow ? 20 : Math.max(18, a.W * .022), fh = narrow ? 7 : 9;
+        const ys = y0 + kh + fh + 7, hs = a.H - ys - 5;
+        ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.beginPath();
+        for (let c = 0; c <= 52; c++) { const x = Math.min(a.W - .5, Math.round(c * ww) + .5); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + kh); }
+        ctx.moveTo(0, y0 + .5); ctx.lineTo(a.W, y0 + .5); ctx.moveTo(0, y0 + kh - .5); ctx.lineTo(a.W, y0 + kh - .5); ctx.stroke();
+        for (let i = 0; i < N; i++) if (!black(i + LO) && press[i] > .02) { ctx.globalAlpha = press[i]; ctx.fillStyle = C.accent; ctx.fillRect(xs[i] - ww / 2 + 1, y0 + 1, ww - 1, kh - 2); }
+        ctx.globalAlpha = 1;
+        for (let i = 0; i < N; i++) if (black(i + LO)) {
+          const bw = ww * .56; ctx.fillStyle = C.ink; ctx.fillRect(xs[i] - bw / 2, y0, bw, kh * .62);
+          if (press[i] > .02) { ctx.globalAlpha = press[i]; ctx.fillStyle = C.accent; ctx.fillRect(xs[i] - bw / 2, y0, bw, kh * .62); ctx.globalAlpha = 1; }
+        }
+        const ease = (u) => { const v = clamp((u - .12) / .88, 0, 1); return 1 - v * v * (3 - 2 * v); };
+        const len = (i) => hs * (.16 + .84 * ease(i / (N - 1)));
+        const reach = Math.min(ww * .95, 11);
+        for (let i = 0; i < N; i++) {
+          const x = xs[i], L = len(i), A = amp[i] * reach, mine = press[i] > .3, col = mine ? C.accent : C.ink2;
+          if (A > .25) {                                             // a sounding string, as the eye sees it: a spindle
+            ctx.fillStyle = ctx.strokeStyle = col;
+            ctx.beginPath(); ctx.moveTo(x, ys); ctx.quadraticCurveTo(x + A * 2, ys + L / 2, x, ys + L); ctx.quadraticCurveTo(x - A * 2, ys + L / 2, x, ys);
+            ctx.globalAlpha = mine ? .16 : .12; ctx.fill(); ctx.globalAlpha = .55; ctx.lineWidth = .75; ctx.stroke();
+          }
+          const sway = A > .25 ? Math.sin(clock * (17 + i * .31) + i) * A * 2 : 0;
+          ctx.globalAlpha = mine ? 1 : .62; ctx.strokeStyle = col; ctx.lineWidth = Math.max(.6, 1.7 - i * .0135);
+          ctx.beginPath(); ctx.moveTo(x, y0 + kh); ctx.lineTo(x, ys); ctx.quadraticCurveTo(x + sway, ys + L / 2, x, ys + L); ctx.stroke();
+          if (i + LO <= FREE) { ctx.globalAlpha = 1; ctx.fillStyle = mine ? C.accent : C.ink; const w = Math.max(2, ww * .4); ctx.fillRect(x - w / 2, ys - fh - lift[i] * 5, w, fh); }
+        }
+        ctx.globalAlpha = 1; ctx.strokeStyle = C.ink; ctx.lineWidth = 1.25; ctx.beginPath();  // the bridge
+        for (let i = 0; i < N; i++) ctx[i ? "lineTo" : "moveTo"](xs[i], ys + len(i) + 1);
+        ctx.stroke();
+      },
+    };
+  },
+
   /* Nocturnal Misalignment // 03:47 AM — three printing plates (bassoon, cello, contrabass)
      that will not stay in register. Drag sideways to bring them together; let go and they
      drift apart again, slowly, as they do at that hour. */

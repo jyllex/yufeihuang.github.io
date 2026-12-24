@@ -14,7 +14,8 @@ Updated 20 Dec 2026, third round.
    every file it opens, so the reworked files show your old style when opened. Change it to
    `yh_guitar_arrangement` (or turn it off) to see the new layout.
 3. **Upcoming premieres** — STUMME SCHWESTER (ECα, spring 2027) and The Pipes of Heaven and
-   Earth (Kei Kondo, March 2027): concert details once announced.
+   Earth (Kei Kondo, March 2027): both on the site since 25 Dec 2026, with À L’ÉCOUTE
+   (Mariko Fukushi, 19 March 2027). Still to come: official flyers, tickets, doors, full programmes.
 4. **Not converted** — 永远的花火 (Lingering Blossom) and 海螺里的回音 exist only as MuseScore
    files, and 15 loose .gp files sit outside `00 完成`. Add any of them?
 5. **Approve drafts** — "awards and selections" wording and the news entries.
@@ -39,7 +40,7 @@ listed (the catalogue currently holds 16 entries).
 
 ## 3. Concerts
 
-- **Upcoming** (none on the site yet): official flyer (original file), official title as
+- **Upcoming** (three in March 2027, with text-only posters): official flyer (original file), official title as
   printed, date, 開場/開演, venue name + address + nearest station, performers, ticket prices,
   ticket/reservation link or method, 情報解禁日 (announcement date) if there is an embargo.
 - **Past**: flyer and start time for the 5 June 2025 Showa 第29回作曲作品発表; JSCM final
