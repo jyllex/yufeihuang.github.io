@@ -69,6 +69,8 @@
     padding: .45rem .8rem;
     min-height: 40px;
     align-items: center;
+    flex: none;
+    white-space: nowrap;
     font-size: var(--t-small);
   }
   .menu-close-label { display: none; }

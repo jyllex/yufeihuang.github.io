@@ -1695,6 +1695,611 @@
       "en": "These are short previews. Both pieces can be heard in full on the single {link}.",
       "ja": "ここでは一部のみ試聴できます。2曲とも、シングル『{link}』で全曲をお聴きいただけます。",
       "zh": "此处仅提供片段试听。两首乐曲的完整版收录于单曲《{link}》。"
+    },
+    "reh.title": {
+      "en": "Rehearsal times",
+      "ja": "リハーサル日程",
+      "zh": "排练时间"
+    },
+    "reh.loading": {
+      "en": "Loading …",
+      "ja": "読み込み中……",
+      "zh": "载入中……"
+    },
+    "reh.noscript": {
+      "en": "This page needs JavaScript. You can also send me your times by email:",
+      "ja": "このページの表示にはJavaScriptが必要です。ご都合はメールでもお受けしています：",
+      "zh": "此页面需要启用 JavaScript。也可以通过邮件告诉我你的时间："
+    },
+    "reh.needLink": {
+      "en": "This page opens from the link I sent you. If it does not work, write to me.",
+      "ja": "お送りしたリンクから開くページです。うまく開かないときは、メールでご連絡ください。",
+      "zh": "请通过我发给你的链接打开此页面。如果打不开，请写邮件给我。"
+    },
+    "reh.retry": {
+      "en": "Try again",
+      "ja": "もう一度試す",
+      "zh": "重试"
+    },
+    "reh.sengawa": {
+      "en": "Sengawa",
+      "ja": "仙川",
+      "zh": "仙川"
+    },
+    "reh.chofu": {
+      "en": "Chofu",
+      "ja": "調布",
+      "zh": "调布"
+    },
+    "reh.both": {
+      "en": "Both places",
+      "ja": "どちらでも",
+      "zh": "两处都可以"
+    },
+    "reh.either": {
+      "en": "Sengawa or Chofu",
+      "ja": "仙川・調布",
+      "zh": "仙川或调布"
+    },
+    "reh.hours": {
+      "en": "{n} h",
+      "ja": "{n}時間",
+      "zh": "{n}小时"
+    },
+    "reh.sep": {
+      "en": ", ",
+      "ja": "、",
+      "zh": "，"
+    },
+    "reh.comma": {
+      "en": ", ",
+      "ja": "、",
+      "zh": "、"
+    },
+    "reh.setHead": {
+      "en": "Rehearsals that are set",
+      "ja": "決まったリハーサル",
+      "zh": "已确定的排练"
+    },
+    "reh.calFile": {
+      "en": "Calendar file",
+      "ja": "カレンダーファイル",
+      "zh": "日历文件"
+    },
+    "reh.calName": {
+      "en": "Rehearsal: {title}",
+      "ja": "リハーサル：{title}",
+      "zh": "排练：{title}"
+    },
+    "reh.who": {
+      "en": "Who are you?",
+      "ja": "お名前を選んでください",
+      "zh": "请选择你的名字"
+    },
+    "reh.answered": {
+      "en": "Already sent",
+      "ja": "送信済み",
+      "zh": "已提交"
+    },
+    "reh.notListed": {
+      "en": "My name is not here",
+      "ja": "名前が見つからない場合",
+      "zh": "没有我的名字"
+    },
+    "reh.name": {
+      "en": "Name",
+      "ja": "お名前",
+      "zh": "姓名"
+    },
+    "reh.part": {
+      "en": "Part",
+      "ja": "パート",
+      "zh": "声部"
+    },
+    "reh.continue": {
+      "en": "Continue",
+      "ja": "次へ",
+      "zh": "继续"
+    },
+    "reh.notMe": {
+      "en": "Not me",
+      "ja": "別の名前を選ぶ",
+      "zh": "不是我"
+    },
+    "reh.when": {
+      "en": "When are you free?",
+      "ja": "ご都合のよい時間",
+      "zh": "你什么时候有空？"
+    },
+    "reh.how": {
+      "en": "Drag across a day to mark the time you are free. A click marks one hour. Drag over marked time to clear it.",
+      "ja": "空いている時間を横になぞってください。軽く押すと1時間分つきます。もう一度なぞると消えます。",
+      "zh": "在日期条上横向拖动，标出你有空的时间。点一下标记一小时，在已标记处再拖一次即可清除。"
+    },
+    "reh.pen": {
+      "en": "Marking for",
+      "ja": "場所",
+      "zh": "地点"
+    },
+    "reh.noDates": {
+      "en": "All the dates on this page have passed.",
+      "ja": "このページの日程はすべて終了しました。",
+      "zh": "此页面上的日期都已过去。"
+    },
+    "reh.type": {
+      "en": "Type a time",
+      "ja": "時刻を入力",
+      "zh": "输入时间"
+    },
+    "reh.typeFor": {
+      "en": "Type a time for {day}",
+      "ja": "{day}の時刻を入力",
+      "zh": "输入{day}的时间"
+    },
+    "reh.nothing": {
+      "en": "Nothing marked",
+      "ja": "未記入",
+      "zh": "未标记"
+    },
+    "reh.from": {
+      "en": "From",
+      "ja": "開始",
+      "zh": "开始"
+    },
+    "reh.to": {
+      "en": "To",
+      "ja": "終了",
+      "zh": "结束"
+    },
+    "reh.place": {
+      "en": "Place",
+      "ja": "場所",
+      "zh": "地点"
+    },
+    "reh.markFree": {
+      "en": "Mark as free",
+      "ja": "空きにする",
+      "zh": "标为有空"
+    },
+    "reh.clear": {
+      "en": "Clear",
+      "ja": "消す",
+      "zh": "清除"
+    },
+    "reh.clearing": {
+      "en": "clear",
+      "ja": "を消す",
+      "zh": "清除"
+    },
+    "reh.order": {
+      "en": "The end has to be later than the start.",
+      "ja": "終了は開始より後の時刻にしてください。",
+      "zh": "结束时间必须晚于开始时间。"
+    },
+    "reh.note": {
+      "en": "Anything I should know?",
+      "ja": "備考（あれば）",
+      "zh": "有什么需要我知道的吗？"
+    },
+    "reh.privacy": {
+      "en": "Your times are stored in my Google account and used only to plan rehearsals. Until you send them they stay in this browser. Anyone with this link can open this page, so please do not pass it on.",
+      "ja": "ご記入の内容は私のGoogleアカウントに保存し、リハーサルの調整にのみ使います。送信するまでは、このブラウザにのみ残ります。リンクを知っている人は誰でもこのページを開けるため、ほかの方への共有はお控えください。",
+      "zh": "你填写的内容保存在我的 Google 账号中，仅用于安排排练；提交之前只保存在此浏览器中。任何拿到此链接的人都能打开本页面，请不要转发。"
+    },
+    "reh.send": {
+      "en": "Send my times",
+      "ja": "送信する",
+      "zh": "提交时间"
+    },
+    "reh.sendNone": {
+      "en": "Send: none of these work",
+      "ja": "空いている日なしで送信",
+      "zh": "提交：都没有空"
+    },
+    "reh.sending": {
+      "en": "Sending …",
+      "ja": "送信中……",
+      "zh": "提交中……"
+    },
+    "reh.sent": {
+      "en": "Sent. You can change your times here any time.",
+      "ja": "送信しました。いつでもここで変更できます。",
+      "zh": "已提交。之后随时可以在这里修改。"
+    },
+    "reh.sentBefore": {
+      "en": "These are the times you sent.",
+      "ja": "前回送信した内容です。",
+      "zh": "这是你之前提交的时间。"
+    },
+    "reh.unsent": {
+      "en": "Not sent yet",
+      "ja": "まだ送信していません",
+      "zh": "尚未提交"
+    },
+    "reh.marked": {
+      "en": "{hours} on {d} days",
+      "ja": "{d}日間、計{hours}",
+      "zh": "{d}天，共{hours}"
+    },
+    "reh.markedOne": {
+      "en": "{hours} on 1 day",
+      "ja": "1日、計{hours}",
+      "zh": "1天，共{hours}"
+    },
+    "reh.err.gone": {
+      "en": "This link no longer works. Write to me and I will send you a new one.",
+      "ja": "このリンクは無効になりました。新しいリンクをお送りしますので、メールでご連絡ください。",
+      "zh": "此链接已失效。请写邮件给我，我会发新的链接。"
+    },
+    "reh.err.closed": {
+      "en": "This page is not open yet.",
+      "ja": "このページはまだ準備中です。",
+      "zh": "此页面尚未开放。"
+    },
+    "reh.err.offline": {
+      "en": "Could not reach the server. Nothing you marked is lost. Check the connection and try again.",
+      "ja": "サーバーに接続できませんでした。記入した内容は残っています。通信状況を確認して、もう一度お試しください。",
+      "zh": "无法连接服务器。你标记的内容不会丢失。请检查网络后重试。"
+    },
+    "reh.err.server": {
+      "en": "Something went wrong on the server. Try again in a minute.",
+      "ja": "サーバーでエラーが起きました。少し待ってから、もう一度お試しください。",
+      "zh": "服务器出错了。请稍后重试。"
+    },
+    "reh.err.person": {
+      "en": "This name is no longer on the list. Choose your name again.",
+      "ja": "この名前はリストにありません。もう一度お名前を選んでください。",
+      "zh": "此名字已不在名单上。请重新选择。"
+    },
+    "reh.err.full": {
+      "en": "The list is full. Write to me.",
+      "ja": "リストがいっぱいです。メールでご連絡ください。",
+      "zh": "名单已满。请写邮件给我。"
+    },
+    "reh.err.key": {
+      "en": "That key does not work. Open your private link again.",
+      "ja": "キーが正しくありません。専用リンクをもう一度開いてください。",
+      "zh": "密钥不正确。请重新打开你的专用链接。"
+    },
+    "reh.err.invalid": {
+      "en": "Something in the form is missing. Check the title, dates and times.",
+      "ja": "未記入の項目があります。曲名、日付、時刻を確認してください。",
+      "zh": "表格填写不完整。请检查标题、日期和时间。"
+    },
+    "reh.err.toobig": {
+      "en": "That is too much for one page. Use fewer dates or a shorter message.",
+      "ja": "一度に保存できる量を超えています。日数を減らすか、メッセージを短くしてください。",
+      "zh": "内容过多。请减少日期或缩短留言。"
+    },
+    "reh.m.title": {
+      "en": "Plan rehearsals",
+      "ja": "リハーサルを調整する",
+      "zh": "安排排练"
+    },
+    "reh.m.needKey": {
+      "en": "Only you can open this page. Use your private link, or enter its key here.",
+      "ja": "このページを開けるのは本人だけです。専用リンクから開くか、キーを入力してください。",
+      "zh": "只有你能打开此页面。请使用专用链接，或在此输入密钥。"
+    },
+    "reh.m.key": {
+      "en": "Key",
+      "ja": "キー",
+      "zh": "密钥"
+    },
+    "reh.m.open": {
+      "en": "Open",
+      "ja": "開く",
+      "zh": "打开"
+    },
+    "reh.m.new": {
+      "en": "New piece",
+      "ja": "新しい曲",
+      "zh": "新建曲目"
+    },
+    "reh.m.all": {
+      "en": "All pieces",
+      "ja": "すべての曲",
+      "zh": "所有曲目"
+    },
+    "reh.m.back": {
+      "en": "Back",
+      "ja": "戻る",
+      "zh": "返回"
+    },
+    "reh.m.edit": {
+      "en": "Change players or dates",
+      "ja": "奏者・日程を変更",
+      "zh": "修改演奏者或日期"
+    },
+    "reh.m.empty": {
+      "en": "No pieces yet. Add one, then send its link to the performers.",
+      "ja": "まだ曲がありません。曲を追加して、リンクを奏者に送ってください。",
+      "zh": "还没有曲目。新建一个，然后把链接发给演奏者。"
+    },
+    "reh.m.forget": {
+      "en": "Close this page on this device",
+      "ja": "この端末からログアウト",
+      "zh": "在此设备上退出"
+    },
+    "reh.m.answered": {
+      "en": "{n} of {all} answered",
+      "ja": "{all}人中{n}人が回答",
+      "zh": "{all}人中{n}人已回复"
+    },
+    "reh.m.invite": {
+      "en": "Ask the performers",
+      "ja": "奏者に依頼する",
+      "zh": "联系演奏者"
+    },
+    "reh.m.language": {
+      "en": "Language",
+      "ja": "言語",
+      "zh": "语言"
+    },
+    "reh.m.copyLink": {
+      "en": "Copy link",
+      "ja": "リンクをコピー",
+      "zh": "复制链接"
+    },
+    "reh.m.copyInvite": {
+      "en": "Copy message",
+      "ja": "依頼文をコピー",
+      "zh": "复制邀请信息"
+    },
+    "reh.m.copySet": {
+      "en": "Copy set dates",
+      "ja": "決定日程をコピー",
+      "zh": "复制确定的日程"
+    },
+    "reh.m.copied": {
+      "en": "Copied",
+      "ja": "コピーしました",
+      "zh": "已复制"
+    },
+    "reh.m.notCopied": {
+      "en": "Not copied",
+      "ja": "コピーできません",
+      "zh": "未能复制"
+    },
+    "reh.m.see": {
+      "en": "Open the performers’ page",
+      "ja": "奏者用ページを開く",
+      "zh": "打开演奏者页面"
+    },
+    "reh.m.players": {
+      "en": "Performers",
+      "ja": "奏者",
+      "zh": "演奏者"
+    },
+    "reh.m.waiting": {
+      "en": "Waiting for {names}. Tick who has to be there.",
+      "ja": "未回答：{names}。参加が必要な人にチェックを入れてください。",
+      "zh": "等待回复：{names}。请勾选必须到场的人。"
+    },
+    "reh.m.allIn": {
+      "en": "Everyone has answered. Tick who has to be there.",
+      "ja": "全員が回答しました。参加が必要な人にチェックを入れてください。",
+      "zh": "所有人都已回复。请勾选必须到场的人。"
+    },
+    "reh.m.answeredOn": {
+      "en": "Answered {date}",
+      "ja": "{date}に回答",
+      "zh": "{date}回复"
+    },
+    "reh.m.noAnswer": {
+      "en": "No answer yet",
+      "ja": "未回答",
+      "zh": "尚未回复"
+    },
+    "reh.m.change": {
+      "en": "Change times",
+      "ja": "時間を変更",
+      "zh": "修改时间"
+    },
+    "reh.m.enter": {
+      "en": "Enter times",
+      "ja": "時間を入力",
+      "zh": "填写时间"
+    },
+    "reh.m.free": {
+      "en": "When everyone is free",
+      "ja": "全員が空いている時間",
+      "zh": "大家都有空的时间"
+    },
+    "reh.m.noneYet": {
+      "en": "This fills in as soon as someone answers.",
+      "ja": "回答が届くとここに表示されます。",
+      "zh": "有人回复后，这里会显示结果。"
+    },
+    "reh.m.length": {
+      "en": "At least",
+      "ja": "最低",
+      "zh": "至少"
+    },
+    "reh.m.freeAll": {
+      "en": "All {n} performers are free at these times.",
+      "ja": "{n}人全員が空いている時間です。",
+      "zh": "{n}位演奏者都有空的时间。"
+    },
+    "reh.m.freeSome": {
+      "en": "All {n} ticked performers are free at these times ({all} on the list).",
+      "ja": "チェックした{n}人全員が空いている時間です（リストは{all}人）。",
+      "zh": "勾选的{n}人都有空的时间（名单共{all}人）。"
+    },
+    "reh.m.closest": {
+      "en": "No time works for all {n}. These work for {best}.",
+      "ja": "{n}人全員が空いている時間はありません。{best}人が空いている時間です。",
+      "zh": "没有{n}人都有空的时间。以下时间有{best}人有空。"
+    },
+    "reh.m.nothing": {
+      "en": "Nobody ticked is free for that long. Try a shorter time.",
+      "ja": "この長さで空いている人がいません。時間を短くしてみてください。",
+      "zh": "勾选的人都没有这么长的空闲时间。请试试更短的时长。"
+    },
+    "reh.m.without": {
+      "en": "without {names}",
+      "ja": "{names}以外",
+      "zh": "除{names}外"
+    },
+    "reh.m.pick": {
+      "en": "Set",
+      "ja": "決める",
+      "zh": "确定"
+    },
+    "reh.m.showAll": {
+      "en": "Show all {n}",
+      "ja": "{n}件すべて表示",
+      "zh": "显示全部{n}个"
+    },
+    "reh.m.room": {
+      "en": "Room (optional)",
+      "ja": "部屋（任意）",
+      "zh": "房间（可选）"
+    },
+    "reh.m.set": {
+      "en": "Set this rehearsal",
+      "ja": "このリハーサルを決定",
+      "zh": "确定这次排练"
+    },
+    "reh.m.unset": {
+      "en": "Remove",
+      "ja": "取り消す",
+      "zh": "取消"
+    },
+    "reh.m.unsetFor": {
+      "en": "Remove the rehearsal on {day}",
+      "ja": "{day}のリハーサルを取り消す",
+      "zh": "取消{day}的排练"
+    },
+    "reh.m.saved": {
+      "en": "Saved",
+      "ja": "保存しました",
+      "zh": "已保存"
+    },
+    "reh.m.score": {
+      "en": "Day by day",
+      "ja": "日ごとの一覧",
+      "zh": "逐日查看"
+    },
+    "reh.m.noneFree": {
+      "en": "Nobody is free",
+      "ja": "空いている人なし",
+      "zh": "无人有空"
+    },
+    "reh.m.together": {
+      "en": "Together",
+      "ja": "全員",
+      "zh": "共同"
+    },
+    "reh.m.piece": {
+      "en": "Piece",
+      "ja": "曲名",
+      "zh": "曲目"
+    },
+    "reh.m.composer": {
+      "en": "composer",
+      "ja": "作曲",
+      "zh": "作曲"
+    },
+    "reh.m.playersHow": {
+      "en": "Performers pick their name from this list. Leave yourself on it if you want to be there.",
+      "ja": "奏者はこのリストから自分の名前を選びます。自分も参加する場合は残しておいてください。",
+      "zh": "演奏者会从此名单中选择自己的名字。如果你也要到场，请保留你的名字。"
+    },
+    "reh.m.add": {
+      "en": "Add a performer",
+      "ja": "奏者を追加",
+      "zh": "添加演奏者"
+    },
+    "reh.m.drop": {
+      "en": "Remove",
+      "ja": "削除",
+      "zh": "删除"
+    },
+    "reh.m.dates": {
+      "en": "Dates",
+      "ja": "日程",
+      "zh": "日期"
+    },
+    "reh.m.first": {
+      "en": "First day",
+      "ja": "最初の日",
+      "zh": "第一天"
+    },
+    "reh.m.last": {
+      "en": "Last day",
+      "ja": "最後の日",
+      "zh": "最后一天"
+    },
+    "reh.m.datesHow": {
+      "en": "{n} days. Click a day to leave it out.",
+      "ja": "{n}日間。除きたい日を押してください。",
+      "zh": "共{n}天。点击可排除某一天。"
+    },
+    "reh.m.datesNone": {
+      "en": "Choose the first and last day.",
+      "ja": "最初の日と最後の日を選んでください。",
+      "zh": "请选择第一天和最后一天。"
+    },
+    "reh.m.datesMany": {
+      "en": "Choose 62 days or fewer.",
+      "ja": "62日以内にしてください。",
+      "zh": "请选择不超过62天。"
+    },
+    "reh.m.from": {
+      "en": "Earliest time",
+      "ja": "開始可能時刻",
+      "zh": "最早时间"
+    },
+    "reh.m.to": {
+      "en": "Latest time",
+      "ja": "終了時刻",
+      "zh": "最晚时间"
+    },
+    "reh.m.note": {
+      "en": "Message at the top of their page (optional)",
+      "ja": "奏者用ページに載せるメッセージ（任意）",
+      "zh": "显示在演奏者页面顶部的留言（可选）"
+    },
+    "reh.m.create": {
+      "en": "Save and get the link",
+      "ja": "保存してリンクを作成",
+      "zh": "保存并获取链接"
+    },
+    "reh.m.save": {
+      "en": "Save changes",
+      "ja": "変更を保存",
+      "zh": "保存修改"
+    },
+    "reh.m.delete": {
+      "en": "Delete this piece",
+      "ja": "この曲を削除",
+      "zh": "删除此曲目"
+    },
+    "reh.m.sure": {
+      "en": "Delete the piece and everyone’s times?",
+      "ja": "曲と全員の回答を削除しますか？",
+      "zh": "删除此曲目和所有人的时间？"
+    },
+    "reh.m.deleteYes": {
+      "en": "Delete",
+      "ja": "削除する",
+      "zh": "删除"
+    },
+    "reh.m.deleteNo": {
+      "en": "Keep",
+      "ja": "やめる",
+      "zh": "保留"
+    },
+    "reh.msg.invite": {
+      "en": "Hello,\n\nI would like to find rehearsal times for “{title}”. Could you mark when you are free, and whether Sengawa or Chofu works for you?\n\n{url}\n\nThank you,\nYufei",
+      "ja": "お世話になっております。黄昱斐です。\n\n「{title}」のリハーサル日程を調整しております。お手数ですが、下記のページからご都合のよい日時と場所（仙川・調布）をお知らせいただけますでしょうか。\n\n{url}\n\nどうぞよろしくお願いいたします。",
+      "zh": "你好！\n\n我在安排《{title}》的排练时间。麻烦在下面的页面标出你有空的时间，以及方便的地点（仙川或调布）：\n\n{url}\n\n谢谢！\n黄昱斐"
+    },
+    "reh.msg.set": {
+      "en": "Hello,\n\nThe rehearsals for “{title}” are set:\n\n{lines}\n\nThey are also here: {url}\n\nThank you,\nYufei",
+      "ja": "お世話になっております。黄昱斐です。\n\n「{title}」のリハーサル日程が下記のとおり決まりました。\n\n{lines}\n\n下記のページからもご確認いただけます。\n{url}\n\nご調整いただきありがとうございました。当日はどうぞよろしくお願いいたします。",
+      "zh": "你好！\n\n《{title}》的排练时间已确定：\n\n{lines}\n\n也可以在这里查看：{url}\n\n谢谢！\n黄昱斐"
     }
   }
 }

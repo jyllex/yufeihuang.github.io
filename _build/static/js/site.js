@@ -253,6 +253,8 @@ const lazy = {
   piece: () => import("./pieces.js?v=__V__"),
   "guitar-tags": () => import("./guitar-tags.js?v=__V__"),
   module: () => import("./modules.js?v=__V__"),
+  rehearsals: () => import("./rehearsals.js?v=__V__"),
+  "rehearsals-manage": () => import("./rehearsals-manage.js?v=__V__"),
 };
 async function mountComponents(root) {
   initModes(root);

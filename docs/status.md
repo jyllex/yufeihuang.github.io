@@ -2,6 +2,13 @@
 
 The live site on `main` is unchanged until the owner approves merging.
 
+## 25 December 2026: rehearsal times (branch `rehearsals`)
+
+- New private pages where performers mark when and where (Sengawa, Chofu) they are free, and the
+  owner sees everyone's times, the stretches they share, and sets rehearsals. Needs its storage
+  script deployed once (docs/rehearsals.md) before it opens.
+- The menu button no longer breaks onto two lines on phones in Japanese.
+
 ## Changes of 20 December 2026, third round
 
 - Guitar list: an arrangement sold on MyMusicSheet links only there (12, five more found on

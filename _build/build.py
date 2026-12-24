@@ -183,6 +183,10 @@ class Builder:
             self.render("pages/about.html", P("/about/", kind="about", title=self.strings.t("about.title", lang), section="about", jsonld=[self.ld_person()]))
             self.render("pages/contact.html", P("/contact/", kind="contact", title=self.strings.t("contact.title", lang), section="contact"))
             self.render("pages/live.html", P("/live/", kind="live", title=self.strings.t("live.title", lang), body_class="is-live"))
+            # rehearsal times: reached by a private link only, so not in the menu, sitemap or search engines
+            for route, component, title in [("/rehearsals/", "rehearsals", "reh.title"), ("/rehearsals/manage/", "rehearsals-manage", "reh.m.title")]:
+                pg = P(route, kind="rehearsals", title=self.strings.t(title, lang), noindex=True)
+                self.render("pages/rehearsals.html", pg, component=component, data=self.rehearsal_data(pg))
             for t in S.texts:
                 self.render("pages/text.html", P(t["route"], kind="text", title=t["title"]["en"], section="works"), t=t)
         self.render("pages/404.html", Page(self, "/404.html", "en", kind="404", title="Page not found", noindex=True, langs=["en"]))
@@ -202,6 +206,16 @@ class Builder:
                 q = "?" + q
             target = pg.href(new) + q
             self.render("pages/redirect.html", pg, target=target, absolute=self.base_url + new + q)
+
+    def rehearsal_data(self, p):
+        """What the rehearsal pages need: their words in every language (messages are copied in the
+        performers' language, not the page's), day names and the address of the storage script."""
+        words = {l: {k[4:]: v[l] or v["en"] for k, v in self.strings.data.items() if k.startswith("reh.")} for l in i18n.LANGS}
+        return {"lang": p.lang, "strings": words, "months": i18n.MONTHS_EN,
+                "weekdays": {l: [i18n.weekday(dt.date(2024, 1, d), l, short=True) for d in range(1, 8)] for l in i18n.LANGS},
+                "email": self.store.site["email"], "endpoint": self.store.site.get("rehearsals", {}).get("endpoint", ""),
+                "demo": self.preview, "root": p.rel(".") + "/",
+                "works": [w["title"]["original"] for w in self.store.listed_works() if w.get("genre") == "classical"]}
 
     def work_description(self, w, lang):
         p = Page(self, "/", lang, kind="x")
@@ -398,6 +412,9 @@ class Builder:
         for p in sorted((BUILD / "static" / "js").rglob("*.js")):
             rel = "assets/js/" + str(p.relative_to(BUILD / "static" / "js"))
             self.files[rel] = p.read_text(encoding="utf-8").replace("__V__", self.version).encode("utf-8")
+        if self.preview:  # the rehearsal pages run the real storage script on invented data
+            demo = "".join((BUILD / "rehearsals" / n).read_text(encoding="utf-8") for n in ("demo-shim.js", "Code.gs"))
+            self.files["assets/js/rehearsals-demo.js"] = demo.encode("utf-8")
         for p in sorted((BUILD / "static" / "vendor").rglob("*")):
             if p.is_file():
                 self.files["assets/vendor/" + str(p.relative_to(BUILD / "static" / "vendor"))] = p

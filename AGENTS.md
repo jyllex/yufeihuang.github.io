@@ -146,6 +146,13 @@ lets a visitor experience it. Prototype geometry or timings stay labelled
 interrupt a playing recording; keyboard, touch, reduced motion and a no-sound path are
 required. See docs/interactive-modules.md.
 
+## 6b. Rehearsal times
+
+`/rehearsals/` (performers, by private link) and `/rehearsals/manage/` (owner) plan rehearsals at
+Sengawa or Chofu (owner, 25 Dec 2026). Not in the menu, sitemap or search engines. The data lives
+in a Google Apps Script in the owner's account, never in this public repository. See
+docs/rehearsals.md.
+
 ## 7. Working agreements
 
 - Never deploy, buy services or publish private information without the owner's approval.

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="wrap reh">
+  <h1 class="page-title" data-reh-title>{{ p.page_title }}</h1>
+  <script type="application/json" id="reh-data">{{ p.json(data) }}</script>
+  <div data-component="{{ component }}"><div class="reh-wait">{{ p.t('reh.loading') }}</div></div>
+  <noscript><p>{{ p.t('reh.noscript') }} <a href="mailto:{{ S.site.email }}">{{ S.site.email }}</a></p></noscript>
+</div>
+{% endblock %}

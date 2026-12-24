@@ -1,0 +1,174 @@
+/* Rehearsal times for www.yufeihuang.art — the part that remembers.
+ *
+ * The website is static and cannot store anything, so this small script does, inside the
+ * owner's own Google account (Google Apps Script, deployed as a web app). It uses only the
+ * script's own storage: it cannot read mail, files or calendars.
+ *
+ *   setup()          run once in the editor: makes the owner's key and logs the private link
+ *   resetOwnerKey()  run if the private link was ever shared by mistake
+ *
+ * Every request is a POST with a JSON body, {a: action, …}. Performers need the code from
+ * their link (c); the owner's actions need the key. The preview build and the tests run
+ * this same file against a stand-in for Google's storage (demo-shim.js).
+ *
+ * Times: a day is a string of 48 digits, one per half hour from midnight.
+ * 0 not free, 1 free for Sengawa, 2 free for Chofu, 3 free for either.
+ */
+var SITE = 'https://www.yufeihuang.art/';
+var LIMIT = { people: 40, dates: 62, rehearsals: 40, name: 60, title: 120, note: 600, bytes: 8800 };
+
+function setup() {
+  var p = PropertiesService.getScriptProperties();
+  if (!p.getProperty('ownerKey')) p.setProperty('ownerKey', newId(32));
+  Logger.log('Your private page (bookmark it, do not share it):\n' + SITE + 'rehearsals/manage/#key=' + p.getProperty('ownerKey'));
+}
+function resetOwnerKey() {
+  PropertiesService.getScriptProperties().deleteProperty('ownerKey');
+  setup();
+}
+
+function doGet() { return reply({ ok: true }); }
+function doPost(e) {
+  try {
+    return reply(handle(JSON.parse(e.postData.contents)));
+  } catch (err) {
+    return reply({ error: err && err.code ? err.code : 'server' });
+  }
+}
+function reply(data) {
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function handle(m) {
+  var own = OWNER[m.a], open = PERFORMER[m.a];
+  if (own) {
+    var key = PropertiesService.getScriptProperties().getProperty('ownerKey');
+    if (!key || String(m.key || '') !== key) fail('key');
+  } else if (!open) fail('action');
+  var run = own || open;
+  if (!run.writes) return run(m);
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try { return run(m); } finally { lock.releaseLock(); }
+}
+
+/* ---------------------------------------------------------------- performers */
+var PERFORMER = {
+  open: function (m) {
+    var call = getCall(m.c), all = allAnswers(call.id);
+    return { call: { id: call.id, title: call.title, note: call.note, dates: call.dates, from: call.from, to: call.to,
+      rehearsals: call.rehearsals,
+      people: call.people.map(function (x) { return { id: x.id, name: x.name, part: x.part, answered: !!all[x.id] }; }) } };
+  },
+  mine: function (m) {
+    var call = getCall(m.c);
+    if (!person(call, m.p)) fail('person');
+    return { answer: read(answerKey(call.id, m.p)) };
+  },
+  send: function (m) {
+    var call = getCall(m.c), who = person(call, m.p);
+    if (!who) {
+      var name = text(m.name, LIMIT.name);
+      if (!name) fail('person');
+      who = call.people.filter(function (x) { return x.name.toLowerCase() === name.toLowerCase(); })[0];
+      if (!who) {
+        if (call.people.length >= LIMIT.people) fail('full');
+        who = { id: newId(6), name: name, part: text(m.part, LIMIT.name) };
+        call.people.push(who);
+        write('call:' + call.id, call);
+      }
+    }
+    var answer = { times: cleanTimes(m.times, call), note: text(m.note, LIMIT.note), at: new Date().toISOString() };
+    write(answerKey(call.id, who.id), answer);
+    return { p: who.id, answer: answer };
+  }
+};
+PERFORMER.send.writes = true;
+
+/* ---------------------------------------------------------------- the owner */
+var OWNER = {
+  list: function () {
+    var all = PropertiesService.getScriptProperties().getProperties(), calls = [];
+    Object.keys(all).forEach(function (k) {
+      if (k.indexOf('call:') !== 0) return;
+      var c = JSON.parse(all[k]);
+      calls.push({ id: c.id, title: c.title, dates: c.dates, created: c.created, rehearsals: c.rehearsals,
+        people: c.people.map(function (x) { return { id: x.id, name: x.name, part: x.part, answered: !!all[answerKey(c.id, x.id)] }; }) });
+    });
+    calls.sort(function (a, b) { return a.created < b.created ? 1 : -1; });
+    return { calls: calls };
+  },
+  full: function (m) {
+    var call = getCall(m.c);
+    return { call: call, answers: allAnswers(call.id) };
+  },
+  save: function (m) {
+    var x = m.call || {}, old = x.id ? getCall(x.id) : null;
+    var call = old || { id: newId(12), created: new Date().toISOString(), rehearsals: [] };
+    call.title = text(x.title, LIMIT.title);
+    call.note = text(x.note, LIMIT.note);
+    call.dates = (x.dates || []).filter(isDate).sort().filter(function (d, i, a) { return d !== a[i - 1]; });
+    call.from = slot(x.from); call.to = slot(x.to);
+    var before = old ? old.people : [];
+    call.people = (x.people || []).map(function (p) {
+      return { id: before.some(function (b) { return b.id === p.id; }) ? p.id : newId(6), name: text(p.name, LIMIT.name), part: text(p.part, LIMIT.name) };
+    }).filter(function (p) { return p.name; });
+    if (!call.title || !call.dates.length || call.from >= call.to) fail('invalid');
+    if (call.dates.length > LIMIT.dates || call.people.length > LIMIT.people) fail('toobig');
+    write('call:' + call.id, call);
+    before.forEach(function (b) { if (!person(call, b.id)) drop(answerKey(call.id, b.id)); });
+    return { call: call };
+  },
+  rehearsals: function (m) {
+    var call = getCall(m.c);
+    call.rehearsals = (m.rehearsals || []).slice(0, LIMIT.rehearsals).map(function (r) {
+      var out = { id: /^\w{1,12}$/.test(r.id || '') ? r.id : newId(6), date: r.date, from: slot(r.from), to: slot(r.to), place: r.place === 'chofu' ? 'chofu' : 'sengawa', room: text(r.room, LIMIT.name) };
+      if (!isDate(out.date) || out.from >= out.to) fail('invalid');
+      return out;
+    }).sort(function (a, b) { return a.date + pad(a.from) < b.date + pad(b.from) ? -1 : 1; });
+    write('call:' + call.id, call);
+    return { call: call };
+  },
+  remove: function (m) {
+    var call = getCall(m.c);
+    Object.keys(allAnswers(call.id)).forEach(function (p) { drop(answerKey(call.id, p)); });
+    drop('call:' + call.id);
+    return { ok: true };
+  }
+};
+OWNER.save.writes = OWNER.rehearsals.writes = OWNER.remove.writes = true;
+
+/* ---------------------------------------------------------------- storage and checks */
+function fail(code) { var e = new Error(code); e.code = code; throw e; }
+function newId(n) { var s = ''; while (s.length < n) s += Utilities.getUuid().replace(/-/g, ''); return s.slice(0, n); }
+function answerKey(c, p) { return 'ans:' + c + ':' + p; }
+function read(k) { var v = PropertiesService.getScriptProperties().getProperty(k); return v ? JSON.parse(v) : null; }
+function write(k, v) {
+  var s = JSON.stringify(v);
+  if (unescape(encodeURIComponent(s)).length > LIMIT.bytes) fail('toobig');
+  PropertiesService.getScriptProperties().setProperty(k, s);
+}
+function drop(k) { PropertiesService.getScriptProperties().deleteProperty(k); }
+function getCall(id) {
+  var call = /^[0-9a-z]{4,32}$/.test(String(id || '')) ? read('call:' + id) : null;
+  if (!call) fail('gone');
+  return call;
+}
+function person(call, id) { return call.people.filter(function (x) { return x.id === id; })[0] || null; }
+function allAnswers(c) {
+  var all = PropertiesService.getScriptProperties().getProperties(), start = 'ans:' + c + ':', out = {};
+  Object.keys(all).forEach(function (k) { if (k.indexOf(start) === 0) out[k.slice(start.length)] = JSON.parse(all[k]); });
+  return out;
+}
+function text(s, max) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, max); }
+function slot(n) { n = Math.floor(Number(n)); if (!(n >= 0 && n <= 48)) fail('invalid'); return n; }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function isDate(d) { return /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(String(d || '')); }
+function cleanTimes(times, call) {
+  var out = {};
+  call.dates.forEach(function (d) {
+    var v = times && times[d];
+    if (typeof v === 'string' && /^[0-3]{48}$/.test(v) && /[1-3]/.test(v)) out[d] = v;
+  });
+  return out;
+}
