@@ -31,7 +31,10 @@ function resetOwnerKey() {
 }
 
 function testEmail() {
-  MailApp.sendEmail(MAIL, 'Rehearsal times: test', 'Emails from the rehearsal page work. You will get one each time a performer sends or changes their times.');
+  var free = '000000000000000000001111133333333300000000000000'; // 10:00–12:30 Sengawa, 12:30–17:00 either
+  var call = { id: 'test', title: 'Test piece', dates: ['2027-01-09'] }, who = { name: '山田 花子', part: 'bassoon' };
+  MailApp.sendEmail(MAIL, '[Test] ' + mailSubject(call, who, false),
+    'This is a test with an invented player. A real one looks like this:\n\n' + mailText(call, who, { times: { '2027-01-09': free }, note: 'May be 10 minutes late' }, false));
   Logger.log('Sent to ' + MAIL + '. Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
 
