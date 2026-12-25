@@ -3,7 +3,7 @@
  * like a full score — players above one another, time from left to right, the shared time below.
  * The owner's key arrives once in the private link (#key=…) and stays in this browser. */
 import { PLACES, calendar, connect, copy, dateText, dayText, errorText, esc, headcount, hoursText, keepHash, key, lanes, nextDay, overlaps, pageData, pager, pages, partId, partText, placeText,
-  rehearsalLine, ruler, runs, span, store, timeOptions, together, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=cb4f94efd9";
+  rehearsalLine, ruler, runs, span, store, timeOptions, together, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=d1f4255d2a";
 
 const KEY = "yh-reh-key";
 const SHOWN = 8;

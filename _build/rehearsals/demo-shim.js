@@ -12,6 +12,7 @@ const LockService = { getScriptLock: () => ({ waitLock() {}, releaseLock() {} })
 const Utilities = { getUuid: () => Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join("") };
 const ContentService = { MimeType: { JSON: "json" }, createTextOutput: (s) => ({ text: s, setMimeType() { return this; } }) };
 const Logger = { log() {} };
+const MailApp = { sendEmail() {}, getRemainingDailyQuota: () => 100 };
 
 function seed() {
   const day = (n) => new Date(Date.now() + 9 * 36e5 + n * 864e5).toISOString().slice(0, 10);

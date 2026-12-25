@@ -1,11 +1,13 @@
 /* Rehearsal times for www.yufeihuang.art — the part that remembers.
  *
  * The website is static and cannot store anything, so this small script does, inside the
- * owner's own Google account (Google Apps Script, deployed as a web app). It uses only the
- * script's own storage: it cannot read mail, files or calendars.
+ * owner's own Google account (Google Apps Script, deployed as a web app). It keeps the times
+ * in the script's own storage and emails the owner a copy of every answer. It may send mail,
+ * but it cannot read mail, files or calendars.
  *
  *   setup()          run once in the editor: makes the owner's key and logs the private link
  *   resetOwnerKey()  run if the private link was ever shared by mistake
+ *   testEmail()      sends the owner a test, and logs how many more may go out today
  *
  * Every request is a POST with a JSON body, {a: action, …}. Performers need the code from
  * their link (c); the owner's actions need the key. The preview build and the tests run
@@ -15,6 +17,7 @@
  * 0 not free, 1 free for Sengawa, 2 free for Chofu, 3 free for either.
  */
 var SITE = 'https://www.yufeihuang.art/';
+var MAIL = 'yh.musicworks@gmail.com';
 var LIMIT = { people: 40, profiles: 300, dates: 62, rehearsals: 40, name: 60, title: 120, note: 600, bytes: 8800 };
 
 function setup() {
@@ -25,6 +28,11 @@ function setup() {
 function resetOwnerKey() {
   PropertiesService.getScriptProperties().deleteProperty('ownerKey');
   setup();
+}
+
+function testEmail() {
+  MailApp.sendEmail(MAIL, 'Rehearsal times: test', 'Emails from the rehearsal page work. You will get one each time a performer sends or changes their times.');
+  Logger.log('Sent to ' + MAIL + '. Emails left today: ' + MailApp.getRemainingDailyQuota());
 }
 
 function doGet() { return reply({ ok: true }); }
@@ -49,7 +57,10 @@ function handle(m) {
   if (!run.writes) return run(m);
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
-  try { return run(m); } finally { lock.releaseLock(); }
+  var out;
+  try { out = run(m); } finally { lock.releaseLock(); }
+  if (run.after) run.after(m, out);
+  return out;
 }
 
 /* ---------------------------------------------------------------- performers */
@@ -85,12 +96,49 @@ var PERFORMER = {
     }
     if (changed) write('call:' + call.id, call);
     remember([who]);
+    var before = read(answerKey(call.id, who.id));
     var answer = { times: cleanTimes(m.times, call), note: text(m.note, LIMIT.note), at: new Date().toISOString() };
     write(answerKey(call.id, who.id), answer);
-    return { p: who.id, answer: answer };
+    return { p: who.id, answer: answer, again: !!before };
   }
 };
 PERFORMER.send.writes = true;
+/* A copy to the owner's mail, once the times are safely stored. If the mail fails (Google's
+   daily limit, say), the times are still stored and the performer still sees "Sent". */
+PERFORMER.send.after = function (m, out) {
+  if (out.p === 'owner') return;
+  try {
+    var call = getCall(m.c), who = person(call, out.p);
+    MailApp.sendEmail(MAIL, mailSubject(call, who, out.again), mailText(call, who, out.answer, out.again));
+  } catch (err) { console.error('No email for ' + out.p + ': ' + err); }
+};
+
+/* ---------------------------------------------------------------- the email */
+function mailSubject(call, who, again) {
+  return 'Rehearsal times' + (again ? ' changed' : '') + ': ' + who.name + ' – ' + call.title;
+}
+function mailText(call, who, answer, again) {
+  var days = call.dates.filter(function (d) { return answer.times[d]; });
+  return [who.name + (who.part ? ' (' + who.part + ')' : ''), call.title, '',
+    again ? 'New times. These replace the ones sent before:' : 'Free at these times:', '']
+    .concat(days.length ? days.map(function (d) { return mailDay(d) + '\n' + mailHours(answer.times[d]); }) : ['No day marked: none of these dates work.'])
+    .concat(answer.note ? ['', 'Note: ' + answer.note] : [])
+    .concat(['', 'Everyone’s times: ' + SITE + 'rehearsals/manage/#c=' + call.id]).join('\n');
+}
+function mailDay(d) {
+  var x = new Date(d + 'T00:00:00Z');
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' +
+    ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][x.getUTCMonth()] + ' ' + x.getUTCFullYear();
+}
+function mailHours(day) {
+  var out = [], place = { 1: 'Sengawa', 2: 'Chofu', 3: 'Sengawa or Chofu' };
+  for (var a = 0, b; a < 48; a = b) {
+    for (b = a + 1; b < 48 && day[b] === day[a];) b++;
+    if (day[a] !== '0') out.push('  ' + clock(a) + '–' + clock(b) + '  ' + place[day[a]]);
+  }
+  return out.join('\n');
+}
+function clock(n) { return pad(Math.floor(n / 2)) + ':' + (n % 2 ? '30' : '00'); }
 
 /* ---------------------------------------------------------------- the owner */
 var OWNER = {

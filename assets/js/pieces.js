@@ -8,7 +8,7 @@
  * Canvas drawing is JavaScript by necessity: every frame depends on pointer position and
  * simple physics. Frames run only while something moves and the stage is on screen.
  */
-import { makeSound } from "./piece-sound.js?v=cb4f94efd9";
+import { makeSound } from "./piece-sound.js?v=d1f4255d2a";
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));

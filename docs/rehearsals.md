@@ -17,7 +17,8 @@ menu nor the sitemap. Two places: Sengawa (仙川) and Chofu (調布), set in `r
   overlap search, dates: `rehearsals-lib.js`. Styles: `10-rehearsals.css`. Words: `reh.*` in
   `content/i18n.json` (`reh.msg.*` are the messages the owner copies).
 - Storage: `_build/rehearsals/Code.gs`, a Google Apps Script web app in the owner's account. It
-  uses only the script's own properties: no spreadsheet, mail or calendar access. Its address goes
+  keeps everything in the script's own properties, and emails the owner (`MAIL`) a copy of every
+  answer a performer sends or changes. It may send mail; it cannot read mail, files or calendars. Its address goes
   in `content/site.json` → `rehearsals.endpoint`; while that is empty the page says it is not open.
 - Names, times and the owner's key live only in that script. **Never commit any of them here:
   the repository is public.** The endpoint address itself is not secret.
@@ -32,7 +33,8 @@ menu nor the sitemap. Two places: Sengawa (仙川) and Chofu (調布), set in `r
 3. Deploy → New deployment → Web app; execute as "Me"; who has access "Anyone". Copy the address
    ending in `/exec` into `site.json`, build, publish.
 
-To change the script later, use Deploy → Manage deployments → Edit → New version, so the address
+The script needs one Google permission, to send email as the owner; run `testEmail` once and
+allow it before deploying. To change the script later, use Deploy → Manage deployments → Edit → New version, so the address
 stays the same. `resetOwnerKey` makes a new private link.
 
 ## Who can see what

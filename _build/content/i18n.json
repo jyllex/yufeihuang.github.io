@@ -2057,9 +2057,9 @@
       "zh": "有什么需要我知道的吗？"
     },
     "reh.privacy": {
-      "en": "Your times are stored in my Google account and used only to plan rehearsals. Until you send them they stay in this browser. Anyone with this link can open this page, so please do not pass it on.",
-      "ja": "ご記入の内容は私のGoogleアカウントに保存し、リハーサルの調整にのみ使います。送信するまでは、このブラウザにのみ残ります。リンクを知っている人は誰でもこのページを開けるため、ほかの方への共有はお控えください。",
-      "zh": "你填写的内容保存在我的 Google 账号中，仅用于安排排练；提交之前只保存在此浏览器中。任何拿到此链接的人都能打开本页面，请不要转发。"
+      "en": "Your times are stored in my Google account, with a copy sent to my email, and used only to plan rehearsals. Until you send them they stay in this browser. Anyone with this link can open this page, so please do not pass it on.",
+      "ja": "ご記入の内容は私のGoogleアカウントに保存され、控えが私のメールにも届きます。リハーサルの調整にのみ使います。送信するまでは、このブラウザにのみ残ります。リンクを知っている人は誰でもこのページを開けるため、ほかの方への共有はお控えください。",
+      "zh": "你填写的内容保存在我的 Google 账号中，并会发送一份副本到我的邮箱，仅用于安排排练；提交之前只保存在此浏览器中。任何拿到此链接的人都能打开本页面，请不要转发。"
     },
     "reh.send": {
       "en": "Send my times",
