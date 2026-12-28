@@ -9,6 +9,8 @@ menu nor the sitemap. Two places: Sengawa (仙川) and Chofu (調布), set in `r
   and an instrument once (kept in the phone as `yh-reh-me`, and by the script as `who:<id>`), then
   shows a calendar, days across and hours down, sized to fit one screen: drag to mark, tap a day's
   name for the whole day, "Same as the week before", Undo. Next pieces open straight to it.
+- On arrival the page explains itself in numbered steps (`reh.step*`), then shows the names to tap; the
+  form for someone not listed is folded below. On the calendar, 使い方 / Help opens the same steps.
 - The owner need not type anyone in: performers join the list when they send their times. People
   from earlier pieces can be added with one tap. The owner's own id is always `owner`.
 - The owner's calendar counts who is free per half hour (burgundy = everyone ticked); a chosen day

@@ -1971,6 +1971,76 @@
       "ja": "お名前と楽器",
       "zh": "你是哪位？"
     },
+    "reh.help": {
+      "en": "How to fill this in",
+      "ja": "入力のしかた",
+      "zh": "填写方法"
+    },
+    "reh.helpShort": {
+      "en": "Help",
+      "ja": "使い方",
+      "zh": "使用说明"
+    },
+    "reh.step1": {
+      "en": "Tap your name",
+      "ja": "お名前を押す",
+      "zh": "点击你的名字"
+    },
+    "reh.step1Text": {
+      "en": "Choose it from the list below.",
+      "ja": "下のリストから、ご自分のお名前を押してください。",
+      "zh": "从下面的名单中选择你自己的名字。"
+    },
+    "reh.step1New": {
+      "en": "Enter your name",
+      "ja": "お名前を入力する",
+      "zh": "填写姓名"
+    },
+    "reh.step1NewText": {
+      "en": "Enter your name and instrument below, then press “Continue”.",
+      "ja": "下の欄にお名前と楽器を入力し、「次へ」を押してください。",
+      "zh": "在下面填写姓名和乐器，然后点击“继续”。"
+    },
+    "reh.step2": {
+      "en": "Choose the place",
+      "ja": "場所を選ぶ",
+      "zh": "选择地点"
+    },
+    "reh.step2Text": {
+      "en": "Above the calendar, choose “Both”, “Sengawa” or “Chofu”, depending on where you can come.",
+      "ja": "カレンダーの上で、来られる場所を「どちらでも」「仙川」「調布」から選びます。",
+      "zh": "在日历上方选择你能去的地点：“两处都可以”“仙川”或“调布”。"
+    },
+    "reh.step3": {
+      "en": "Drag over the hours you are free",
+      "ja": "空いている時間をなぞる",
+      "zh": "划出有空的时间"
+    },
+    "reh.step3Text": {
+      "en": "Drag your finger down the calendar. Tap a date to mark the whole day. To clear a mark, drag over it again.",
+      "ja": "カレンダーを指で上から下へなぞると、その時間に色がつきます。日付を押すと1日分がまとめてつきます。間違えたときは、同じところをもう一度なぞると消えます。",
+      "zh": "用手指在日历上从上往下划，划过的时间会标上颜色。点击日期可以标记一整天。划错了，再划一次就能清除。"
+    },
+    "reh.step4": {
+      "en": "Send",
+      "ja": "送信する",
+      "zh": "提交"
+    },
+    "reh.step4Text": {
+      "en": "Press “Next days” at the bottom right until it becomes “Send my times”, then press that. If you are not free on some days, leave them empty. You can change your times later from the same link.",
+      "ja": "右下の「次の日程へ」を押して進み、最後に「送信する」を押すと完了です。空いていない日は、何もつけずに進んでください。送信したあとも、同じリンクからいつでも変更できます。",
+      "zh": "点击右下角的“后面的日期”继续，最后点击“提交时间”即可完成。没有空的日子留空就行。提交之后，也可以随时通过同一个链接修改。"
+    },
+    "reh.tapName": {
+      "en": "Tap your name",
+      "ja": "お名前を押してください",
+      "zh": "请点击你的名字"
+    },
+    "reh.unlisted": {
+      "en": "My name is not on the list",
+      "ja": "リストにお名前がない方はこちら",
+      "zh": "名单上没有我的名字"
+    },
     "reh.name": {
       "en": "Full name",
       "ja": "お名前（フルネーム）",
@@ -1993,7 +2063,7 @@
     },
     "reh.how": {
       "en": "Drag down the hours you are free. Tap a day’s name to mark the whole day.",
-      "ja": "空いている時間を縦になぞってください。曜日を押すと1日分つきます。",
+      "ja": "空いている時間を縦になぞってください。日付を押すと1日分つきます。",
       "zh": "向下拖动，标出你有空的时间。点击日期可标记一整天。"
     },
     "reh.pen": {

@@ -61,18 +61,27 @@ export function mount(el, { announce }) {
     }).join("")}</ul></section>`;
   }
 
-  /* ---------------------------------------------------------------- who: two fields, once */
+  /* ---------------------------------------------------------------- how it works, step by step */
+  const steps = (list) => `<ol class="reh-steps">${list.map(([title, text]) => `<li><b>${title}</b><span>${text}</span></li>`).join("")}</ol>`;
+  const calendarSteps = () => [
+    [T("step2"), `${T("step2Text")} <span class="reh-legend"><i class="swatch swatch-sengawa"></i>${T("sengawa")} <i class="swatch swatch-chofu"></i>${T("chofu")}</span>`],
+    [T("step3"), T("step3Text")], [T("step4"), T("step4Text")]];
+
+  /* ---------------------------------------------------------------- who: tap a name, or two fields, once */
   function drawWho(from) {
     const others = call.people.filter((p) => p.id !== "owner" && p.id !== from?.id);
     const known = !from?.part || from.part in D.instruments;
     part("times").innerHTML = "";
-    part("who").innerHTML = `<section class="reh-part reh-who"><h2 class="section-head">${T("who")}</h2>
-      <form data-form="who"><label class="field"><span class="field-label">${T("name")}</span><input type="text" name="name" required maxlength="60" autocomplete="name" enterkeyhint="next" value="${esc(from?.name)}"></label>
+    const form = `<form data-form="who"><label class="field"><span class="field-label">${T("name")}</span><input type="text" name="name" required maxlength="60" autocomplete="name" enterkeyhint="next" value="${esc(from?.name)}"></label>
         <label class="field"><span class="field-label">${T("instrument")}</span><select name="part" required><option value=""></option>${Object.keys(D.instruments).map((id) => `<option value="${id}"${id === from?.part ? " selected" : ""}>${esc(partText(D, id))}</option>`).join("")}<option value="*"${known ? "" : " selected"}>${T("other")}</option></select></label>
         <label class="field"${known ? " hidden" : ""}><span class="field-label">${T("otherPart")}</span><input type="text" name="other" maxlength="60" value="${known ? "" : esc(from.part)}"></label>
         <button class="action action-primary">${from ? T("saveMe") : T("continue")}</button>${from && !guest ? `<button type="button" class="link-button" data-do="other">${T("notMe")}</button>` : ""}</form>
-      <p class="reh-privacy">${T("once")}</p>
-      ${others.length ? `<p class="reh-how">${T("onList")}</p><ul class="reh-names">${others.map((p) => `<li><button type="button" class="action" data-person="${p.id}">${esc(p.name)}</button></li>`).join("")}</ul>` : ""}</section>`;
+      <p class="reh-privacy">${T("once")}</p>`;
+    const names = `<ul class="reh-names">${others.map((p) => `<li><button type="button" class="action" data-person="${p.id}">${esc(p.name)}</button></li>`).join("")}</ul>`;
+    // Changing one's own name: the form first. Arriving: the steps, then the names to tap, then the form.
+    if (from) part("who").innerHTML = `<section class="reh-part reh-who"><h2 class="section-head">${T("who")}</h2>${form}${others.length ? `<p class="reh-how">${T("onList")}</p>${names}` : ""}</section>`;
+    else part("who").innerHTML = `<section class="reh-part"><h2 class="section-head">${T("help")}</h2>${steps([[T(others.length ? "step1" : "step1New"), T(others.length ? "step1Text" : "step1NewText")], ...calendarSteps()])}</section>
+      <section class="reh-part reh-who"><h2 class="section-head">${T(others.length ? "tapName" : "who")}</h2>${others.length ? `${names}<details class="reh-unlisted"><summary>${T("unlisted")}</summary>${form}</details>` : form}</section>`;
   }
   function keepProfile(p) {
     if (!guest) store.set(PROFILE, JSON.stringify({ id: p.id, name: p.name, part: p.part }));
@@ -106,7 +115,8 @@ export function mount(el, { announce }) {
     const pens = [[BOTH, T("both")], ...PLACES.map((p) => [p.bit, T(p.id)])];
     part("times").innerHTML = `<section class="reh-times" aria-label="${T("when")}">
       <div class="reh-pens"><fieldset><legend class="vh">${T("pen")}</legend>${pens.map(([v, label]) => `<label><input type="radio" name="reh-pen" value="${v}"${v === pen ? " checked" : ""}><span>${v & 1 ? '<i class="swatch swatch-sengawa"></i>' : ""}${v & 2 ? '<i class="swatch swatch-chofu"></i>' : ""}${label}</span></label>`).join("")}</fieldset><button type="button" class="link-button" data-do="undo" disabled>${T("undo")}</button></div>
-      <p class="reh-hint">${T("how")}</p>
+      <p class="reh-hint"><span data-hint>${T("how")}</span> <button type="button" class="link-button" data-do="help" aria-expanded="false">${T("helpShort")}</button></p>
+      <div data-part="help"></div>
       <div data-part="cal"></div>
       <p class="reh-under"><button type="button" class="link-button" data-do="same">${T("same")}</button><button type="button" class="link-button" data-do="type" aria-expanded="false">${T("type")}</button></p>
       <div data-part="type"></div>
@@ -160,7 +170,7 @@ export function mount(el, { announce }) {
   }
 
   /* drawing with a finger or the mouse: down a day for hours, across for the same hours on several days */
-  const hint = (text) => { const h = el.querySelector(".reh-hint"); h.textContent = text || T("how"); h.classList.toggle("is-live", !!text); };
+  const hint = (text) => { const h = el.querySelector("[data-hint]"); h.textContent = text || T("how"); h.parentNode.classList.toggle("is-live", !!text); };
   function stroke(g, col, s) {
     const a = Math.min(g.s, s), b = Math.max(g.s, s) + 1, l = Math.min(g.col, col), r = Math.max(g.col, col);
     days = { ...g.before };
@@ -286,8 +296,9 @@ export function mount(el, { announce }) {
       retry: start,
       again: () => begin(me),
       who: () => { drawWho(me); part("who").querySelector("input").focus(); },
-      other: () => { store.set(PROFILE, null); drawWho(); part("who").querySelector("input").focus(); },
+      other: () => { store.set(PROFILE, null); drawWho(); part("who").querySelector(".reh-names button, input").focus(); },
       type: () => toggleType(b),
+      help: () => { const box = part("help"), open = !box.firstChild; box.innerHTML = open ? steps(calendarSteps()) : ""; b.setAttribute("aria-expanded", String(open)); },
       undo: () => { days = undo.pop(); drawCols(); drawMarked(); keepDraft(); },
       same: () => { const from = sameSource(); edit(() => { days = { ...days }; from.forEach(([to, x]) => { days[to] = [...days[x]]; }); }); },
       next: () => { turn(leaves.findIndex((_, i) => !seen.has(i))); part("times").scrollIntoView({ block: "start" }); },
