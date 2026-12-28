@@ -3,7 +3,7 @@
  * like a full score — players above one another, time from left to right, the shared time below.
  * The owner's key arrives once in the private link (#key=…) and stays in this browser. */
 import { PLACES, calendar, connect, copy, dateText, dayText, errorText, esc, headcount, hoursText, keepHash, key, lanes, nextDay, overlaps, pageData, pager, pages, partId, partText, placeText,
-  rehearsalLine, ruler, runs, span, store, timeOptions, together, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=81114ab9bb";
+  rehearsalLine, ruler, runs, saveFile, span, store, timeOptions, together, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=18913164d2";
 
 const KEY = "yh-reh-key";
 const SHOWN = 8;
@@ -16,6 +16,8 @@ export function mount(el, { announce }) {
 
   const api = (a, body) => send(a, { key: secret, ...body });
   const name = (id) => call.people.find((p) => p.id === id)?.name || "";
+  // answered as text: free times unknown until the owner puts them into the calendar
+  const onlyWords = (id) => !!answers[id]?.words;
   const listText = (names) => names.join(T("comma"));
   const performerUrl = (lang, extra = "") => new URL(`${lang === "en" ? "" : lang + "/"}rehearsals/${D.demo ? "index.html" : ""}`, new URL(D.root, location.href)).href + `#c=${call.id}${extra}`;
   const head = (text) => { title.textContent = text || plainTitle; };
@@ -41,12 +43,12 @@ export function mount(el, { announce }) {
         const got = await api("full", { c: id });
         if (mine !== visit || life.signal.aborted) return;
         ({ call, answers } = got);
-        counted = new Set(call.people.filter((p) => answers[p.id]).map((p) => p.id));
+        counted = new Set(call.people.filter((p) => answers[p.id] && !onlyWords(p.id)).map((p) => p.id));
         all = false; picked = null; day = null;
         if (q.has("edit")) { known = (await api("known")).people; if (mine === visit) drawForm(); } else drawCall();
       } else if (q.has("new")) { call = null; known = (await api("known")).people; if (mine === visit) drawForm(); } else {
         const got = await api("list");
-        if (mine === visit && !life.signal.aborted) drawList(got.calls);
+        if (mine === visit && !life.signal.aborted) drawList(got.calls, got.v >= 3);
       }
     } catch (err) {
       if (mine !== visit || life.signal.aborted) return;
@@ -64,11 +66,12 @@ export function mount(el, { announce }) {
 
   /* ---------------------------------------------------------------- all pieces */
   const answeredText = (people, size) => { const n = people.filter((p) => p.answered).length, of = Math.max(size, people.length); return size ? T("m.answered", { n, all: of }) : T("m.answeredN", { n }); };
-  function drawList(calls) {
+  function drawList(calls, canRestore) {
     head();
     el.innerHTML = `<p class="actions reh-top"><a class="action action-primary" href="#new">${T("m.new")}</a></p>
       ${calls.length ? `<ul class="reh-list">${calls.map((c) => `<li><a href="#c=${c.id}">${esc(c.title)}</a><span>${answeredText(c.people, c.size)}</span><span class="reh-sub">${dateText(D, c.dates[0])}${c.dates.length > 1 ? ` – ${dateText(D, c.dates[c.dates.length - 1])}` : ""}</span></li>`).join("")}</ul>`
         : `<p class="reh-empty">${T("m.empty")}</p>`}
+      ${canRestore ? `<p class="reh-foot"><label class="reh-file link-button">${T("m.restore")}<input type="file" accept=".json,application/json" data-restore></label> <span class="reh-sub" role="status" data-restored></span></p>` : ""}
       ${D.demo ? "" : `<p class="reh-foot"><button type="button" class="link-button" data-do="forget">${T("m.forget")}</button></p>`}`;
   }
 
@@ -84,11 +87,13 @@ export function mount(el, { announce }) {
       <div data-part="set"></div>
       <section class="reh-part"><h2 class="section-head">${T("m.players")}</h2>
         <p class="reh-how">${esc(answeredText(call.people.map((p) => ({ answered: answers[p.id] })), call.size))}. ${missing.length ? T("m.waiting", { names: esc(listText(missing.map((p) => p.name))) }) : ""} ${T("m.tick")}</p>
-        <ul class="reh-people is-owner">${call.people.map((p) => { const a = answers[p.id]; return `<li><label class="check"><input type="checkbox" data-count="${p.id}"${counted.has(p.id) ? " checked" : ""}${a ? "" : " disabled"}><span><span class="reh-name">${esc(p.name)}</span> <span class="reh-sub">${esc(partText(D, p.part))}</span></span></label>
-          <span class="reh-state">${a ? T("m.answeredOn", { date: dateText(D, new Date(Date.parse(a.at) + 324e5).toISOString().slice(0, 10)) }) : T("m.noAnswer")}${a?.note ? `<q>${esc(a.note)}</q>` : ""}</span>
-          <a href="${esc(performerUrl(D.lang, `&p=${p.id}`))}">${a ? T("m.change") : T("m.enter")}</a></li>`; }).join("")}</ul></section>
+        <ul class="reh-people is-owner">${call.people.map((p) => { const a = answers[p.id], w = onlyWords(p.id); return `<li><label class="check"><input type="checkbox" data-count="${p.id}"${counted.has(p.id) ? " checked" : ""}${a && !w ? "" : " disabled"}><span><span class="reh-name">${esc(p.name)}</span> <span class="reh-sub">${esc(partText(D, p.part))}</span></span></label>
+          <span class="reh-state">${a ? T(w ? "m.wroteOn" : "m.answeredOn", { date: dateText(D, new Date(Date.parse(a.at) + 324e5).toISOString().slice(0, 10)) }) : T("m.noAnswer")}${a?.note ? `<q>${esc(a.note)}</q>` : ""}</span>
+          <a href="${esc(performerUrl(D.lang, `&p=${p.id}`))}">${w ? T("m.enterTheirs") : a ? T("m.change") : T("m.enter")}</a></li>`; }).join("")}</ul></section>
       <section class="reh-part" data-part="free"></section>
-      <section class="reh-part" data-part="days"></section>`;
+      <section class="reh-part" data-part="days"></section>
+      <section class="reh-part"><h2 class="section-head">${T("m.backup")}</h2><p class="reh-how">${T("m.backupHow")}</p>
+        <p class="actions"><button type="button" class="action" data-do="backup">${T("m.backupSave")}</button></p></section>`;
     drawSet(); drawFree(); drawDays();
   }
   const part = (n) => el.querySelector(`[data-part="${n}"]`);
@@ -104,7 +109,8 @@ export function mount(el, { announce }) {
   function drawFree() {
     const who = ids(), box = part("free");
     const lengths = [2, 3, 4, 5, 6, 8, 10, 12];
-    const top = `<h2 class="section-head">${T("m.free")}</h2>`;
+    const wrote = call.people.filter((p) => onlyWords(p.id)).map((p) => p.name);
+    const top = `<h2 class="section-head">${T("m.free")}</h2>${wrote.length ? `<p class="notice">${T("m.wrote", { names: esc(listText(wrote)) })}</p>` : ""}`;
     if (!who.length) { box.innerHTML = `${top}<p class="reh-empty">${T("m.noneYet")}</p>`; return; }
     const { everyone, best, list } = overlaps(call, answers, who, min, tokyoToday());
     const say = everyone ? (who.length >= Math.max(call.size, call.people.length) ? T("m.freeAll", { n: who.length }) : T("m.freeSome", { n: who.length, all: Math.max(call.size, call.people.length) }))
@@ -230,6 +236,21 @@ export function mount(el, { announce }) {
     announce(T("m.saved"));
   }
 
+  /* ---------------------------------------------------------------- backup files */
+  function saveBackup() {
+    const at = new Date(), day = new Date(+at + 324e5).toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
+    saveFile(`rehearsals-${call.id}-${day}.json`, "application/json", JSON.stringify({ kind: "yh-rehearsals", at: at.toISOString(), call, answers }));
+  }
+  async function restore(input) {
+    const say = el.querySelector("[data-restored]");
+    say.textContent = T("loading");
+    try {
+      const backup = JSON.parse(await input.files[0].text());
+      if (backup.kind !== "yh-rehearsals") throw new Error("kind");
+      location.hash = `c=${(await api("restore", { backup })).call.id}`;
+    } catch (err) { say.textContent = err.code && err.code !== "invalid" ? errorText(T, err) : T("m.restoreBad"); input.value = ""; }
+  }
+
   /* ---------------------------------------------------------------- events */
   el.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -245,6 +266,7 @@ export function mount(el, { announce }) {
   }, on);
   el.addEventListener("change", (e) => {
     const t = e.target;
+    if (t.matches("[data-restore]")) { if (t.files[0]) restore(t); return; }
     if (t.matches("[data-count]")) { t.checked ? counted.add(t.dataset.count) : counted.delete(t.dataset.count); picked = null; drawFree(); drawDays(); }
     if (t.matches("[data-min]")) { min = +t.value; picked = null; drawFree(); el.querySelector("[data-min]").focus(); }
     if (form && (t.name === "first" || t.name === "last")) { form[t.name] = t.value; drawDates(); }
@@ -261,6 +283,7 @@ export function mount(el, { announce }) {
     else if (d.pick) { picked = picked === +d.pick ? null : +d.pick; drawFree(); (el.querySelector("[data-form=pick] select") || el.querySelector(`[data-pick="${d.pick}"]`)).focus(); }
     else if (d.unset) { b.disabled = true; saveRehearsals(call.rehearsals.filter((r) => r.id !== d.unset)); }
     else if (d.do === "retry") route();
+    else if (d.do === "backup") saveBackup();
     else if (d.do === "all") { all = true; drawFree(); }
     else if (d.do === "forget") { store.set(KEY, null); secret = null; route(); }
     else if (d.do === "add") { const ul = el.querySelector(".reh-edit"); ul.insertAdjacentHTML("beforeend", personRow()); ul.lastElementChild.querySelector("input").focus(); }

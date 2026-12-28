@@ -34,6 +34,8 @@ export const placeText = (T, bits) => (bits === BOTH ? T("either") : T(bits === 
 export const hoursText = (T, slots) => T("hours", { n: slots / 2 });
 
 export const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => (b % 36).toString(36)).join("");
+/* 渡辺 優月, 渡辺優月 and 渡辺　優月 are one person. */
+export const plainName = (s) => String(s).normalize("NFKC").replace(/\s+/g, "").toLowerCase();
 /* A part is an instrument's id where we have one, so everyone reads it in their own language. */
 export const partText = (D, part) => D.instruments[part]?.[D.lang] || (part === "composer" ? D.say(D.lang)("composer") : part || "");
 export function partId(D, text) {
@@ -47,7 +49,7 @@ export function connect(D) {
   return async function api(a, body = {}) {
     let out;
     if (D.demo) {
-      demo ??= import(new URL("rehearsals-demo.js?v=81114ab9bb", import.meta.url));
+      demo ??= import(new URL("rehearsals-demo.js?v=18913164d2", import.meta.url));
       out = await (await demo).call({ a, ...body });
     } else {
       if (!D.endpoint) throw Object.assign(new Error("closed"), { code: "closed" });

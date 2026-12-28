@@ -3,7 +3,7 @@
  * the phone for every later piece; then draw the free hours down a calendar and send.
  * Marks stay in this browser until they are sent. */
 import { BOTH, PLACES, calendar, calendarLinks, connect, dateText, dayText, errorText, esc, hoursText, keepHash, lanes, newId, pack, pageData,
-  pager, pages, partText, rehearsalLine, saveFile, span, store, timeOptions, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=__V__";
+  pager, pages, partText, plainName, rehearsalLine, saveFile, span, store, timeOptions, tokyoToday, unpack, weekdayOf } from "./rehearsals-lib.js?v=__V__";
 
 const PROFILE = "yh-reh-me";
 
@@ -11,12 +11,14 @@ export function mount(el, { announce }) {
   const D = pageData(), { T } = D, api = connect(D);
   const title = document.querySelector("[data-reh-title]"), plainTitle = title.textContent;
   const life = new AbortController(), on = { signal: life.signal };
-  let code, call, me, guest = false, days, note, pen = BOTH, rev = 0, drag = null, dates = [], leaves = [], at = 0, seen = new Set(), undo = [], status = "";
+  let code, call, me, guest = false, days, note, pen = BOTH, rev = 0, drag = null, dates = [], leaves = [], at = 0, seen = new Set(), undo = [], status = "", words = false, canWrite = false;
 
   const part = (name) => el.querySelector(`[data-part="${name}"]`);
   const profile = () => { try { return JSON.parse(store.get(PROFILE)); } catch { return null; } };
   const draftKey = () => `yh-reh:${code}:${me.id}`;
-  const keepDraft = () => { rev++; store.set(draftKey(), JSON.stringify({ times: packed(), note })); drawBar(T("unsent")); };
+  const keepDraft = () => { rev++; store.set(draftKey(), JSON.stringify({ times: packed(), note, words })); drawBar(T("unsent")); };
+  // what was last sent stays on this phone too: if the server ever lost it, it is offered again
+  const sentKey = () => `yh-reh-sent:${code}:${me.id}`;
   const packed = () => Object.fromEntries(Object.entries(days).filter(([, d]) => d.some(Boolean)).map(([k, d]) => [k, pack(d)]));
   const message = (text, retry) => {
     el.innerHTML = `<div class="reh-message"><p>${esc(text)}</p><p><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p>${retry ? `<p><button type="button" class="action" data-do="retry">${T("retry")}</button></p>` : ""}</div>`;
@@ -29,7 +31,8 @@ export function mount(el, { announce }) {
     keepHash();
     if (!code) { message(T("needLink")); return; }
     try {
-      call = (await api("open", { c: code })).call;
+      const got = await api("open", { c: code });
+      call = got.call; canWrite = got.v >= 3;
       if (life.signal.aborted) return;
     } catch (err) { message(errorText(T, err), err.code !== "gone"); return; }
     const today = tokyoToday();
@@ -49,8 +52,8 @@ export function mount(el, { announce }) {
   }
   /* This phone's own person, as this piece's list has them (by id, or by name if they were typed in there). */
   function onList(p) {
-    const x = call.people.find((y) => y.id === p.id) || call.people.find((y) => y.name.toLowerCase() === p.name.toLowerCase());
-    return { ...p, id: x?.id || p.id, part: p.part || x?.part || "", answered: !!x?.answered };
+    const x = call.people.find((y) => y.id === p.id) || call.people.find((y) => plainName(y.name) === plainName(p.name));
+    return { ...p, name: x && plainName(x.name) === plainName(p.name) ? x.name : p.name, id: x?.id || p.id, part: p.part || x?.part || "", answered: !!x?.answered };
   }
   function drawSet() {
     const today = tokyoToday(), list = call.rehearsals.filter((r) => r.date >= today);
@@ -66,6 +69,7 @@ export function mount(el, { announce }) {
   const calendarSteps = () => [
     [T("step2"), `${T("step2Text")} <span class="reh-legend"><i class="swatch swatch-sengawa"></i>${T("sengawa")} <i class="swatch swatch-chofu"></i>${T("chofu")}</span>`],
     [T("step3"), T("step3Text")], [T("step4"), T("step4Text")]];
+  const orWrite = () => (canWrite ? `<p class="reh-or">${T("orWrite")}</p>` : "");
 
   /* ---------------------------------------------------------------- who: tap a name, or two fields, once */
   function drawWho(from) {
@@ -80,7 +84,7 @@ export function mount(el, { announce }) {
     const names = `<ul class="reh-names">${others.map((p) => `<li><button type="button" class="action" data-person="${p.id}">${esc(p.name)}</button></li>`).join("")}</ul>`;
     // Changing one's own name: the form first. Arriving: the steps, then the names to tap, then the form.
     if (from) part("who").innerHTML = `<section class="reh-part reh-who"><h2 class="section-head">${T("who")}</h2>${form}${others.length ? `<p class="reh-how">${T("onList")}</p>${names}` : ""}</section>`;
-    else part("who").innerHTML = `<section class="reh-part"><h2 class="section-head">${T("help")}</h2>${steps([[T(others.length ? "step1" : "step1New"), T(others.length ? "step1Text" : "step1NewText")], ...calendarSteps()])}</section>
+    else part("who").innerHTML = `<section class="reh-part"><h2 class="section-head">${T("help")}</h2>${steps([[T(others.length ? "step1" : "step1New"), T(others.length ? "step1Text" : "step1NewText")], ...calendarSteps()])}${orWrite()}</section>
       <section class="reh-part reh-who"><h2 class="section-head">${T(others.length ? "tapName" : "who")}</h2>${others.length ? `${names}<details class="reh-unlisted"><summary>${T("unlisted")}</summary>${form}</details>` : form}</section>`;
   }
   function keepProfile(p) {
@@ -100,9 +104,11 @@ export function mount(el, { announce }) {
       if (life.signal.aborted || me !== p) return;
     }
     try { draft = JSON.parse(store.get(draftKey())); } catch { /* a damaged draft is no draft */ }
+    if (!saved && !draft && !guest) { try { draft = JSON.parse(store.get(sentKey())); } catch { /* nothing kept */ } }
     const from = draft || saved || { times: {}, note: "" };
     days = Object.fromEntries(call.dates.map((d) => [d, unpack(from.times[d])]));
     note = from.note || "";
+    words = canWrite && !guest && !!from.words;
     at = 0; undo = [];
     seen = new Set(saved ? leaves.keys() : [0]);
     drawTimes(draft ? T("unsent") : saved ? T("sentBefore") : "");
@@ -112,19 +118,32 @@ export function mount(el, { announce }) {
   /* ---------------------------------------------------------------- when */
   function drawTimes(text) {
     if (!dates.length) { part("times").innerHTML = `<p class="notice">${T("noDates")}</p>`; return; }
+    if (words) { drawWords(text); return; }
     const pens = [[BOTH, T("both")], ...PLACES.map((p) => [p.bit, T(p.id)])];
-    part("times").innerHTML = `<section class="reh-times" aria-label="${T("when")}">
+    // the owner turning somebody's words into times has the words in view
+    const theirs = guest && note ? `<blockquote class="reh-words">${esc(note)}</blockquote>` : "";
+    part("times").innerHTML = `<section class="reh-times" aria-label="${T("when")}">${theirs}
       <div class="reh-pens"><fieldset><legend class="vh">${T("pen")}</legend>${pens.map(([v, label]) => `<label><input type="radio" name="reh-pen" value="${v}"${v === pen ? " checked" : ""}><span>${v & 1 ? '<i class="swatch swatch-sengawa"></i>' : ""}${v & 2 ? '<i class="swatch swatch-chofu"></i>' : ""}${label}</span></label>`).join("")}</fieldset><button type="button" class="link-button" data-do="undo" disabled>${T("undo")}</button></div>
-      <p class="reh-hint"><span data-hint>${T("how")}</span> <button type="button" class="link-button" data-do="help" aria-expanded="false">${T("helpShort")}</button></p>
+      <p class="reh-hint"><span data-hint>${T("how")}</span> <button type="button" class="link-button" data-do="help" aria-expanded="false">${T("helpShort")}</button>${canWrite && !guest ? ` <button type="button" class="link-button" data-do="write">${T("write")}</button>` : ""}</p>
       <div data-part="help"></div>
       <div data-part="cal"></div>
       <p class="reh-under"><button type="button" class="link-button" data-do="same">${T("same")}</button><button type="button" class="link-button" data-do="type" aria-expanded="false">${T("type")}</button></p>
       <div data-part="type"></div>
       <ul class="reh-marked" data-part="marked"></ul>
-      <label class="reh-more"><span class="field-label">${T("note")}</span><textarea rows="1" maxlength="600" data-note>${esc(note)}</textarea></label>
+      <label class="reh-more"><span class="field-label">${T("note")}</span><textarea rows="1" maxlength="1000" data-note>${esc(note)}</textarea></label>
       <p class="reh-privacy">${T("privacy")}</p>
       <div class="reh-bar"><p role="status"></p><button type="button" class="action action-primary"></button></div></section>`;
     drawPage();
+    drawBar(text);
+  }
+  /* the same answer as plain text, for whoever finds the calendar a nuisance */
+  function drawWords(text) {
+    part("times").innerHTML = `<section class="reh-part" aria-label="${T("write")}"><h2 class="section-head">${T("write")}</h2>
+      <p class="reh-how" id="reh-words-how">${T("writeHow", { first: dateText(D, dates[0]), last: dateText(D, dates[dates.length - 1]), hours: span(call.from, call.to) })}</p>
+      <label class="reh-more"><span class="vh">${T("write")}</span><textarea rows="7" maxlength="1000" data-note aria-describedby="reh-words-how" placeholder="${esc(T("writeSample"))}">${esc(note)}</textarea></label>
+      <p><button type="button" class="link-button" data-do="calendar">${T("toCalendar")}</button></p>
+      <p class="reh-privacy">${T("privacy")}</p>
+      <div class="reh-bar"><p role="status"></p><button type="button" class="action action-primary" data-do="send"></button></div></section>`;
     drawBar(text);
   }
   const cells = (d) => lanes(days[d], call.from, call.to);
@@ -144,6 +163,11 @@ export function mount(el, { announce }) {
   }
   function drawBar(text = status) {
     status = text;
+    if (words) {
+      el.querySelector(".reh-bar p").innerHTML = status ? `<span>${esc(status)}</span>` : "";
+      el.querySelector(".reh-bar button").textContent = T("send");
+      return;
+    }
     const full = dates.filter((d) => days[d].some(Boolean));
     const slots = full.reduce((n, d) => n + days[d].filter(Boolean).length, 0);
     const bar = el.querySelector(".reh-bar"), more = seen.size < leaves.length, b = bar.querySelector("button");
@@ -190,6 +214,8 @@ export function mount(el, { announce }) {
     cols.setPointerCapture(e.pointerId);
     if (e.pointerType === "mouse") e.preventDefault();
   }, on);
+  // No browser gesture may start from the calendar: a quick flick would swallow the next tap.
+  el.addEventListener("touchstart", (e) => { if (e.target.closest("[data-part=cal] .wk-cols")) e.preventDefault(); }, { ...on, passive: false });
   el.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     if (!drag.now && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
@@ -263,13 +289,15 @@ export function mount(el, { announce }) {
   }, on);
 
   async function send(button) {
+    if (words && !note.trim()) { drawBar(T("writeFirst")); el.querySelector("[data-note]").focus(); return; }
     const was = me, key0 = draftKey(), rev0 = rev;
     button.disabled = true;
     drawBar(T("sending"));
     try {
-      const out = await api("send", { c: code, p: me.id, name: me.name, part: me.part, times: packed(), note });
+      const out = await api("send", { c: code, p: me.id, name: me.name, part: me.part, times: packed(), note, words });
       if (rev === rev0) store.set(key0, null);
       Object.assign(was, { id: out.p, answered: true });
+      if (!guest) store.set(sentKey(), JSON.stringify({ times: out.answer.times, note: out.answer.note, words: !!out.answer.words }));
       keepProfile(was);
       const listed = call.people.find((p) => p.id === out.p);
       if (listed) Object.assign(listed, was); else call.people.push({ ...was });
@@ -303,6 +331,8 @@ export function mount(el, { announce }) {
       same: () => { const from = sameSource(); edit(() => { days = { ...days }; from.forEach(([to, x]) => { days[to] = [...days[x]]; }); }); },
       next: () => { turn(leaves.findIndex((_, i) => !seen.has(i))); part("times").scrollIntoView({ block: "start" }); },
       send: () => send(b),
+      write: () => { words = true; drawTimes(status); part("times").scrollIntoView({ block: "start" }); el.querySelector("[data-note]").focus({ preventScroll: true }); },
+      calendar: () => { words = false; drawTimes(status); part("times").scrollIntoView({ block: "start" }); },
     }[d.do];
     if (act) act();
   }, on);

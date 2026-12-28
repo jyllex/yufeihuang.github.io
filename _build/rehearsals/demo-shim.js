@@ -8,8 +8,8 @@ const save = () => { try { localStorage.setItem(STORE, JSON.stringify(box)); } c
 const PropertiesService = { getScriptProperties: () => ({
   getProperty: (k) => box[k] ?? null, getProperties: () => ({ ...box }),
   setProperty: (k, v) => { box[k] = String(v); save(); }, deleteProperty: (k) => { delete box[k]; save(); } }) };
-const LockService = { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) };
-const Utilities = { getUuid: () => Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join("") };
+const LockService = { getScriptLock: () => ({ waitLock() {}, tryLock: () => true, releaseLock() {} }) };
+const Utilities = { newBlob: (data, type, name) => ({ data, type, name }), formatDate: (d) => new Date(+d + 324e5).toISOString().slice(0, 16).replace("T", " "), getUuid: () => Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16)).join("") };
 const ContentService = { MimeType: { JSON: "json" }, createTextOutput: (s) => ({ text: s, setMimeType() { return this; } }) };
 const Logger = { log() {} };
 const MailApp = { sendEmail() {}, getRemainingDailyQuota: () => 100 };

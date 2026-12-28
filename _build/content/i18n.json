@@ -2041,6 +2041,81 @@
       "ja": "リストにお名前がない方はこちら",
       "zh": "名单上没有我的名字"
     },
+    "reh.orWrite": {
+      "en": "Rather not use the calendar? After tapping your name, choose “Answer in words” and just write when you are free.",
+      "ja": "カレンダーが使いにくい場合は、お名前を押したあと「文章で答える」を選んで、空いている日時を文章で書いていただくだけでも大丈夫です。",
+      "zh": "不想用日历的话，点击名字后选择“用文字回答”，直接写下你有空的时间就可以。"
+    },
+    "reh.write": {
+      "en": "Answer in words",
+      "ja": "文章で答える",
+      "zh": "用文字回答"
+    },
+    "reh.writeHow": {
+      "en": "Write when you are free and where, in your own words. Dates: {first} to {last}, between {hours}.",
+      "ja": "空いている日時と場所（仙川・調布）を、自由に書いてください。期間は{first}から{last}まで、時間は{hours}の間です。",
+      "zh": "请用自己的话写下你有空的日期、时间和地点（仙川或调布）。日期范围：{first}至{last}，时间：{hours}。"
+    },
+    "reh.writeSample": {
+      "en": "For example: 12 and 14 January 13:00–17:00, Sengawa. From the 19th, any day after 18:00, either place.",
+      "ja": "例：1月12日と14日は13時から17時まで、仙川希望。19日以降は毎日18時以降なら、どちらでも大丈夫です。",
+      "zh": "例如：1月12日和14日13点到17点，仙川。19日以后每天18点以后，两处都可以。"
+    },
+    "reh.writeFirst": {
+      "en": "Write something first.",
+      "ja": "文章を入力してから送信してください。",
+      "zh": "请先写下内容再提交。"
+    },
+    "reh.toCalendar": {
+      "en": "Use the calendar instead",
+      "ja": "カレンダーで入力する",
+      "zh": "改用日历填写"
+    },
+    "reh.m.wroteOn": {
+      "en": "Answered in words {date}",
+      "ja": "{date}に文章で回答",
+      "zh": "{date}用文字回复"
+    },
+    "reh.m.enterTheirs": {
+      "en": "Enter their times",
+      "ja": "時間を代わりに入力",
+      "zh": "代为填写时间"
+    },
+    "reh.m.wrote": {
+      "en": "{names} answered in words, so they are not counted here yet. Press “Enter their times” beside the name to add them.",
+      "ja": "{names}は文章で回答したため、まだ集計に入っていません。名前の横の「時間を代わりに入力」から追加してください。",
+      "zh": "{names}用文字回复，尚未计入。请点击名字旁的“代为填写时间”添加。"
+    },
+    "reh.m.backup": {
+      "en": "Backup",
+      "ja": "バックアップ",
+      "zh": "备份"
+    },
+    "reh.m.backupHow": {
+      "en": "Every email about an answer carries a full copy of this piece: a table to read and a file that can be restored. You can also save a copy yourself.",
+      "ja": "回答のお知らせメールには毎回、この曲の全データ（一覧表と復元用ファイル）が添付されます。ここから自分で保存することもできます。",
+      "zh": "每封回复通知邮件都附有此曲目的完整数据（可阅读的表格和可恢复的文件）。你也可以在这里自行保存。"
+    },
+    "reh.m.backupSave": {
+      "en": "Save a copy now",
+      "ja": "今すぐ保存",
+      "zh": "立即保存"
+    },
+    "reh.m.restore": {
+      "en": "Restore from a backup",
+      "ja": "バックアップから復元",
+      "zh": "从备份恢复"
+    },
+    "reh.m.restoreBad": {
+      "en": "This is not a rehearsal backup. Choose the .json file from one of the emails.",
+      "ja": "リハーサルのバックアップではありません。メールに添付された.jsonファイルを選んでください。",
+      "zh": "这不是排练备份。请选择邮件附件中的 .json 文件。"
+    },
+    "reh.err.nobackup": {
+      "en": "Nothing was removed, because the backup email could not be sent. Try again tomorrow.",
+      "ja": "バックアップのメールを送信できなかったため、何も削除していません。明日もう一度お試しください。",
+      "zh": "备份邮件未能发送，因此没有删除任何内容。请明天再试。"
+    },
     "reh.name": {
       "en": "Full name",
       "ja": "お名前（フルネーム）",

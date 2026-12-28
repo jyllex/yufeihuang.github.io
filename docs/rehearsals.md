@@ -26,6 +26,18 @@ menu nor the sitemap. Two places: Sengawa (仙川) and Chofu (調布), set in `r
   the repository is public.** The endpoint address itself is not secret.
 - Preview builds run the same `Code.gs` in the browser on invented players (`demo-shim.js`).
 
+## Safety nets
+
+- An answer is stored first; then its email is marked due (`due:<piece>:<person>`) and crossed off once sent.
+  A refused email goes out with the next answer or the owner's next visit.
+- Each email carries the whole piece: a `.csv` to read and a `.json` the planning page restores
+  ("Restore from a backup"; a newer answer already there stays). Deleting a piece or a person who
+  answered emails such a copy first, and is refused if it cannot.
+- The performer's phone keeps what it last sent (`yh-reh-sent:…`) and offers it again if the server has nothing.
+- "Answer in words" (`words: true`) is never counted until the owner enters the times for that person.
+- The pages show words and restore only when the script answers `v` 3 or more, so they may be published
+  before the script is redeployed.
+
 ## Setting up the storage (once)
 
 1. Signed in to the owner's Google account, open script.google.com → New project; name it

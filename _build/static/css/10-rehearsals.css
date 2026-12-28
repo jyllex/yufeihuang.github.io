@@ -119,6 +119,13 @@ body:has(.reh)::before { opacity: 0; }
 .reh-legend { white-space: nowrap; color: var(--ink); }
 .reh-legend .swatch { width: .9em; margin-inline: .35em .15em; }
 
+.reh-or { max-width: 40rem; margin-top: 1rem; font-size: var(--t-meta); line-height: 1.6; }
+.reh-words { margin: 0 0 1rem; padding: .75rem 1rem; max-width: 40rem; background: var(--paper-2); white-space: pre-line; }
+.reh-state q { white-space: pre-line; }
+.reh-file { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.reh-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.reh-file:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+
 /* ---------------------------------------------------------------- performers: when */
 .reh-times { margin-top: .5rem; }
 .reh-pens { display: flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: var(--t-meta); }
