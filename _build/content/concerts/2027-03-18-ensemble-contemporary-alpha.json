@@ -18,7 +18,14 @@
       "work": "w-stumme-schwester",
       "premiere": "world",
       "performers": [
-        "p-ensemble-contemporary-alpha"
+        "p-ensemble-contemporary-alpha",
+        "p-kinowaki-fl",
+        "p-sakai-ob",
+        "p-suzuki-cl",
+        "p-tsukahara-bn",
+        "p-abe-hn",
+        "p-kaori-ohsuga",
+        "p-takaha-cond"
       ]
     }
   ],
@@ -30,14 +37,74 @@
     },
     "url": "https://www.contemporary-alpha.com/"
   },
-  "officialUrl": "https://www.contemporary-alpha.com/callforworks2027",
+  "officialUrl": "https://www.contemporary-alpha.com/single-post/20270318",
   "status": "confirmed",
   "visibility": "public",
   "review": "approved",
-  "source": "Date, time, venue and title: the ensemble's public call for works 2027 page (checked 25 Dec 2026). Flyer, tickets and the rest of the programme not published yet; add them when they are. Programme: the same page (checked 25 Dec 2026), composers and titles as printed there; it lists 'one selected work from this call' for STUMME SCHWESTER.",
-  "updated": "2026-12-25",
+  "source": "Official flyer (compora202703.pdf) supplied by the owner on 31 Dec 2026: title, times, programme and order, performers, prices, ticket offices. Ticket link: the QR code on the flyer (Ticket Pia, on sale when checked 31 Dec 2026). Concert page on the ensemble's site checked the same day.",
+  "updated": "2026-12-31",
   "programme": {
-    "en": "<ja>斉木由美：Esprit brisé</ja> (2025), 2 pianos\n<ja>金子仁美：呼吸VI～人体のメカニズム</ja> (2009/2021), percussion and cello\n<ja>鷹羽弘晃：ガンマ・コレクション for two instruments</ja> (2021), clarinet and bassoon\n<ja>我妻英：アンサンブル・コンテンポラリーα委嘱作品（世界初演）</ja>, violin, viola and cello\n<ja>西村朗：オーボエと室内管弦楽のための協奏曲《迦楼羅》</ja> (2000), oboe solo and chamber orchestra\nYufei Huang: *STUMME SCHWESTER*, world première\n\nThe order hasn’t been fixed yet.",
-    "ja": "斉木由美：Esprit brisé（2025） 2台ピアノ\n金子仁美：呼吸VI～人体のメカニズム（2009/2021） 打楽器、チェロ\n鷹羽弘晃：ガンマ・コレクション for two instruments（2021） クラリネット、ファゴット\n我妻英：アンサンブル・コンテンポラリーα委嘱作品（世界初演） ヴァイオリン、ヴィオラ、チェロ\n西村朗：オーボエと室内管弦楽のための協奏曲《迦楼羅》（2000） オーボエ独奏、室内管弦楽\n黄昱斐：STUMME SCHWESTER（世界初演）\n\n曲順は未定です。"
+    "en": "<ja>金子仁美：呼吸（いき）VI ～人体のメカニズム～</ja> (2009), percussion and cello\n<ja>斉木由美：砕かれた霊</ja> (2025), 2 pianos\nYufei Huang: *STUMME SCHWESTER* (2026), wind quintet and piano, world première\n<ja>鷹羽弘晃：ガンマ・コレクション</ja> (2021), clarinet and bassoon\n<ja>我妻英：弦楽三重奏のための「アブダクション」</ja> (2027), violin, viola and cello, world première\n<ja>西村朗：オーボエ協奏曲〈迦楼羅〉</ja> (2000), oboe (<ja>宮村和宏</ja>) and chamber orchestra\n\nIn concert order. The programme and performers may change.",
+    "ja": "金子仁美：呼吸（いき）VI ～人体のメカニズム～（2009） 打楽器、チェロ\n斉木由美：砕かれた霊（2025） 2台ピアノ\n黄昱斐：STUMME SCHWESTER（2026・世界初演） 木管五重奏、ピアノ\n鷹羽弘晃：ガンマ・コレクション（2021） クラリネット、ファゴット\n我妻英：弦楽三重奏のための「アブダクション」（2027・世界初演） ヴァイオリン、ヴィオラ、チェロ\n西村朗：オーボエ協奏曲〈迦楼羅〉（2000） オーボエ独奏（宮村和宏）、室内オーケストラ\n\n演奏順。曲目・曲順・出演者は変更になる場合があります。"
+  },
+  "series": {
+    "original": "それぞれのマイルストーン Vol.2",
+    "originalLang": "ja"
+  },
+  "doors": "18:30",
+  "ticketUrl": "https://t.pia.jp/pia/event/event.do?eventCd=2693193",
+  "ticketStatus": "on-sale",
+  "seating": "unreserved",
+  "tickets": [
+    {
+      "label": {
+        "en": "General",
+        "ja": "一般",
+        "zh": "普通"
+      },
+      "price": 4000,
+      "currency": "JPY",
+      "advance": true
+    },
+    {
+      "label": {
+        "en": "Students",
+        "ja": "学生",
+        "zh": "学生"
+      },
+      "price": 2500,
+      "currency": "JPY",
+      "advance": true
+    },
+    {
+      "label": {
+        "en": "General, on the day",
+        "ja": "一般（当日）",
+        "zh": "普通（当日）"
+      },
+      "price": 4500,
+      "currency": "JPY"
+    },
+    {
+      "label": {
+        "en": "Students, on the day",
+        "ja": "学生（当日）",
+        "zh": "学生（当日）"
+      },
+      "price": 3000,
+      "currency": "JPY"
+    }
+  ],
+  "reservation": {
+    "en": "Ticket Pia (P-code 345025), or the Tokyo Opera City Ticket Center, 03-5353-9999 (10:00–18:00, closed Mondays). Preschool children are not admitted.",
+    "ja": "チケットぴあ（Pコード：345025）、東京オペラシティチケットセンター 03-5353-9999（10:00～18:00／月曜定休）。就学前のお子様の同伴・ご入場はご遠慮ください。",
+    "zh": "Ticket Pia（P-code 345025），或东京歌剧城票务中心 03-5353-9999（10:00–18:00，周一休息）。学龄前儿童谢绝入场。"
+  },
+  "flyer": {
+    "file": "media/img/event-ec-alpha-2027.jpg",
+    "description": {
+      "en": "Flyer: Ensemble Contemporary α, Regular Concert 2027, それぞれのマイルストーン Vol.2. Thursday 18 March 2027, 19:00 (doors 18:30), Tokyo Opera City Recital Hall. Music by 金子仁美、斉木由美、黄昱斐 (Yufei Huang, STUMME SCHWESTER, world première)、鷹羽弘晃、我妻英、西村朗. Unreserved seating: general ¥4,000 in advance, ¥4,500 on the day; students ¥2,500 in advance, ¥3,000 on the day.",
+      "ja": "アンサンブル・コンテンポラリーα 定期公演2027「それぞれのマイルストーン Vol.2」。2027年3月18日（木）19:00開演（18:30開場）、東京オペラシティ リサイタルホール。金子仁美、斉木由美、黄昱斐（STUMME SCHWESTER・世界初演）、鷹羽弘晃、我妻英、西村朗の作品。全席自由。一般前売4,000円、学生前売2,500円、一般当日4,500円、学生当日3,000円。"
+    }
   }
 }

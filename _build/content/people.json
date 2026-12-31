@@ -171,6 +171,84 @@
         "originalLang": "ja",
         "en": "Ensemble Contemporary α"
       }
+    },
+    {
+      "id": "p-kinowaki-fl",
+      "kind": "person",
+      "name": {
+        "original": "木ノ脇道元",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "flute",
+        "ja": "フルート",
+        "zh": "长笛"
+      }
+    },
+    {
+      "id": "p-sakai-ob",
+      "kind": "person",
+      "name": {
+        "original": "酒井弦太郎",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "oboe",
+        "ja": "オーボエ",
+        "zh": "双簧管"
+      }
+    },
+    {
+      "id": "p-suzuki-cl",
+      "kind": "person",
+      "name": {
+        "original": "鈴木生子",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "clarinet",
+        "ja": "クラリネット",
+        "zh": "单簧管"
+      }
+    },
+    {
+      "id": "p-tsukahara-bn",
+      "kind": "person",
+      "name": {
+        "original": "塚原里江",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "bassoon",
+        "ja": "ファゴット",
+        "zh": "大管"
+      }
+    },
+    {
+      "id": "p-abe-hn",
+      "kind": "person",
+      "name": {
+        "original": "阿部麿",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "horn",
+        "ja": "ホルン",
+        "zh": "圆号"
+      }
+    },
+    {
+      "id": "p-takaha-cond",
+      "kind": "person",
+      "name": {
+        "original": "鷹羽弘晃",
+        "originalLang": "ja"
+      },
+      "role": {
+        "en": "conductor",
+        "ja": "指揮",
+        "zh": "指挥"
+      }
     }
   ]
 }

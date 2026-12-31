@@ -40,7 +40,7 @@ listed (the catalogue currently holds 16 entries).
 
 ## 3. Concerts
 
-- **Upcoming** (three in March 2027, with text-only posters): official flyer (original file), official title as
+- **Upcoming** (19 and 25 March 2027 still have text-only posters): official flyer (original file), official title as
   printed, date, 開場/開演, venue name + address + nearest station, performers, ticket prices,
   ticket/reservation link or method, 情報解禁日 (announcement date) if there is an embargo.
 - **Past**: flyer and start time for the 5 June 2025 Showa 第29回作曲作品発表; JSCM final
@@ -68,7 +68,7 @@ or sketch scans, structural diagrams. The site works without any of them.
 
 ## Added 25 December 2026
 
-- Ticket links and flyers for the three March 2027 concerts (none published when checked).
+- Ticket links and flyers for the 19 and 25 March 2027 concerts (18 March: added 31 Dec 2026).
 - A recording of Nocturnal Misalignment // 03:47 AM, if the JSCM allows it.
 - The original wording and source of the reviews of Visceral Mechanics, for /press/.
 - Photo credits for the two portraits.

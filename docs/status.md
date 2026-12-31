@@ -2,6 +2,11 @@
 
 `main` is live at www.yufeihuang.art since December 2026; `redesign` is where work happens.
 
+## 31 December 2026: Ensemble Contemporary α flyer
+
+- 18 March 2027 concert: official flyer (from the owner), ticket link and prices, doors, players,
+  programme in concert order. The other two March concerts still have text posters.
+
 ## 25 December 2026: bugs fixed
 
 - Visceral Mechanics' strike sounds could go unheard on a phone: the quiet pizzicati are left out
